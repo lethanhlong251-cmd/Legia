@@ -56,13 +56,13 @@ export function trangTamDong(tiengAnh: boolean): Response {
   const chu = tiengAnh
     ? {
         lang: "en",
-        tieuDe: "Chourmas is taking a short break",
+        tieuDe: "Thach Lan is taking a short break",
         moTa: "Our website is temporarily closed. We will be back soon — thank you for your patience.",
         nhan: "Temporarily closed",
       }
     : {
         lang: "vi",
-        tieuDe: "Chourmas đang tạm nghỉ",
+        tieuDe: "Thach Lan đang tạm nghỉ",
         moTa: "Website tạm đóng trong ít ngày. Chúng tôi sẽ sớm mở lại, cảm ơn bạn đã ghé thăm.",
         nhan: "Tạm đóng cửa",
       };
@@ -92,7 +92,7 @@ p.mo-ta{font-size:15px;line-height:1.7;color:#5b4d45}
 </head>
 <body>
 <main>
-<img src="/icon.svg" alt="Chourmas">
+<img src="/icon.svg" alt="Thach Lan">
 <div class="nhan">${chu.nhan}</div>
 <h1>${chu.tieuDe}</h1>
 <div class="gach"></div>

@@ -1,9 +1,9 @@
-# Chourmas — Khuôn bánh trung thu hoa văn độc quyền
+# Thach Lan — Khuôn bánh trung thu hoa văn độc quyền
 
-Website bán hàng của Chourmas — khuôn bánh trung thu lò xo hoa văn độc quyền,
-do Chourmas tự thiết kế và bán trực tiếp.
+Website bán hàng của Thach Lan, đối tác phân phối chính thức các mẫu khuôn bánh
+trung thu độc quyền do Thach Lan thiết kế.
 
-**Địa chỉ:** https://chourmas.online · **Quản trị:** https://chourmas.online/admin
+**Địa chỉ:** https://thachlan.com · **Quản trị:** https://thachlan.com/admin
 
 ---
 

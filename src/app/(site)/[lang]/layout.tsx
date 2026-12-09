@@ -54,9 +54,9 @@ export async function generateMetadata({
           "khuôn bánh 150g",
           "khuôn bánh 200g",
           "đồ làm bánh",
-          "Chourmas",
+          "Thach Lan",
         ]
-      : ["mooncake mold", "vietnamese mooncake mold", "baking tools", "Chourmas"],
+      : ["mooncake mold", "vietnamese mooncake mold", "baking tools", "Thach Lan"],
     alternates: {
       canonical: `/${lang}`,
       languages: {
@@ -72,7 +72,7 @@ export async function generateMetadata({
     // Màu thanh trạng thái điện thoại, cho khớp với dải đỏ trên đầu trang
     appleWebApp: {
       capable: true,
-      title: "Chourmas",
+      title: "Thach Lan",
       statusBarStyle: "black-translucent",
     },
   };

@@ -129,7 +129,7 @@ async function main() {
   console.log("   1. Tìm tài khoản  @BotFather  rồi bấm Start");
   console.log("   2. Gửi lệnh  /newbot  và đặt tên cho bot");
   console.log("      (tên đăng nhập của bot phải kết thúc bằng chữ 'bot',");
-  console.log("       ví dụ: chourmas_donhang_bot)");
+  console.log("       ví dụ: thachlan_donhang_bot)");
   console.log("   3. BotFather trả về một chuỗi dài dạng");
   console.log("      1234567890:AAH... — đó là MÃ BOT");
   console.log("");
@@ -232,7 +232,7 @@ async function main() {
     text: [
       "✅ <b>Thông báo đơn hàng đã được bật</b>",
       "",
-      "Từ giờ mỗi khi có khách đặt hàng trên website Chourmas,",
+      "Từ giờ mỗi khi có khách đặt hàng trên website Thach Lan,",
       "bạn sẽ nhận được tin nhắn tại đây kèm đầy đủ:",
       "",
       "• Mã đơn",
