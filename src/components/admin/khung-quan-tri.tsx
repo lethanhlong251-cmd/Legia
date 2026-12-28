@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 
 import { dangXuat } from "@/app/actions/quan-tri";
-import { BieuTuongKhuon } from "@/components/logo";
+import { BieuTuong } from "@/components/logo";
 import { webDangTamDong } from "@/lib/tam-dong";
 
 const MENU = [
@@ -44,11 +44,7 @@ export async function KhungQuanTri({
       {/* ---------- Thanh bên ---------- */}
       <aside className="shrink-0 bg-muc-900 lg:w-60">
         <div className="flex items-center gap-2.5 px-5 py-5">
-          <BieuTuongKhuon
-            className="h-8 w-8"
-            mauChinh="#FAF6EF"
-            mauNhan="#C8A24A"
-          />
+          <BieuTuong className="h-8 w-8" />
           <div>
             <p className="font-display text-sm tracking-[0.12em] text-kem-50">
               THACH LAN

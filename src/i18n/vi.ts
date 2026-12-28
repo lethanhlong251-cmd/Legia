@@ -5,12 +5,14 @@
  * Nhớ sửa cả file en.ts cho khớp.
  */
 
+import { PHI_SHIP_CHU } from "@/lib/phi-ship";
+
 export const vi = {
   chung: {
     tenShop: "Thach Lan",
     tenDayDu: "Khuôn xôi Thach Lan",
     slogan: "Khuôn xôi hoa văn Việt",
-    doiTac: "Miễn phí vận chuyển toàn quốc. Nhận hàng, kiểm tra rồi mới trả tiền.",
+    doiTac: `Đồng giá vận chuyển ${PHI_SHIP_CHU.vi} toàn quốc. Nhận hàng, kiểm tra rồi mới trả tiền.`,
     dangTai: "Đang tải…",
     xemThem: "Xem thêm",
     quayLai: "Quay lại",
@@ -33,9 +35,9 @@ export const vi = {
       tieuDe: "Không chuyển khoản trước",
       moTa: "Nhận hàng, kiểm tra xong mới thanh toán",
     },
-    mienShip: {
-      tieuDe: "Miễn phí vận chuyển",
-      moTa: "Giá niêm yết đã bao gồm phí ship toàn quốc",
+    dongGiaShip: {
+      tieuDe: `Đồng giá ship ${PHI_SHIP_CHU.vi}`,
+      moTa: "Tính theo đơn, mua nhiều món vẫn một mức, giao toàn quốc",
     },
     kiemTraHang: {
       tieuDe: "Được kiểm tra hàng",
@@ -63,7 +65,7 @@ export const vi = {
 
   sanPham: {
     tieuDeTrang: "Khuôn xôi",
-    moTaTrang: "Khuôn tròn, khuôn Thần Tài, khuôn cá và khuôn silicon. Giá đã gồm phí giao hàng toàn quốc.",
+    moTaTrang: `Khuôn tròn, khuôn Thần Tài, khuôn cá và khuôn silicon. Đồng giá vận chuyển ${PHI_SHIP_CHU.vi} mỗi đơn, giao toàn quốc.`,
     maSanPham: "Mã sản phẩm",
     soMat: "Số mặt khuôn",
     duongKinh: "Đường kính",
@@ -99,7 +101,6 @@ export const vi = {
     xoa: "Xoá",
     tamTinh: "Tạm tính",
     phiVanChuyen: "Phí vận chuyển",
-    mienPhi: "Miễn phí",
     tongCong: "Tổng cộng",
     datHang: "Tiến hành đặt hàng",
   },

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { RotateCw } from "lucide-react";
 
-import { BieuTuongKhuon } from "@/components/logo";
+import { BieuTuong } from "@/components/logo";
 
 /**
  * TRANG BÁO LỖI CHO KHU QUẢN TRỊ.
@@ -24,7 +24,7 @@ export default function LoiQuanTri({
 
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center bg-kem-200 px-4 text-center">
-      <BieuTuongKhuon className="h-12 w-12 opacity-50" mauChinh="#9E2B25" />
+      <BieuTuong className="h-12 w-12 opacity-50" />
 
       <h1 className="mt-6 font-display text-2xl text-muc-900">
         Trang quản trị gặp lỗi

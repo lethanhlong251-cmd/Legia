@@ -5,7 +5,7 @@
  * Sau khi website chạy, hãy sửa sản phẩm trong trang /admin,
  * KHÔNG sửa file này nữa — sửa ở đây sẽ không có tác dụng.
  *
- * Giá đã bao gồm phí vận chuyển (chính sách miễn ship toàn quốc).
+ * Giá chưa gồm phí vận chuyển (đồng giá mỗi đơn, xem src/lib/phi-ship.ts).
  * `giaGach` là giá gạch ngang hiển thị bên cạnh, để trống nếu không muốn hiện.
  */
 

@@ -1,3 +1,4 @@
+import { PHI_SHIP_CHU } from "@/lib/phi-ship";
 import type { Metadata } from "next";
 import { thongTinChiaSe } from "@/lib/chia-se";
 import { notFound } from "next/navigation";
@@ -46,8 +47,8 @@ export default async function TrangLienHe({
       nhan: vi ? "Khu vực bán hàng" : "Where we sell",
       giaTri: caiDat.diaChi,
       moTa: vi
-        ? "Giao hàng tận nơi trên toàn quốc, miễn phí vận chuyển"
-        : "Delivered to your door anywhere in Vietnam, shipping free",
+        ? `Giao hàng tận nơi trên toàn quốc, đồng giá ship ${PHI_SHIP_CHU.vi}`
+        : `Delivered to your door anywhere in Vietnam, flat ${PHI_SHIP_CHU.en} fee`,
     },
   ];
 

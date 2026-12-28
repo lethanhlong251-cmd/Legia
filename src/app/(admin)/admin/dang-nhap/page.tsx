@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 
 import { layNguoiDangNhap } from "@/lib/xac-thuc";
-import { BieuTuongKhuon } from "@/components/logo";
+import { BieuTuong } from "@/components/logo";
 import { MauDangNhap } from "@/components/admin/mau-dang-nhap";
 
 export default async function TrangDangNhap() {
@@ -14,11 +14,7 @@ export default async function TrangDangNhap() {
 
       <div className="relative w-full max-w-sm">
         <div className="flex flex-col items-center">
-          <BieuTuongKhuon
-            className="h-14 w-14"
-            mauChinh="#FAF6EF"
-            mauNhan="#C8A24A"
-          />
+          <BieuTuong className="h-14 w-14" />
           <h1 className="mt-5 font-display text-2xl tracking-[0.12em] text-kem-50">
             THACH LAN
           </h1>

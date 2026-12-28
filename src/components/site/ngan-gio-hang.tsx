@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 
 import { dinhDangTien } from "@/lib/dinh-dang";
+import { PHI_SHIP } from "@/lib/phi-ship";
 import {
   dongNganGio,
   useGioHang,
@@ -108,7 +109,7 @@ export function NganGioHang({
             <button
               type="button"
               onClick={dongNganGio}
-              className="nut-phu mt-6"
+              className="nut-xanh mt-6"
             >
               {t.gioHang.tiepTucMua}
             </button>
@@ -202,9 +203,15 @@ export function NganGioHang({
             <footer className="border-t border-kem-300 bg-kem-50 px-5 py-5">
               <dl className="space-y-2 text-sm">
                 <div className="flex justify-between">
+                  <dt className="text-muc-600">{t.gioHang.tamTinh}</dt>
+                  <dd className="font-medium text-muc-800">
+                    {dinhDangTien(tongTien, ngonNgu)}
+                  </dd>
+                </div>
+                <div className="flex justify-between">
                   <dt className="text-muc-600">{t.gioHang.phiVanChuyen}</dt>
-                  <dd className="font-medium text-emerald-700">
-                    {t.gioHang.mienPhi}
+                  <dd className="font-medium text-muc-800">
+                    {dinhDangTien(PHI_SHIP, ngonNgu)}
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between">
@@ -215,7 +222,7 @@ export function NganGioHang({
                     </span>
                   </dt>
                   <dd className="font-display text-xl font-semibold text-son-700">
-                    {dinhDangTien(tongTien, ngonNgu)}
+                    {dinhDangTien(tongTien + PHI_SHIP, ngonNgu)}
                   </dd>
                 </div>
               </dl>
@@ -233,13 +240,12 @@ export function NganGioHang({
                 Sau khi thêm hàng, phần lớn khách muốn xem tiếp chứ chưa đặt
                 ngay — để nó thành chữ xám thì nhiều người tưởng chỉ còn cách
                 đóng cửa sổ, hoặc bỏ luôn.
-
-                Vẫn để nhạt hơn nút đặt hàng để không lấn át hành động chính.
+                Màu xanh lá để tách hẳn với nút đỏ đặt hàng.
               */}
               <button
                 type="button"
                 onClick={dongNganGio}
-                className="mt-2.5 flex h-12 w-full items-center justify-center gap-2 rounded-full border border-la-800 bg-white text-[15px] font-semibold text-la-800 transition-colors hover:bg-la-50"
+                className="nut-xanh mt-2.5 w-full"
               >
                 <ArrowLeft className="h-4 w-4" />
                 {t.gioHang.tiepTucMua}

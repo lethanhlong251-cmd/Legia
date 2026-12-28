@@ -171,6 +171,13 @@
            disabled:cursor-not-allowed disabled:opacity-50;
   }
 
+  /* Nút xanh lá — "Tiếp tục xem hàng", đứng cạnh nút đỏ đặt hàng */
+  .nut-xanh {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-la-700 px-7 py-3
+           text-[15px] font-semibold text-white transition-colors duration-200
+           hover:bg-la-800 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
   /* Nút vàng đậu xanh — dùng trên nền lá chuối */
   .nut-dong {
     @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-dong-400 px-7 py-3

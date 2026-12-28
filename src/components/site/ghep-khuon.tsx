@@ -135,59 +135,47 @@ export function GhepKhuon({
 
       <fieldset className="mt-7">
         <legend className="font-display text-xl font-bold text-muc-900">
-          {vi ? "Vỏ và mặt khuôn" : "Shell and faces"}
+          {vi ? "1. Vỏ khuôn" : "1. Shell"}
         </legend>
-        <p className="mt-1 text-[15px] text-muc-500">
-          {vi
-            ? "Mỗi bộ gồm 1 vỏ (bắt buộc) và ít nhất 1 mặt. Chọn thêm mặt để lắp chung vỏ."
-            : "Each set has 1 shell (required) and at least 1 face. Extra faces fit the same shell."}
-        </p>
-        <div className="mt-4 grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-4">
-          {/* Vỏ là lựa chọn bắt buộc: luôn được chọn sẵn, không bỏ được */}
-          <div
-            role="checkbox"
-            aria-checked
-            aria-disabled
-            aria-label={vi ? "Vỏ khuôn, bắt buộc" : "Shell, required"}
-            tabIndex={0}
-            className={`flex cursor-default flex-col items-center text-center ${
-              co.vo.inStock ? "" : "opacity-40"
-            }`}
-          >
-            <OChon
-              anh={bo.anhVo ?? bo.anhChinh}
-              ten={vi ? "Vỏ khuôn" : "Shell"}
+        <div className="mt-3">
+          {/* Vỏ là lựa chọn bắt buộc: luôn được tích sẵn, không bỏ được */}
+          <DongChon
+            anh={bo.anhVo ?? bo.anhChinh}
+            ten={vi ? `Vỏ khuôn ${co.co}` : `${co.co.replace(",", ".")} shell`}
+            gia={
+              co.vo.inStock
+                ? dinhDangTien(co.vo.price, ngonNgu)
+                : t.sanPham.hetHang
+            }
+            dang={co.vo.inStock}
+            khoa
+            conHang={co.vo.inStock}
+            nhan={vi ? "Bắt buộc" : "Required"}
+          />
+        </div>
+      </fieldset>
+
+      <fieldset className="mt-7">
+        <legend className="font-display text-xl font-bold text-muc-900">
+          {vi ? "2. Mặt khuôn" : "2. Faces"}{" "}
+          <span className="font-sans text-[15px] font-normal text-muc-500">
+            {vi ? "chọn 1 hoặc nhiều mặt" : "choose one or more"}
+          </span>
+        </legend>
+        <div className="mt-3 space-y-2">
+          {co.mat.map((m) => (
+            <DongChon
+              key={m.id}
+              anh={m.anh}
+              ten={theoNgonNgu(ngonNgu, m.tenVi, m.tenEn)}
               gia={
-                co.vo.inStock
-                  ? dinhDangTien(co.vo.price, ngonNgu)
-                  : t.sanPham.hetHang
+                m.inStock ? dinhDangTien(m.price, ngonNgu) : t.sanPham.hetHang
               }
-              dang={co.vo.inStock}
-              nhan={vi ? "Bắt buộc" : "Required"}
+              dang={matChon.includes(m.id)}
+              conHang={m.inStock}
+              onDoi={() => batTatMat(m.id)}
             />
-          </div>
-          {co.mat.map((m) => {
-            const dang = matChon.includes(m.id);
-            return (
-              <button
-                key={m.id}
-                type="button"
-                aria-pressed={dang}
-                disabled={!m.inStock}
-                onClick={() => batTatMat(m.id)}
-                className="group flex flex-col items-center text-center disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                <OChon
-                  anh={m.anh}
-                  ten={theoNgonNgu(ngonNgu, m.tenVi, m.tenEn)}
-                  gia={
-                    m.inStock ? dinhDangTien(m.price, ngonNgu) : t.sanPham.hetHang
-                  }
-                  dang={dang}
-                />
-              </button>
-            );
-          })}
+          ))}
         </div>
       </fieldset>
 
@@ -258,55 +246,77 @@ export function GhepKhuon({
   );
 }
 
-/** Một ô chọn: ảnh viền múi, dấu tích khi đang chọn, tên và giá */
-function OChon({
+/**
+ * Một dòng chọn: ô tích, ảnh, tên và giá. Cả dòng là nhãn của ô tích nên
+ * bấm vào đâu cũng được.
+ */
+function DongChon({
   anh,
   ten,
   gia,
   dang,
+  conHang,
+  khoa = false,
   nhan,
+  onDoi,
 }: {
   anh: string | null;
   ten: string;
   gia: string;
   dang: boolean;
+  conHang: boolean;
+  /** Lựa chọn bắt buộc, khách không bỏ tích được */
+  khoa?: boolean;
   nhan?: string;
+  onDoi?: () => void;
 }) {
   return (
-    <>
-      <span className="relative block w-full">
-        <span
-          className={`vien-mui relative block aspect-square w-full p-[5px] transition-colors ${
-            dang ? "bg-dong-400" : "bg-kem-300 group-hover:bg-la-200"
-          }`}
-        >
-          <span className="vien-mui relative block h-full w-full bg-kem-200">
-            {anh && (
-              <Image
-                src={anh}
-                alt=""
-                fill
-                sizes="(max-width: 640px) 30vw, 160px"
-                className="object-cover"
-              />
-            )}
-          </span>
-        </span>
-        {dang && (
-          <span className="absolute right-0 top-0 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-la-700 text-white">
-            <Check aria-hidden className="h-4 w-4" strokeWidth={3} />
-          </span>
+    <label
+      className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-son-700 ${
+        dang
+          ? "border-la-700 bg-la-50 ring-1 ring-inset ring-la-700"
+          : "border-kem-400 bg-white"
+      } ${
+        !conHang
+          ? "cursor-not-allowed opacity-45"
+          : khoa
+            ? "cursor-default"
+            : dang
+              ? "cursor-pointer"
+              : "cursor-pointer hover:border-la-700"
+      }`}
+    >
+      <input
+        type="checkbox"
+        className="sr-only"
+        checked={dang}
+        disabled={khoa || !conHang}
+        onChange={() => onDoi?.()}
+      />
+      <span
+        aria-hidden
+        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-2 ${
+          dang ? "border-la-700 bg-la-700 text-white" : "border-muc-400 bg-white"
+        }`}
+      >
+        {dang && <Check className="h-4 w-4" strokeWidth={3.5} />}
+      </span>
+      <span className="relative block h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-kem-200">
+        {anh && (
+          <Image src={anh} alt="" fill sizes="56px" className="object-cover" />
         )}
       </span>
-      <span className="mt-2 text-sm font-semibold leading-snug text-muc-800">
-        {ten}
-      </span>
-      <span className="text-sm text-muc-500">{gia}</span>
-      {nhan && (
-        <span className="mt-1 rounded-full bg-la-50 px-2.5 py-0.5 text-[13px] font-semibold text-la-800">
-          {nhan}
+      <span className="min-w-0 flex-1">
+        <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-base font-semibold leading-snug text-muc-800">
+          {ten}
+          {nhan && (
+            <span className="rounded-full bg-la-100 px-2.5 py-0.5 text-[13px] text-la-800">
+              {nhan}
+            </span>
+          )}
         </span>
-      )}
-    </>
+        <span className="mt-0.5 block text-[15px] text-muc-500">{gia}</span>
+      </span>
+    </label>
   );
 }

@@ -1,5 +1,7 @@
 import "server-only";
 
+import { PHI_SHIP_CHU } from "./phi-ship";
+
 /**
  * GỬI THÔNG BÁO ĐƠN HÀNG QUA TELEGRAM
  * -----------------------------------
@@ -56,7 +58,7 @@ export async function guiThongBaoDonHang(don: ThongTinDon) {
     "<b>Sản phẩm:</b>",
     danhSachMon,
     "",
-    `<b>Tổng tiền:</b> ${don.total.toLocaleString("vi-VN")}đ (COD, đã gồm ship)`,
+    `<b>Tổng tiền:</b> ${don.total.toLocaleString("vi-VN")}đ (COD, đã gồm ${PHI_SHIP_CHU.vi} ship)`,
     don.canhBaoKho && don.canhBaoKho.length > 0
       ? ["", "⚠️ <b>Kho sắp hết:</b>", ...don.canhBaoKho.map((d) => `• ${thoat(d)}`)].join("\n")
       : null,

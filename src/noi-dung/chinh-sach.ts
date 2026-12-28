@@ -13,6 +13,8 @@
  * cacY }` rồi sửa nội dung.
  */
 
+import { PHI_SHIP_CHU } from "@/lib/phi-ship";
+
 type PhanNoiDung = { tieuDe: string; cacY: string[] };
 type TrangChinhSach = { tieuDe: string; cacPhan: PhanNoiDung[] };
 
@@ -28,7 +30,7 @@ export const CHINH_SACH: Record<
         {
           tieuDe: "Phí vận chuyển",
           cacY: [
-            "Thach Lan miễn phí vận chuyển toàn quốc cho mọi đơn hàng. Giá niêm yết trên website đã bao gồm phí vận chuyển, bạn không phải trả thêm khoản nào cho shipper ngoài giá trị đơn hàng.",
+            `Thach Lan tính phí vận chuyển đồng giá ${PHI_SHIP_CHU.vi} cho mỗi đơn hàng, dù bạn mua một hay nhiều món. Phí này được cộng vào tổng tiền trước khi bạn xác nhận đặt hàng, và bạn không phải trả thêm khoản nào khác cho shipper.`,
             "Chính sách này áp dụng cho tất cả các tỉnh thành, không phân biệt nội thành hay vùng xa.",
           ],
         },
@@ -64,7 +66,7 @@ export const CHINH_SACH: Record<
         {
           tieuDe: "Shipping cost",
           cacY: [
-            "Thach Lan ships free of charge anywhere in Vietnam. Listed prices already include delivery, so you pay the courier nothing beyond the order value.",
+            `Thach Lan charges a flat ${PHI_SHIP_CHU.en} per order, however many items you buy. The fee is added to your total before you place the order, and you pay the courier nothing beyond that total.`,
             "This applies to every province, city and rural area alike.",
           ],
         },

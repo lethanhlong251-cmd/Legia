@@ -1,5 +1,7 @@
 import nodemailer from "nodemailer";
 
+import { PHI_SHIP_CHU } from "./phi-ship";
+
 /**
  * PHẦN LÕI CỦA VIỆC GỬI EMAIL
  * ---------------------------
@@ -117,7 +119,7 @@ export function dungNoiDungEmail(don: ThongTinDonEmail) {
           <span style="color:#5a4c43;font-size:14px">Tổng cộng: </span>
           <span style="color:#9e2b25;font-size:20px;font-weight:700">${tien(don.total)}</span>
           <div style="color:#7a6a5f;font-size:12px;margin-top:4px">
-            Thu tiền khi giao hàng (COD), đã gồm phí vận chuyển
+            Thu tiền khi giao hàng (COD), đã gồm ${PHI_SHIP_CHU.vi} phí vận chuyển
           </div>
         </div>
       </div>
@@ -141,7 +143,7 @@ export function dungNoiDungEmail(don: ThongTinDonEmail) {
         `- ${m.productName} (${m.variantLabel}) x${m.quantity} = ${tien(m.lineTotal)}`,
     ),
     "",
-    `Tổng cộng: ${tien(don.total)} (COD, đã gồm ship)`,
+    `Tổng cộng: ${tien(don.total)} (COD, đã gồm ${PHI_SHIP_CHU.vi} ship)`,
   ]
     .filter(Boolean)
     .join("\n");

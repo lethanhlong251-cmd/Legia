@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { RotateCw } from "lucide-react";
 
-import { BieuTuongKhuon } from "@/components/logo";
+import { BieuTuong } from "@/components/logo";
 
 /**
  * TRANG BÁO LỖI
@@ -29,7 +29,7 @@ export default function TrangLoi({
 
   return (
     <div className="khung flex flex-col items-center py-24 text-center sm:py-32">
-      <BieuTuongKhuon className="h-14 w-14 opacity-40" mauChinh="#9E2B25" />
+      <BieuTuong className="h-14 w-14 opacity-40" />
 
       <h1 className="mt-7 font-display text-2xl text-muc-900 sm:text-3xl">
         Trang này đang gặp trục trặc

@@ -1,3 +1,4 @@
+import { PHI_SHIP_CHU } from "@/lib/phi-ship";
 import type { Metadata } from "next";
 import { thongTinChiaSe } from "@/lib/chia-se";
 import Link from "next/link";
@@ -35,7 +36,7 @@ export default async function TrangGioiThieu({
 
   const camKet = [
     { icon: ShieldCheck, ...t.camKet.khongChuyenKhoan },
-    { icon: Truck, ...t.camKet.mienShip },
+    { icon: Truck, ...t.camKet.dongGiaShip },
     { icon: PackageCheck, ...t.camKet.kiemTraHang },
     { icon: BadgeCheck, ...t.camKet.docQuyen },
   ];
@@ -82,7 +83,8 @@ export default async function TrangGioiThieu({
                   Thach Lan không yêu cầu chuyển khoản trước
                 </strong>
                 . Hàng đến, bạn mở hộp xem hoa văn có sâu và rõ không, rồi mới
-                trả tiền cho shipper. Phí giao hàng đã nằm trong giá niêm yết.
+                trả tiền cho shipper. Phí vận chuyển đồng giá{" "}
+                {PHI_SHIP_CHU.vi} mỗi đơn, giao toàn quốc.
               </p>
             </>
           ) : (
@@ -110,7 +112,8 @@ export default async function TrangGioiThieu({
                   we never ask you to pay in advance
                 </strong>
                 . Open the parcel, check how deep and clear the pattern is, then
-                pay the courier. Delivery is included in the listed price.
+                pay the courier. Delivery is a flat {PHI_SHIP_CHU.en} per order,
+                anywhere in Vietnam.
               </p>
             </>
           )}

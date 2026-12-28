@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 
 import { dinhDangTien } from "@/lib/dinh-dang";
+import { PHI_SHIP } from "@/lib/phi-ship";
 import { useGioHang, voDaDuMat } from "@/lib/gio-hang";
 import type { BanDich, NgonNgu } from "@/i18n";
 
@@ -32,7 +33,7 @@ export function NoiDungGioHang({
         <p className="mt-2 max-w-sm text-sm text-muc-500">
           {t.gioHang.trongMoTa}
         </p>
-        <Link href={`/${ngonNgu}/san-pham`} className="nut-chinh mt-7">
+        <Link href={`/${ngonNgu}/san-pham`} className="nut-xanh mt-7">
           {t.gioHang.tiepTucMua}
         </Link>
       </div>
@@ -131,8 +132,8 @@ export function NoiDungGioHang({
             </div>
             <div className="flex justify-between">
               <dt className="text-muc-600">{t.gioHang.phiVanChuyen}</dt>
-              <dd className="font-medium text-emerald-700">
-                {t.gioHang.mienPhi}
+              <dd className="font-medium text-muc-800">
+                {dinhDangTien(PHI_SHIP, ngonNgu)}
               </dd>
             </div>
             <div className="flex items-baseline justify-between border-t border-kem-300 pt-3.5">
@@ -140,7 +141,7 @@ export function NoiDungGioHang({
                 {t.gioHang.tongCong}
               </dt>
               <dd className="font-display text-xl font-semibold text-son-700">
-                {dinhDangTien(tongTien, ngonNgu)}
+                {dinhDangTien(tongTien + PHI_SHIP, ngonNgu)}
               </dd>
             </div>
           </dl>
@@ -154,7 +155,7 @@ export function NoiDungGioHang({
 
           <Link
             href={`/${ngonNgu}/san-pham`}
-            className="nut-phu mt-3 w-full"
+            className="nut-xanh mt-3 w-full"
           >
             <ArrowLeft className="h-4 w-4" />
             {t.gioHang.tiepTucMua}
@@ -171,7 +172,7 @@ export function NoiDungGioHang({
         <div className="min-w-0 flex-1">
           <p className="text-xs text-muc-500">{t.gioHang.tongCong}</p>
           <p className="truncate font-display text-lg font-semibold text-son-700">
-            {dinhDangTien(tongTien, ngonNgu)}
+            {dinhDangTien(tongTien + PHI_SHIP, ngonNgu)}
           </p>
         </div>
         <Link

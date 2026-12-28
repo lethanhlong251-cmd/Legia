@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 
 import { layBanDich, laNgonNguHopLe } from "@/i18n";
-import { BieuTuongKhuon } from "@/components/logo";
+import { BieuTuong } from "@/components/logo";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -23,7 +23,7 @@ export default async function TrangDatHangThanhCong({
   return (
     <div className="khung flex flex-col items-center py-16 text-center sm:py-24">
       <div className="relative">
-        <BieuTuongKhuon className="h-20 w-20" mauChinh="#9E2B25" />
+        <BieuTuong className="h-20 w-20" />
         <CheckCircle2 className="absolute -bottom-1 -right-1 h-8 w-8 rounded-full bg-kem-100 text-emerald-600" />
       </div>
 

@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 
+import { PHI_SHIP_CHU } from "@/lib/phi-ship";
+
 /**
  * THÔNG TIN KHI KHÁCH LƯU WEBSITE RA MÀN HÌNH CHÍNH ĐIỆN THOẠI
  * ------------------------------------------------------------
@@ -12,7 +14,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Khuôn xôi Thach Lan",
     short_name: "Thach Lan",
     description:
-      "Khuôn đóng xôi nổi hoa văn. Miễn phí vận chuyển, nhận hàng kiểm tra rồi mới thanh toán.",
+      `Khuôn đóng xôi nổi hoa văn. Đồng giá ship ${PHI_SHIP_CHU.vi}, nhận hàng kiểm tra rồi mới thanh toán.`,
     start_url: "/vi",
     display: "standalone",
     background_color: "#FBFCF9",
@@ -21,9 +23,9 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ["shopping", "food"],
     icons: [
       {
-        src: "/icon.svg",
-        sizes: "any",
-        type: "image/svg+xml",
+        src: "/logo-thachlan.png",
+        sizes: "512x512",
+        type: "image/png",
       },
       {
         src: "/apple-icon.png",

@@ -17,6 +17,8 @@ import {
   laySanPhamTheoSlug,
 } from "@/lib/du-lieu";
 import { prisma } from "@/lib/prisma";
+import { dinhDangTien } from "@/lib/dinh-dang";
+import { PHI_SHIP } from "@/lib/phi-ship";
 import { docBoGhep } from "@/lib/ghep-khuon";
 import { GhepKhuon } from "@/components/site/ghep-khuon";
 import { ChonMua } from "@/components/site/chon-mua";
@@ -112,7 +114,7 @@ export default async function TrangChiTietSanPham({
 
   const camKet = [
     { icon: ShieldCheck, ...t.camKet.khongChuyenKhoan },
-    { icon: Truck, ...t.camKet.mienShip },
+    { icon: Truck, ...t.camKet.dongGiaShip },
     { icon: PackageCheck, ...t.camKet.kiemTraHang },
   ];
 
@@ -301,8 +303,8 @@ export default async function TrangChiTietSanPham({
               ))}
               <div className="flex items-baseline justify-between gap-4 px-4 py-3">
                 <dt className="text-muc-500">{t.gioHang.phiVanChuyen}</dt>
-                <dd className="text-right font-medium text-emerald-700">
-                  {t.gioHang.mienPhi}
+                <dd className="text-right font-medium text-muc-800">
+                  {dinhDangTien(PHI_SHIP, lang)}
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-4 px-4 py-3">

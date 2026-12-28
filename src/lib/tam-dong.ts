@@ -74,7 +74,7 @@ export function trangTamDong(tiengAnh: boolean): Response {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>${chu.tieuDe}</title>
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/logo-thachlan.png" type="image/png">
 <style>
 @font-face{font-family:"Cormorant";font-weight:500;font-display:swap;src:url(/fonts/cormorant-garamond-vietnamese-500-normal.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
 @font-face{font-family:"Cormorant";font-weight:500;font-display:swap;src:url(/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
@@ -92,7 +92,7 @@ p.mo-ta{font-size:15px;line-height:1.7;color:#5b4d45}
 </head>
 <body>
 <main>
-<img src="/icon.svg" alt="Thach Lan">
+<img src="/logo-thachlan.png" alt="Thach Lan">
 <div class="nhan">${chu.nhan}</div>
 <h1>${chu.tieuDe}</h1>
 <div class="gach"></div>

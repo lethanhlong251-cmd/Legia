@@ -13,20 +13,8 @@ import { GhepKhuon } from "@/components/site/ghep-khuon";
 const MAU_MO_DAU = "set-khuon-xoi-13cm-sen-de-tien";
 
 /**
- * Các cỡ khuôn đang bán, vẽ đúng tỉ lệ ở phần "So cỡ khuôn".
- * Thêm cỡ mới: thêm một dòng. Sản phẩm bị ẩn thì cỡ đó tự biến mất.
- */
-const CAC_CO = [
-  { cm: 9, slug: "khuon-xoi-tron-tuy-chon", vi: "Khuôn tròn, khuôn silicon", en: "Round, silicone" },
-  { cm: 9.5, slug: "khuon-xoi-than-tai-tui-tien", vi: "Thần Tài, Túi Tiền", en: "God of Wealth, Money Bag" },
-  { cm: 11, slug: "khuon-xoi-tron-tuy-chon", vi: "Khuôn tròn", en: "Round" },
-  { cm: 12, slug: "khuon-xoi-than-tai-tui-tien", vi: "Thần Tài, Túi Tiền", en: "God of Wealth, Money Bag" },
-  { cm: 13, slug: "set-khuon-xoi-13cm-sen-de-tien", vi: "Set Sen và Dê, đóng 300-500g xôi", en: "Lotus and Goat set, holds 300-500g" },
-];
-
-/**
  * TRANG CHỦ — khuôn xôi.
- * Mở đầu → ghép khuôn → tất cả mẫu → so cỡ → cách đóng xôi.
+ * Mở đầu → ghép khuôn → tất cả mẫu → cách đóng xôi.
  */
 export default async function TrangChu({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -41,7 +29,6 @@ export default async function TrangChu({ params }: PageProps<"/[lang]">) {
   const cacBo = tatCa
     .map(docBoGhep)
     .filter((b): b is BoGhep => b !== null && b.inStock);
-  const cacCo = CAC_CO.filter((c) => tatCa.some((s) => s.slug === c.slug));
   // Ảnh chụp vỏ khuôn và phần nhấn, minh hoạ cho mục ghép khuôn
   const anhVo = tatCa
     .find((s) => s.slug === "khuon-xoi-tron-tuy-chon")
@@ -50,7 +37,7 @@ export default async function TrangChu({ params }: PageProps<"/[lang]">) {
 
   const camKet = [
     t.camKet.khongChuyenKhoan,
-    t.camKet.mienShip,
+    t.camKet.dongGiaShip,
     t.camKet.kiemTraHang,
   ];
 
@@ -197,40 +184,6 @@ export default async function TrangChu({ params }: PageProps<"/[lang]">) {
           )}
         </div>
       </section>
-
-      {/* ============ SO CỠ ============ */}
-      {cacCo.length > 1 && (
-        <section className="khung py-16 sm:py-24">
-          <h2 className="text-4xl sm:text-5xl">
-            {vi ? "So cỡ khuôn" : "Compare sizes"}
-          </h2>
-          <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-muc-600">
-            {vi
-              ? "Các vòng tròn vẽ đúng tỉ lệ với nhau, tính theo đường kính khuôn."
-              : "The circles are drawn to scale with each other, by mold diameter."}
-          </p>
-          <ul className="mt-10 grid grid-cols-2 items-end gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
-            {cacCo.map((c) => (
-              <li key={c.cm}>
-                <Link
-                  href={`/${lang}/san-pham/${c.slug}`}
-                  className="group block"
-                >
-                  <span
-                    className="vien-mui flex aspect-square items-center justify-center bg-son-600 font-display text-xl font-bold text-white transition-colors group-hover:bg-son-700 sm:text-2xl"
-                    style={{ width: `${(c.cm / 13) * 100}%` }}
-                  >
-                    {vi ? String(c.cm).replace(".", ",") : c.cm}cm
-                  </span>
-                  <span className="mt-4 block min-h-[2.75rem] text-[15px] leading-snug text-muc-700 group-hover:underline">
-                    {vi ? c.vi : c.en}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
 
       {/* ============ CÁCH ĐÓNG XÔI ============ */}
       <section className="bg-la-900 text-white">

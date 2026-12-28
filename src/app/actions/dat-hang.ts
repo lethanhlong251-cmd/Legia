@@ -6,6 +6,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { LoiKho, NGUONG_SAP_HET, truKho } from "@/lib/ton-kho";
 import { docBoGhep, timCoDatLe } from "@/lib/ghep-khuon";
+import { PHI_SHIP } from "@/lib/phi-ship";
 import { laSoDienThoaiVN, taoMaDonHang } from "@/lib/dinh-dang";
 import { guiThongBaoDonHang } from "@/lib/telegram";
 import { guiEmailDonHang } from "@/lib/email";
@@ -184,8 +185,8 @@ export async function datHang(duLieuTho: unknown): Promise<KetQuaDatHang> {
           province: duLieu.province || null,
           note: duLieu.note || null,
           subtotal,
-          shippingFee: 0, // Chính sách miễn phí vận chuyển toàn quốc
-          total: subtotal,
+          shippingFee: PHI_SHIP, // Đồng giá mỗi đơn, xem src/lib/phi-ship.ts
+          total: subtotal + PHI_SHIP,
           items: { create: monHang },
         },
         include: { items: true },

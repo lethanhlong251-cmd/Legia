@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { BieuTuongKhuon } from "@/components/logo";
+import { BieuTuong } from "@/components/logo";
 
 export default function KhongTimThay() {
   return (
     <div className="khung flex flex-col items-center py-24 text-center sm:py-32">
-      <BieuTuongKhuon className="h-16 w-16 opacity-40" mauChinh="#9E2B25" />
+      <BieuTuong className="h-16 w-16 opacity-40" />
       <p className="mt-7 font-display text-5xl text-son-700">404</p>
       <h1 className="mt-4 font-display text-2xl text-muc-900">
         Không tìm thấy trang này

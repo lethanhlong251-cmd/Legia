@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { PHI_SHIP_CHU } from "./phi-ship";
+
 /**
  * THÔNG TIN KHI CHIA SẺ LINK (Facebook, Zalo, Messenger)
  * ------------------------------------------------------
@@ -18,8 +20,8 @@ export const TIEU_DE_CHUNG = {
 } as const;
 
 export const MO_TA_CHUNG = {
-  vi: "Khuôn đóng xôi hoa sen, cá chép, Thần Tài và chữ Tài Lộc, An Khang. Miễn phí vận chuyển toàn quốc, nhận hàng kiểm tra rồi mới thanh toán.",
-  en: "Molds that press sticky rice into lotus, carp, God of Wealth and lettering designs. Free nationwide delivery, inspect before you pay.",
+  vi: `Khuôn đóng xôi hoa sen, cá chép, Thần Tài và chữ Tài Lộc, An Khang. Đồng giá vận chuyển ${PHI_SHIP_CHU.vi} toàn quốc, nhận hàng kiểm tra rồi mới thanh toán.`,
+  en: `Molds that press sticky rice into lotus, carp, God of Wealth and lettering designs. Flat ${PHI_SHIP_CHU.en} nationwide delivery, inspect before you pay.`,
 } as const;
 
 export function thongTinChiaSe({

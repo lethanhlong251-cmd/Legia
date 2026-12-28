@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Check, Minus, Plus, ShoppingBag, ZoomIn } from "lucide-react";
 
+import { PHI_SHIP_CHU } from "@/lib/phi-ship";
 import { dinhDangTien, phanTramGiam } from "@/lib/dinh-dang";
 import { useGioHang } from "@/lib/gio-hang";
 import { theoNgonNgu, type BanDich, type NgonNgu } from "@/i18n";
@@ -196,8 +197,8 @@ export function ChonMua({
 
         <p className="mt-2 text-[13px] text-muc-500">
           {ngonNgu === "vi"
-            ? "Giá đã bao gồm phí vận chuyển toàn quốc"
-            : "Price includes nationwide delivery"}
+            ? `Phí vận chuyển đồng giá ${PHI_SHIP_CHU.vi} mỗi đơn, giao toàn quốc`
+            : `Plus a flat ${PHI_SHIP_CHU.en} delivery fee per order, nationwide`}
         </p>
 
         {/* Chọn cỡ */}

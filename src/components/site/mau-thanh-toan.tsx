@@ -8,6 +8,7 @@ import { AlertCircle, Loader2, ShieldCheck } from "lucide-react";
 
 import { datHang } from "@/app/actions/dat-hang";
 import { dinhDangTien, laSoDienThoaiVN } from "@/lib/dinh-dang";
+import { PHI_SHIP } from "@/lib/phi-ship";
 import { useGioHang } from "@/lib/gio-hang";
 import type { BanDich, NgonNgu } from "@/i18n";
 
@@ -31,7 +32,7 @@ export function MauThanhToan({
       <div className="flex flex-col items-center py-20 text-center">
         <h2 className="font-display text-xl text-muc-900">{t.gioHang.trong}</h2>
         <p className="mt-2 text-sm text-muc-500">{t.gioHang.trongMoTa}</p>
-        <Link href={`/${ngonNgu}/san-pham`} className="nut-chinh mt-7">
+        <Link href={`/${ngonNgu}/san-pham`} className="nut-xanh mt-7">
           {t.gioHang.tiepTucMua}
         </Link>
       </div>
@@ -239,8 +240,8 @@ export function MauThanhToan({
             </div>
             <div className="flex justify-between">
               <dt className="text-muc-600">{t.gioHang.phiVanChuyen}</dt>
-              <dd className="font-medium text-emerald-700">
-                {t.gioHang.mienPhi}
+              <dd className="font-medium text-muc-800">
+                {dinhDangTien(PHI_SHIP, ngonNgu)}
               </dd>
             </div>
             <div className="flex items-baseline justify-between border-t border-kem-300 pt-3">
@@ -248,7 +249,7 @@ export function MauThanhToan({
                 {t.gioHang.tongCong}
               </dt>
               <dd className="font-display text-xl font-semibold text-son-700">
-                {dinhDangTien(tongTien, ngonNgu)}
+                {dinhDangTien(tongTien + PHI_SHIP, ngonNgu)}
               </dd>
             </div>
           </dl>
@@ -282,7 +283,7 @@ export function MauThanhToan({
         <div className="min-w-0 flex-1">
           <p className="text-xs text-muc-500">{t.gioHang.tongCong}</p>
           <p className="truncate font-display text-lg font-semibold text-son-700">
-            {dinhDangTien(tongTien, ngonNgu)}
+            {dinhDangTien(tongTien + PHI_SHIP, ngonNgu)}
           </p>
         </div>
         <button
