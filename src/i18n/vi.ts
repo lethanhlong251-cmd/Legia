@@ -51,7 +51,7 @@ export const vi = {
 
   trangChu: {
     heroNhan: "Khuôn xôi Thach Lan",
-    heroTieuDe: "Đĩa xôi nổi hoa,\nđẹp cả mâm cỗ",
+    heroTieuDe: "Khuôn xôi\nthiết kế\nđộc quyền",
     heroMoTa:
       "Khuôn đóng xôi hoa sen, cá chép, Thần Tài và chữ Tài Lộc, An Khang. Dùng cho mâm cúng, tiệc nhà hay xôi bán theo hộp.",
     heroNutChinh: "Xem khuôn xôi",
@@ -138,7 +138,7 @@ export const vi = {
 
   thanhCong: {
     tieuDe: "Đặt hàng thành công",
-    moTa: "Cảm ơn bạn đã tin tưởng Thach Lan. Shop sẽ gọi điện xác nhận trong thời gian sớm nhất.",
+    moTa: "Sau khi đặt hàng thành công, quý khách vui lòng nhắn tin số điện thoại đặt hàng qua Facebook Thạch Lan để xác nhận đơn hàng.",
     maDon: "Mã đơn hàng của bạn",
     luuMa: "Bạn hãy lưu lại mã này để tiện tra cứu khi cần.",
     veTrangChu: "Về trang chủ",

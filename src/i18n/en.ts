@@ -52,7 +52,7 @@ export const en: BanDich = {
 
   trangChu: {
     heroNhan: "Thach Lan sticky rice molds",
-    heroTieuDe: "Sticky rice in bloom,\nready for the table",
+    heroTieuDe: "Exclusive design\nsticky rice\nmolds",
     heroMoTa:
       "Molds that press sticky rice into lotus, carp, God of Wealth and lettering designs. For offerings, family feasts and boxed sticky rice.",
     heroNutChinh: "See the molds",
@@ -139,7 +139,7 @@ export const en: BanDich = {
 
   thanhCong: {
     tieuDe: "Order placed",
-    moTa: "Thank you for trusting Thach Lan. We will call you shortly to confirm.",
+    moTa: "To confirm your order, please message the phone number you ordered with to our Facebook page, Thạch Lan.",
     maDon: "Your order code",
     luuMa: "Please keep this code so you can check on your order later.",
     veTrangChu: "Back to home",
