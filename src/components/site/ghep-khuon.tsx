@@ -9,6 +9,7 @@ import { monCuaBo, type BoGhep, type CoKhuon } from "@/lib/ghep-khuon";
 import { theoNgonNgu, type BanDich, type NgonNgu } from "@/i18n";
 import { ChanBang } from "./chan-bang";
 import { DongChon } from "./dong-chon";
+import { VungCuon } from "./vung-cuon";
 
 /** Mặt được chọn sẵn khi mở một cỡ: mặt đầu tiên còn hàng */
 const matMacDinh = (c: CoKhuon) => {
@@ -133,7 +134,7 @@ export function GhepKhuon({
         <legend className="font-display text-xl font-bold text-muc-900">
           {vi ? "Cỡ khuôn" : "Mold size"}
         </legend>
-        <div className="mt-3 flex flex-wrap gap-2.5">
+        <div className={`flex flex-wrap gap-2.5 ${khiThem ? "mt-2" : "mt-3"}`}>
           {bo.cacCo.map((c, i) => (
             <button
               key={c.co}
@@ -148,11 +149,11 @@ export function GhepKhuon({
         </div>
       </fieldset>
 
-      <fieldset className="mt-7">
+      <fieldset className={khiThem ? "mt-4" : "mt-7"}>
         <legend className="font-display text-xl font-bold text-muc-900">
           {vi ? "1. Vỏ khuôn" : "1. Shell"}
         </legend>
-        <div className="mt-3">
+        <div className={khiThem ? "mt-2" : "mt-3"}>
           {/* Vỏ là lựa chọn bắt buộc: luôn được tích sẵn, không bỏ được */}
           <DongChon
             anh={bo.anhVo ?? bo.anhChinh}
@@ -170,14 +171,14 @@ export function GhepKhuon({
         </div>
       </fieldset>
 
-      <fieldset className="mt-7">
+      <fieldset className={khiThem ? "mt-4" : "mt-7"}>
         <legend className="font-display text-xl font-bold text-muc-900">
           {vi ? "2. Mặt khuôn" : "2. Faces"}{" "}
           <span className="font-sans text-[15px] font-normal text-muc-500">
             {vi ? "chọn 1 hoặc nhiều mặt" : "choose one or more"}
           </span>
         </legend>
-        <div className="mt-3 space-y-2">
+        <div className={`space-y-2 ${khiThem ? "mt-2" : "mt-3"}`}>
           {co.mat.map((m) => (
             <DongChon
               key={m.id}
@@ -199,9 +200,9 @@ export function GhepKhuon({
   if (khiThem) {
     return (
       <>
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6">
+        <VungCuon chuNhac={vi ? "Xem thêm mặt khuôn" : "More faces"}>
           {phanChon}
-        </div>
+        </VungCuon>
         <ChanBang
           ngonNgu={ngonNgu}
           t={t}

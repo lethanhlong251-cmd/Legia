@@ -9,6 +9,7 @@ import { theoNgonNgu, type BanDich, type NgonNgu } from "@/i18n";
 import { ChanBang } from "./chan-bang";
 import { DongChon } from "./dong-chon";
 import { GhepKhuon } from "./ghep-khuon";
+import { VungCuon } from "./vung-cuon";
 
 export type MauChon = {
   id: string;
@@ -63,7 +64,7 @@ export function BangChonMua({
       }}
       className="bang-chon fixed inset-x-0 bottom-0 top-auto m-0 max-h-[90dvh] w-full max-w-none flex-col overflow-hidden rounded-t-2xl bg-kem-100 text-left text-muc-800 open:flex sm:inset-0 sm:m-auto sm:h-fit sm:max-h-[86dvh] sm:max-w-lg sm:rounded-2xl"
     >
-      <div className="flex shrink-0 items-center justify-between gap-4 border-b border-kem-300 bg-white px-4 py-3 sm:px-6">
+      <div className="flex shrink-0 items-center justify-between gap-4 border-b border-kem-300 bg-white px-4 py-2 sm:px-6 sm:py-3">
         <h2 className="font-display text-xl font-bold leading-snug text-muc-900">
           {ten}
         </h2>
@@ -112,7 +113,10 @@ function ChonMau({
 
   return (
     <>
-      <fieldset className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6">
+      <VungCuon
+        chuNhac={ngonNgu === "vi" ? "Xem thêm mẫu" : "More designs"}
+      >
+        <fieldset>
         <legend className="sr-only">{t.sanPham.chonPhienBan}</legend>
         <p className="font-display text-xl font-bold text-muc-900">
           {t.sanPham.chonPhienBan}{" "}
@@ -145,7 +149,8 @@ function ChonMau({
             />
           ))}
         </div>
-      </fieldset>
+        </fieldset>
+      </VungCuon>
       <ChanBang
         ngonNgu={ngonNgu}
         t={t}
