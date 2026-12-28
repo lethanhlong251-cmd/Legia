@@ -9,6 +9,7 @@ import { PHI_SHIP_CHU } from "@/lib/phi-ship";
 import { dinhDangTien, phanTramGiam } from "@/lib/dinh-dang";
 import { useGioHang } from "@/lib/gio-hang";
 import { theoNgonNgu, type BanDich, type NgonNgu } from "@/i18n";
+import { DongChon } from "./dong-chon";
 import { XemAnhLon } from "./xem-anh-lon";
 
 type BienThe = {
@@ -61,44 +62,69 @@ export function ChonMua({
   const { them } = useGioHang();
 
   const bienTheDauTien = bienThe.find((b) => b.inStock) ?? bienThe[0];
-  const [idDangChon, setIdDangChon] = useState(bienTheDauTien?.id ?? "");
+  // Khách tích được nhiều mẫu cùng lúc, mẫu đầu tiên còn hàng được tích sẵn
+  const [idChon, setIdChon] = useState<string[]>(
+    bienTheDauTien ? [bienTheDauTien.id] : [],
+  );
   const [soLuong, setSoLuong] = useState(1);
   const [anhDangXem, setAnhDangXem] = useState(0);
   const [vuaThem, setVuaThem] = useState(false);
   const [moKhungXemAnh, setMoKhungXemAnh] = useState(false);
 
-  const dangChon = bienThe.find((b) => b.id === idDangChon) ?? bienTheDauTien;
+  const cacChon = bienThe.filter((b) => idChon.includes(b.id));
+  const tong = cacChon.reduce((t, b) => t + b.price, 0) * soLuong;
   const tenSanPham = theoNgonNgu(ngonNgu, sanPham.nameVi, sanPham.nameEn);
-  const conBan = sanPham.inStock && (dangChon?.inStock ?? false);
-  const giamGia = phanTramGiam(dangChon?.price ?? 0, dangChon?.comparePrice);
+  const conHang = sanPham.inStock && bienThe.some((b) => b.inStock);
+  const conBan =
+    conHang && cacChon.length > 0 && cacChon.every((b) => b.inStock);
+  const giamGia = phanTramGiam(
+    cacChon[0]?.price ?? 0,
+    cacChon[0]?.comparePrice,
+  );
 
-  function taoMonHang() {
-    if (!dangChon) return null;
-    return {
-      variantId: dangChon.id,
-      productSlug: sanPham.slug,
-      productName: tenSanPham,
-      variantLabel: theoNgonNgu(ngonNgu, dangChon.labelVi, dangChon.labelEn),
-      sku: sanPham.sku,
-      imageUrl: anh[0]?.url ?? "",
-      unitPrice: dangChon.price,
-    };
+  /** Ảnh riêng của một mẫu: ảnh có chú thích kết thúc bằng tên mẫu */
+  const viTriAnh = (b: BienThe) =>
+    anh.findIndex((a) => a.altVi?.endsWith(`— ${b.labelVi}`));
+  const anhCua = (b: BienThe) => anh[Math.max(0, viTriAnh(b))]?.url ?? "";
+
+  function batTat(b: BienThe) {
+    const dangCo = idChon.includes(b.id);
+    setIdChon(
+      dangCo ? idChon.filter((id) => id !== b.id) : [...idChon, b.id],
+    );
+    // Vừa tích mẫu nào thì ảnh lớn chuyển sang mẫu đó
+    if (!dangCo && viTriAnh(b) >= 0) setAnhDangXem(viTriAnh(b));
+  }
+
+  function themCacMon(moNgan: boolean) {
+    if (!conBan) return false;
+    cacChon.forEach((b, i) =>
+      them(
+        {
+          variantId: b.id,
+          productSlug: sanPham.slug,
+          productName: tenSanPham,
+          variantLabel: theoNgonNgu(ngonNgu, b.labelVi, b.labelEn),
+          sku: sanPham.sku,
+          imageUrl: anhCua(b),
+          unitPrice: b.price,
+        },
+        soLuong,
+        moNgan && i === cacChon.length - 1,
+      ),
+    );
+    return true;
   }
 
   function themVaoGio() {
-    const mon = taoMonHang();
-    if (!mon) return;
-    them(mon, soLuong);
+    if (!themCacMon(true)) return;
     setVuaThem(true);
     setTimeout(() => setVuaThem(false), 2200);
   }
 
   function muaNgay() {
-    const mon = taoMonHang();
-    if (!mon) return;
     // Không bật ngăn giỏ hàng vì đang chuyển thẳng sang trang thanh toán
-    them(mon, soLuong, false);
-    router.push(`/${ngonNgu}/thanh-toan`);
+    if (themCacMon(false)) router.push(`/${ngonNgu}/thanh-toan`);
   }
 
   return (
@@ -183,75 +209,47 @@ export function ChonMua({
       {khungChon}
       {!khungChon && (
       <div>
-        {/* Giá */}
-        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <span className="font-display text-[2rem] font-semibold leading-none text-son-700">
-            {dinhDangTien(dangChon?.price ?? 0, ngonNgu)}
-          </span>
-          {dangChon?.comparePrice ? (
-            <span className="text-lg text-muc-400 line-through">
-              {dinhDangTien(dangChon.comparePrice, ngonNgu)}
-            </span>
-          ) : null}
-        </div>
-
-        <p className="mt-2 text-[13px] text-muc-500">
-          {ngonNgu === "vi"
-            ? `Phí vận chuyển đồng giá ${PHI_SHIP_CHU.vi} mỗi đơn, giao toàn quốc`
-            : `Plus a flat ${PHI_SHIP_CHU.en} delivery fee per order, nationwide`}
-        </p>
-
-        {/* Chọn cỡ */}
-        <div className="mt-7">
-          <h2 className="text-[13px] font-semibold text-muc-600">
+        <fieldset>
+          <legend className="font-display text-xl font-bold text-muc-900">
             {t.sanPham.chonPhienBan}
-          </h2>
-          <div className="mt-3 space-y-2.5">
-            {bienThe.map((b) => {
-              const dangChonCai = b.id === idDangChon;
-              const ghiChu = theoNgonNgu(ngonNgu, b.noteVi, b.noteEn);
-              return (
-                <button
-                  key={b.id}
-                  type="button"
-                  disabled={!b.inStock}
-                  onClick={() => setIdDangChon(b.id)}
-                  className={`flex w-full items-center justify-between gap-4 rounded-lg border px-4 py-3.5 text-left transition-all ${
-                    dangChonCai
-                      ? "border-son-700 bg-son-50 ring-1 ring-son-700"
-                      : "border-kem-400 bg-white hover:border-dong-400"
-                  } ${!b.inStock ? "cursor-not-allowed opacity-45" : ""}`}
-                >
-                  <span className="min-w-0">
-                    <span className="block text-[15px] font-semibold text-muc-800">
-                      {theoNgonNgu(ngonNgu, b.labelVi, b.labelEn)}
-                    </span>
-                    {ghiChu && (
-                      <span className="mt-0.5 block text-xs text-muc-500">
-                        {ghiChu}
-                      </span>
-                    )}
-                  </span>
-                  <span className="shrink-0 text-right">
-                    <span className="block font-semibold text-son-700">
-                      {dinhDangTien(b.price, ngonNgu)}
-                    </span>
-                    {b.comparePrice ? (
-                      <span className="block text-xs text-muc-400 line-through">
-                        {dinhDangTien(b.comparePrice, ngonNgu)}
-                      </span>
-                    ) : null}
-                  </span>
-                </button>
-              );
-            })}
+            {bienThe.length > 1 && (
+              <span className="font-sans text-[15px] font-normal text-muc-500">
+                {" "}
+                {ngonNgu === "vi" ? "chọn 1 hoặc nhiều mẫu" : "choose one or more"}
+              </span>
+            )}
+          </legend>
+          <div className="mt-3 space-y-2">
+            {bienThe.map((b) => (
+              <DongChon
+                key={b.id}
+                anh={anhCua(b)}
+                ten={theoNgonNgu(ngonNgu, b.labelVi, b.labelEn)}
+                gia={
+                  b.inStock ? dinhDangTien(b.price, ngonNgu) : t.sanPham.hetHang
+                }
+                giaGach={
+                  b.inStock && b.comparePrice
+                    ? dinhDangTien(b.comparePrice, ngonNgu)
+                    : undefined
+                }
+                ghiChu={theoNgonNgu(ngonNgu, b.noteVi, b.noteEn)}
+                dang={idChon.includes(b.id) && b.inStock}
+                conHang={b.inStock}
+                // Chỉ có một mẫu thì luôn tích sẵn, không cần bỏ
+                khoa={bienThe.length === 1}
+                onDoi={() => batTat(b)}
+              />
+            ))}
           </div>
-        </div>
+        </fieldset>
 
         {/* Số lượng */}
         <div className="mt-7 flex items-center gap-4">
           <span className="text-[13px] font-semibold text-muc-600">
             {t.sanPham.soLuong}
+            {cacChon.length > 1 &&
+              (ngonNgu === "vi" ? " mỗi mẫu" : " of each")}
           </span>
           <div className="flex items-center rounded-md border border-kem-400 bg-white">
             <button
@@ -278,8 +276,48 @@ export function ChonMua({
           </div>
         </div>
 
+        {/* Tổng tiền các mẫu đã tích */}
+        <div className="mt-7 rounded-xl bg-la-50 p-5 sm:p-6">
+          {cacChon.length > 0 && (
+            <dl className="mb-4 space-y-1.5 border-b border-la-200 pb-4 text-[15px] text-muc-700">
+              {cacChon.map((b) => (
+                <div key={b.id} className="flex justify-between gap-4">
+                  <dt>
+                    {theoNgonNgu(ngonNgu, b.labelVi, b.labelEn)}
+                    {soLuong > 1 && ` × ${soLuong}`}
+                  </dt>
+                  <dd>{dinhDangTien(b.price * soLuong, ngonNgu)}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          <p
+            aria-live="polite"
+            className="flex items-baseline justify-between gap-4"
+          >
+            <span className="text-[15px] font-semibold text-muc-800">
+              {t.gioHang.tamTinh}
+            </span>
+            <span className="font-display text-3xl font-bold leading-none text-son-700">
+              {dinhDangTien(tong, ngonNgu)}
+            </span>
+          </p>
+          <p className="mt-2 text-[13px] text-muc-500">
+            {ngonNgu === "vi"
+              ? `Phí vận chuyển đồng giá ${PHI_SHIP_CHU.vi} mỗi đơn, giao toàn quốc`
+              : `Plus a flat ${PHI_SHIP_CHU.en} delivery fee per order, nationwide`}
+          </p>
+          {conHang && cacChon.length === 0 && (
+            <p className="mt-3 text-[15px] font-medium text-son-700">
+              {ngonNgu === "vi"
+                ? "Chọn ít nhất một mẫu để đặt."
+                : "Choose at least one design to order."}
+            </p>
+          )}
+        </div>
+
         {/* Nút mua — chỉ hiện trên máy tính, điện thoại dùng thanh cố định dưới cùng */}
-        <div className="mt-7 hidden gap-3 lg:flex">
+        <div className="mt-5 hidden gap-3 lg:flex">
           <button
             type="button"
             onClick={themVaoGio}
@@ -304,11 +342,11 @@ export function ChonMua({
             disabled={!conBan}
             className="nut-chinh flex-1"
           >
-            {conBan ? t.sanPham.muaNgay : t.sanPham.hetHang}
+            {conHang ? t.sanPham.muaNgay : t.sanPham.hetHang}
           </button>
         </div>
 
-        {!conBan && (
+        {!conHang && (
           <p className="mt-3 text-center text-sm text-muc-500">
             {ngonNgu === "vi"
               ? "Mẫu này đang tạm hết hàng."
@@ -355,13 +393,13 @@ export function ChonMua({
           disabled={!conBan}
           className="flex h-14 flex-1 flex-col items-center justify-center rounded-md border-2 border-son-700 bg-son-700 leading-tight text-kem-50 transition-colors active:bg-son-800 disabled:cursor-not-allowed disabled:opacity-40"
         >
-          {conBan ? (
+          {conHang ? (
             <>
               <span className="text-[13px] font-semibold">
                 {t.sanPham.muaNgay}
               </span>
               <span className="mt-0.5 text-[15px] font-bold">
-                {dinhDangTien(dangChon?.price ?? 0, ngonNgu)}
+                {dinhDangTien(tong, ngonNgu)}
               </span>
             </>
           ) : (
