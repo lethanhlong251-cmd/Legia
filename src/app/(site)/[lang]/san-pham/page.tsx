@@ -47,6 +47,7 @@ export default async function TrangDanhSachSanPham({
   const boLoc: BoLoc = {
     soMat: Number.isFinite(soMatChon) && soMatChon > 0 ? soMatChon : undefined,
     co: layChuoi("co"),
+    slugDanhMuc: layChuoi("loai"),
     sapXep:
       sapChon === "gia-tang" || sapChon === "gia-giam" ? sapChon : "mac-dinh",
   };
@@ -83,6 +84,7 @@ export default async function TrangDanhSachSanPham({
         <Suspense fallback={<div className="h-40 rounded-lg bg-kem-200" />}>
           <BoLocSanPham
             ngonNgu={lang}
+            danhMuc={dem.danhMuc}
             soMat={dem.soMat}
             co={dem.co}
             tong={dem.tong}

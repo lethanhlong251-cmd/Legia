@@ -84,8 +84,16 @@ export async function demTheoBoLoc() {
     }
   }
 
+  const danhMuc = await layDanhMuc();
+
   return {
     tong: tatCa.length,
+    danhMuc: danhMuc.map((d) => ({
+      slug: d.slug,
+      nameVi: d.nameVi,
+      nameEn: d.nameEn,
+      soLuong: d._count.products,
+    })),
     soMat: [...theoSoMat.entries()]
       .sort((a, b) => a[0] - b[0])
       .map(([giaTri, soLuong]) => ({ giaTri, soLuong })),

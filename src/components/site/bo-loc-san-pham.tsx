@@ -10,6 +10,7 @@ import type { NgonNgu } from "@/i18n";
  * BỘ LỌC SẢN PHẨM
  * ---------------
  * Lựa chọn được ghi thẳng vào địa chỉ trang, ví dụ:
+ *   /vi/san-pham?loai=khuon-xoi
  *   /vi/san-pham?mat=4&co=150g&sap=gia-tang
  *
  * Nhờ vậy khách gửi đường dẫn cho bạn bè thì mở ra vẫn đúng bộ lọc đó,
@@ -17,15 +18,23 @@ import type { NgonNgu } from "@/i18n";
  */
 
 type MucDem = { giaTri: number | string; soLuong: number };
+type MucDanhMuc = {
+  slug: string;
+  nameVi: string;
+  nameEn: string;
+  soLuong: number;
+};
 
 export function BoLocSanPham({
   ngonNgu,
+  danhMuc,
   soMat,
   co,
   tong,
   soKetQua,
 }: {
   ngonNgu: NgonNgu;
+  danhMuc: MucDanhMuc[];
   soMat: MucDem[];
   co: MucDem[];
   tong: number;
@@ -36,10 +45,13 @@ export function BoLocSanPham({
   const [dangDoi, batDauDoi] = useTransition();
 
   const vi = ngonNgu === "vi";
+  const loaiDangChon = thamSo.get("loai");
   const matDangChon = thamSo.get("mat");
   const coDangChon = thamSo.get("co");
   const sapDangChon = thamSo.get("sap") ?? "mac-dinh";
-  const dangLoc = Boolean(matDangChon || coDangChon || thamSo.get("sap"));
+  const dangLoc = Boolean(
+    loaiDangChon || matDangChon || coDangChon || thamSo.get("sap"),
+  );
 
   function doiThamSo(ten: string, giaTri: string | null) {
     const moi = new URLSearchParams(thamSo.toString());
@@ -72,6 +84,27 @@ export function BoLocSanPham({
       className={`transition-opacity ${dangDoi ? "opacity-60" : "opacity-100"}`}
     >
       <div className="flex flex-col gap-4 rounded-lg border border-kem-300 bg-kem-50 p-4 sm:p-5">
+        {/* Lọc theo danh mục, chỉ hiện khi có từ 2 danh mục trở lên */}
+        {danhMuc.length > 1 && (
+          <div className="flex flex-wrap items-center gap-2 border-b border-kem-300 pb-4">
+            <span className="mr-1 w-full text-[11px] font-semibold uppercase tracking-[0.14em] text-muc-500 sm:w-auto">
+              {vi ? "Danh mục" : "Category"}
+            </span>
+            {danhMuc.map((d) => (
+              <button
+                key={d.slug}
+                type="button"
+                onClick={() => doiThamSo("loai", d.slug)}
+                aria-pressed={loaiDangChon === d.slug}
+                className={kieuNut(loaiDangChon === d.slug)}
+              >
+                {vi ? d.nameVi : d.nameEn}
+                <span className="ml-1.5 opacity-60">{d.soLuong}</span>
+              </button>
+            ))}
+          </div>
+        )}
+
         {/* Lọc theo số mặt */}
         <div className="flex flex-wrap items-center gap-2">
           <span className="mr-1 w-full text-[11px] font-semibold uppercase tracking-[0.14em] text-muc-500 sm:w-auto">
