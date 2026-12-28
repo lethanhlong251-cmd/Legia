@@ -6,6 +6,9 @@ import { ChevronDown } from "lucide-react";
 /**
  * Vùng cuộn trong bảng chọn. Khi bên dưới còn mẫu chưa thấy thì hiện nút nhắc,
  * vì trên điện thoại nhỏ khách dễ tưởng danh sách chỉ có bấy nhiêu.
+ *
+ * Chiều cao tính thẳng theo màn hình, trừ 12.5rem cho tiêu đề và chân bảng.
+ * KHÔNG dùng flex-1 ở đây: Safari trên iPhone sẽ ép vùng này về chiều cao 0.
  */
 export function VungCuon({
   children,
@@ -32,10 +35,10 @@ export function VungCuon({
   }, []);
 
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col">
+    <div className="relative">
       <div
         ref={vung}
-        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-6 pt-3 sm:px-6"
+        className="max-h-[calc(90dvh-12.5rem)] overflow-y-auto overscroll-contain px-4 pb-6 pt-3 sm:px-6"
       >
         {children}
       </div>

@@ -23,7 +23,7 @@ export function ChanBang({
   khiBam: () => void;
 }) {
   return (
-    <div className="shrink-0 border-t border-kem-300 bg-white px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-3 sm:px-6">
+    <div className="relative border-t border-kem-300 bg-white px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-3 sm:px-6">
       {!datDuoc && (
         <p className="mb-2 text-[15px] font-medium text-son-700">{loiNhac}</p>
       )}
