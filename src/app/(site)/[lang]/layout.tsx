@@ -58,12 +58,6 @@ export async function generateMetadata({
       : ["sticky rice mold", "xoi mold", "vietnamese sticky rice mold", "Thach Lan"],
     alternates: {
       canonical: `/${lang}`,
-      languages: {
-        vi: "/vi",
-        en: "/en",
-        // Máy tìm kiếm gặp ngôn ngữ nào không khớp thì đưa về bản tiếng Việt
-        "x-default": "/vi",
-      },
     },
     ...thongTinChiaSe({ lang, duongDan: "" }),
     robots: { index: true, follow: true },

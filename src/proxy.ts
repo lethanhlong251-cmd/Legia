@@ -6,12 +6,9 @@ import { laQuanTriVien, trangTamDong, webDangTamDong } from "@/lib/tam-dong";
  * Tự động thêm mã ngôn ngữ vào đường dẫn.
  *   /               →  /vi
  *   /san-pham       →  /vi/san-pham
- *   /en/san-pham    →  giữ nguyên
+ *   /en/san-pham    →  /vi/san-pham (web đã bỏ tiếng Anh)
  *
- * Đây là shop Việt Nam nên mặc định luôn là tiếng Việt, bất kể trình duyệt
- * của khách đang đặt ngôn ngữ gì — nhiều người Việt dùng điện thoại cài
- * tiếng Anh, trước đây họ vào web lại ra bản tiếng Anh.
- * Muốn xem bản tiếng Anh thì bấm nút EN ở đầu trang, hoặc vào thẳng /en.
+ * Đây là shop Việt Nam nên website chỉ có tiếng Việt.
  *
  * Ngoài ra: khi website đang TẠM ĐÓNG (bật trong /admin → Cài đặt), khách
  * chỉ thấy trang "Tạm nghỉ". Người đã đăng nhập quản trị vẫn xem bình thường.
@@ -25,8 +22,15 @@ export async function proxy(request: NextRequest) {
     (await webDangTamDong()) &&
     !(await laQuanTriVien((ten) => request.cookies.get(ten)?.value))
   ) {
-    const tiengAnh = pathname === "/en" || pathname.startsWith("/en/");
-    return trangTamDong(tiengAnh);
+    return trangTamDong(false);
+  }
+
+  // Bản tiếng Anh đã bỏ: link cũ chuyển hẳn sang trang tiếng Việt tương ứng,
+  // để khách và Google không gặp trang lỗi
+  if (pathname === "/en" || pathname.startsWith("/en/")) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/vi${pathname.slice(3)}`;
+    return NextResponse.redirect(url, 308);
   }
 
   const daCoNgonNgu = CAC_NGON_NGU.some(

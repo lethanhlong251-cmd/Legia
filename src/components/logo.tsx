@@ -48,7 +48,7 @@ export function Logo({
       />
       <span className="flex flex-col leading-none">
         <span
-          className={`whitespace-nowrap font-display text-xl font-bold min-[400px]:text-2xl ${
+          className={`whitespace-nowrap font-display text-xl font-bold min-[360px]:text-2xl ${
             toi ? "text-kem-50" : "text-muc-900"
           }`}
         >

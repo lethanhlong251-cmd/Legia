@@ -154,7 +154,7 @@ export function QuanLyDanhMuc({ danhSach }: { danhSach: DanhMuc[] }) {
 
               <div>
                 <label htmlFor="dm-nameVi" className="nhan-o-nhap">
-                  Tên (tiếng Việt) <span className="text-son-700">*</span>
+                  Tên <span className="text-son-700">*</span>
                 </label>
                 <input
                   id="dm-nameVi"
@@ -165,17 +165,11 @@ export function QuanLyDanhMuc({ danhSach }: { danhSach: DanhMuc[] }) {
                 />
               </div>
 
-              <div>
-                <label htmlFor="dm-nameEn" className="nhan-o-nhap">
-                  Tên (tiếng Anh)
-                </label>
-                <input
-                  id="dm-nameEn"
-                  name="nameEn"
-                  defaultValue={duLieuSua?.nameEn ?? ""}
-                  className="o-nhap"
-                />
-              </div>
+              <input
+                type="hidden"
+                name="nameEn"
+                value={duLieuSua?.nameEn ?? ""}
+              />
 
               <div>
                 <label htmlFor="dm-slug" className="nhan-o-nhap">

@@ -83,6 +83,7 @@ export const vi = {
     moTaSanPham: "Mô tả",
     thongSo: "Thông số",
     sanPhamKhac: "Mẫu khuôn khác",
+    xemKhuonNay: "Xem khuôn này",
     xemKhuonKhac: "Quay lại xem các khuôn khác",
     khongCoSanPham: "Chưa có sản phẩm nào trong mục này.",
     tuGia: "Từ",

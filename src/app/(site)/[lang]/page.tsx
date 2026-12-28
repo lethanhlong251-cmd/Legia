@@ -4,17 +4,16 @@ import { notFound } from "next/navigation";
 
 import { layBanDich, laNgonNguHopLe, theoNgonNgu } from "@/i18n";
 import { laySanPham } from "@/lib/du-lieu";
-import { dinhDangTien } from "@/lib/dinh-dang";
-import { docBoGhep, type BoGhep } from "@/lib/ghep-khuon";
-import { NutThemSanPham, TheSanPham } from "@/components/site/the-san-pham";
-import { GhepKhuon } from "@/components/site/ghep-khuon";
+import { TheSanPham } from "@/components/site/the-san-pham";
 
 /** Mẫu lên ảnh mở đầu. Đổi mẫu khác: sửa đường dẫn này. */
 const MAU_MO_DAU = "set-khuon-xoi-13cm-sen-de-tien";
 
 /**
  * TRANG CHỦ — khuôn xôi.
- * Mở đầu → ghép khuôn → tất cả mẫu → cách đóng xôi.
+ * Chỉ giới thiệu hình ảnh và dẫn khách vào xem khuôn, không đặt nút thêm vào
+ * giỏ hay chọn vỏ, chọn mặt ở đây để khỏi rối. Chọn mua ở trang từng khuôn.
+ * Mở đầu → các mẫu → cách đóng xôi.
  */
 export default async function TrangChu({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -26,13 +25,6 @@ export default async function TrangChu({ params }: PageProps<"/[lang]">) {
 
   const moDau = tatCa.find((s) => s.slug === MAU_MO_DAU) ?? tatCa[0];
   const anhMoDau = moDau?.images.find((a) => a.isMain) ?? moDau?.images[0];
-  const cacBo = tatCa
-    .map(docBoGhep)
-    .filter((b): b is BoGhep => b !== null && b.inStock);
-  // Ảnh chụp vỏ khuôn và phần nhấn, minh hoạ cho mục ghép khuôn
-  const anhVo = tatCa
-    .find((s) => s.slug === "khuon-xoi-tron-tuy-chon")
-    ?.images.find((a) => a.altVi?.includes("Vỏ khuôn"));
 
   const camKet = [
     t.camKet.khongChuyenKhoan,
@@ -72,45 +64,30 @@ export default async function TrangChu({ params }: PageProps<"/[lang]">) {
               {t.trangChu.heroMoTa}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={`/${lang}/san-pham`} className="nut-dong">
+              <Link
+                href={`/${lang}/san-pham`}
+                className="nut-dong min-h-14 w-full px-10 text-lg sm:w-auto"
+              >
                 {t.trangChu.heroNutChinh}
               </Link>
             </div>
           </div>
 
           {moDau && anhMoDau && (
-            <div className="relative aspect-square lg:aspect-auto lg:min-h-[640px]">
-              <Link
-                href={`/${lang}/san-pham/${moDau.slug}`}
-                className="absolute inset-0"
-              >
-                <Image
-                  src={anhMoDau.url}
-                  alt={theoNgonNgu(lang, moDau.nameVi, moDau.nameEn)}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 720px"
-                  className="object-cover"
-                />
-              </Link>
-              <div className="absolute bottom-4 left-4 rounded-lg bg-white px-4 py-3 text-muc-900 sm:bottom-6 sm:left-6">
-                <Link
-                  href={`/${lang}/san-pham/${moDau.slug}`}
-                  className="block text-[15px] font-semibold hover:text-son-700"
-                >
-                  {theoNgonNgu(lang, moDau.nameVi, moDau.nameEn)}
-                </Link>
-                <span className="mt-0.5 block font-display text-xl font-bold text-son-700">
-                  {dinhDangTien(
-                    Math.min(...moDau.variants.map((b) => b.price)),
-                    lang,
-                  )}
-                </span>
-                <div className="mt-3">
-                  <NutThemSanPham sanPham={moDau} ngonNgu={lang} t={t} />
-                </div>
-              </div>
-            </div>
+            <Link
+              href={`/${lang}/san-pham`}
+              aria-label={t.trangChu.heroNutChinh}
+              className="relative block aspect-square lg:aspect-auto lg:min-h-[640px]"
+            >
+              <Image
+                src={anhMoDau.url}
+                alt={theoNgonNgu(lang, moDau.nameVi, moDau.nameEn)}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 720px"
+                className="object-cover"
+              />
+            </Link>
           )}
         </div>
       </section>
@@ -129,60 +106,29 @@ export default async function TrangChu({ params }: PageProps<"/[lang]">) {
         </ul>
       </section>
 
-      {/* ============ GHÉP KHUÔN ============ */}
-      {cacBo.length > 0 && (
-        <section
-          id="ghep-khuon"
-          className="khung scroll-mt-20 grid gap-10 py-16 sm:py-24 lg:grid-cols-[1fr_1.5fr] lg:gap-16"
-        >
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <h2 className="text-4xl sm:text-5xl">
-              {vi ? "Một vỏ, nhiều mặt" : "One shell, many faces"}
-            </h2>
-            <p className="mt-5 max-w-md text-[17px] leading-relaxed text-muc-600">
-              {vi
-                ? "Khuôn gồm vỏ và mặt hoa văn tháo rời. Mua một vỏ kèm các mặt bạn thích, rồi thay mặt theo dịp: Tài Lộc ngày khai trương, An Khang ngày Tết, hoa đào cho bữa tiệc nhà."
-                : "Each mold is a shell with removable pattern faces. Buy one shell with the faces you like, then change the face to suit the day."}
-            </p>
-            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muc-500">
-              {vi
-                ? "Hàng đặt trước: khuôn tròn 7-10 ngày, khuôn Thần Tài 1-2 tuần."
-                : "Made to order: round molds take 7-10 days, God of Wealth molds 1-2 weeks."}
-            </p>
-            {anhVo && (
-              <div className="relative mt-8 hidden aspect-[4/3] max-w-md overflow-hidden rounded-xl lg:block">
-                <Image
-                  src={anhVo.url}
-                  alt={
-                    vi
-                      ? "Vỏ khuôn tròn 16 múi và phần nhấn"
-                      : "Round scalloped shell and press"
-                  }
-                  fill
-                  sizes="450px"
-                  className="object-cover"
-                />
-              </div>
-            )}
-          </div>
-          <GhepKhuon ngonNgu={lang} t={t} cacBo={cacBo} />
-        </section>
-      )}
-
       {/* ============ CÁC MẪU ============ */}
       <section className="bg-kem-200">
         <div className="khung py-16 sm:py-24">
           <h2 className="text-4xl sm:text-5xl">{t.trangChu.noiBatTieuDe}</h2>
           <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
             {tatCa.slice(0, 8).map((sp) => (
-              <TheSanPham key={sp.id} sanPham={sp} ngonNgu={lang} t={t} />
+              <TheSanPham
+                key={sp.id}
+                sanPham={sp}
+                ngonNgu={lang}
+                t={t}
+                chiXem
+              />
             ))}
           </div>
-          {tatCa.length > 8 && (
-            <Link href={`/${lang}/san-pham`} className="lien-ket-gach mt-10">
+          <div className="mt-12 text-center">
+            <Link
+              href={`/${lang}/san-pham`}
+              className="nut-xanh min-h-14 w-full px-10 text-lg sm:w-auto"
+            >
               {t.trangChu.tatCaSanPham}
             </Link>
-          )}
+          </div>
         </div>
       </section>
 

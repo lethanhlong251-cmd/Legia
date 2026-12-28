@@ -20,7 +20,7 @@ trung thu độc quyền do Thach Lan thiết kế.
 ## Tính năng
 
 **Phía khách hàng**
-- Song ngữ Việt – Anh (`/vi` và `/en`), tự chọn theo ngôn ngữ trình duyệt
+- Chỉ có tiếng Việt (`/vi`); địa chỉ `/en` cũ tự chuyển sang `/vi`
 - Danh sách và trang chi tiết sản phẩm, nhiều cỡ giá cho mỗi mẫu
 - Giỏ hàng lưu trong trình duyệt, đồng bộ giữa nhiều tab
 - Đặt hàng COD, không yêu cầu chuyển khoản trước, không cần đăng ký tài khoản

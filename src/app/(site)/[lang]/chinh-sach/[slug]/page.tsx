@@ -3,12 +3,12 @@ import { thongTinChiaSe } from "@/lib/chia-se";
 import { notFound } from "next/navigation";
 import { AlertTriangle } from "lucide-react";
 
-import { laNgonNguHopLe, type NgonNgu } from "@/i18n";
+import { CAC_NGON_NGU, laNgonNguHopLe, type NgonNgu } from "@/i18n";
 import { CHINH_SACH, type MaChinhSach } from "@/noi-dung/chinh-sach";
 
 export async function generateStaticParams() {
   return Object.keys(CHINH_SACH).flatMap((slug) =>
-    ["vi", "en"].map((lang) => ({ lang, slug })),
+    CAC_NGON_NGU.map((lang) => ({ lang, slug })),
   );
 }
 

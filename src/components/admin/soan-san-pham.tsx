@@ -291,26 +291,13 @@ export function SoanSanPham({
           <div className="mt-5 grid gap-5 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <label htmlFor="nameVi" className="nhan-o-nhap">
-                Tên sản phẩm (tiếng Việt) <span className="text-son-700">*</span>
+                Tên sản phẩm <span className="text-son-700">*</span>
               </label>
               <input
                 id="nameVi"
                 value={sp.nameVi}
                 onChange={(e) => sua("nameVi", e.target.value)}
                 placeholder="Ví dụ: Sen tứ quý"
-                className="o-nhap"
-              />
-            </div>
-
-            <div className="sm:col-span-2">
-              <label htmlFor="nameEn" className="nhan-o-nhap">
-                Tên sản phẩm (tiếng Anh)
-              </label>
-              <input
-                id="nameEn"
-                value={sp.nameEn}
-                onChange={(e) => sua("nameEn", e.target.value)}
-                placeholder="Để trống thì website tiếng Anh dùng tên tiếng Việt"
                 className="o-nhap"
               />
             </div>
@@ -357,18 +344,6 @@ export function SoanSanPham({
                 className="o-nhap"
               />
             </div>
-
-            <div className="sm:col-span-2">
-              <label htmlFor="shortDescEn" className="nhan-o-nhap">
-                Mô tả ngắn (tiếng Anh)
-              </label>
-              <input
-                id="shortDescEn"
-                value={sp.shortDescEn}
-                onChange={(e) => sua("shortDescEn", e.target.value)}
-                className="o-nhap"
-              />
-            </div>
           </div>
         </section>
 
@@ -403,20 +378,11 @@ export function SoanSanPham({
               >
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="nhan-o-nhap">Tên cỡ (tiếng Việt)</label>
+                    <label className="nhan-o-nhap">Tên cỡ</label>
                     <input
                       value={b.labelVi}
                       onChange={(e) => suaBienThe(i, "labelVi", e.target.value)}
                       placeholder="Cỡ 150g"
-                      className="o-nhap"
-                    />
-                  </div>
-                  <div>
-                    <label className="nhan-o-nhap">Tên cỡ (tiếng Anh)</label>
-                    <input
-                      value={b.labelEn}
-                      onChange={(e) => suaBienThe(i, "labelEn", e.target.value)}
-                      placeholder="150g"
                       className="o-nhap"
                     />
                   </div>
@@ -594,7 +560,7 @@ export function SoanSanPham({
           <div className="mt-5 space-y-5">
             <div>
               <label htmlFor="descVi" className="nhan-o-nhap">
-                Mô tả (tiếng Việt)
+                Mô tả
               </label>
               <textarea
                 id="descVi"
@@ -606,19 +572,6 @@ export function SoanSanPham({
               <p className="mt-1 text-[11px] text-muc-500">
                 Xuống dòng trong ô này sẽ hiện đúng như vậy trên website.
               </p>
-            </div>
-
-            <div>
-              <label htmlFor="descEn" className="nhan-o-nhap">
-                Mô tả (tiếng Anh)
-              </label>
-              <textarea
-                id="descEn"
-                rows={6}
-                value={sp.descEn}
-                onChange={(e) => sua("descEn", e.target.value)}
-                className="o-nhap resize-y"
-              />
             </div>
 
             <div>

@@ -265,7 +265,7 @@ Các việc sau phải sửa trong code, không làm được trong admin:
 | Sửa nội dung chính sách đổi trả, vận chuyển, bảo mật | `src/noi-dung/chinh-sach.ts` |
 | Sửa nội dung trang Hướng dẫn dùng khuôn | `src/app/(site)/[lang]/huong-dan/page.tsx` |
 | Sửa câu chuyện thương hiệu ở trang Giới thiệu | `src/app/(site)/[lang]/gioi-thieu/page.tsx` |
-| Sửa chữ trên nút, tiêu đề mục | `src/i18n/vi.ts` và `src/i18n/en.ts` |
+| Sửa chữ trên nút, tiêu đề mục | `src/i18n/vi.ts` |
 | Đổi màu sắc toàn website | `src/app/globals.css`, khối `@theme` |
 | Gắn Google Analytics / Facebook Pixel | `src/app/(site)/[lang]/layout.tsx` |
 

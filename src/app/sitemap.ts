@@ -31,11 +31,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: new Date(),
         changeFrequency: "weekly",
         priority: trang.uuTien,
-        alternates: {
-          languages: Object.fromEntries(
-            CAC_NGON_NGU.map((ng) => [ng, `${GOC}/${ng}${trang.duong}`]),
-          ),
-        },
       });
     }
 
@@ -45,11 +40,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: sp.updatedAt,
         changeFrequency: "weekly",
         priority: 0.8,
-        alternates: {
-          languages: Object.fromEntries(
-            CAC_NGON_NGU.map((ng) => [ng, `${GOC}/${ng}/san-pham/${sp.slug}`]),
-          ),
-        },
       });
     }
   }

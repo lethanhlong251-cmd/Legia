@@ -34,13 +34,6 @@ export function DauTrang({
     { nhan: t.dieuHuong.lienHe, dich: g("/lien-he") },
   ];
 
-  // Đường dẫn tương ứng ở ngôn ngữ kia, để nút đổi ngôn ngữ giữ nguyên trang
-  const duongDanNgonNguKhac = (() => {
-    const khac: NgonNgu = ngonNgu === "vi" ? "en" : "vi";
-    const conLai = duongDan.replace(/^\/(vi|en)/, "") || "";
-    return `/${khac}${conLai}`;
-  })();
-
   return (
     <>
       {/* Dải thông báo trên cùng */}
@@ -90,15 +83,6 @@ export function DauTrang({
                 {dinhDangSdt(hotline)}
               </a>
             )}
-
-            {/* Đổi ngôn ngữ */}
-            <Link
-              href={duongDanNgonNguKhac}
-              className="flex h-11 items-center px-1.5 text-sm sm:px-2 font-medium text-la-100 transition-colors hover:text-white"
-              aria-label={ngonNgu === "vi" ? "Switch to English" : "Chuyển sang tiếng Việt"}
-            >
-              {ngonNgu === "vi" ? "EN" : "VI"}
-            </Link>
 
             {/* Giỏ hàng — nút vàng đặc và số đỏ to để khách nhận ra ngay */}
             <Link

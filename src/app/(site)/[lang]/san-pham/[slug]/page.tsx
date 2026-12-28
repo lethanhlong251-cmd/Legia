@@ -12,7 +12,7 @@ import {
   Truck,
 } from "lucide-react";
 
-import { layBanDich, laNgonNguHopLe, theoNgonNgu } from "@/i18n";
+import { CAC_NGON_NGU, layBanDich, laNgonNguHopLe, theoNgonNgu } from "@/i18n";
 import {
   laySanPhamLienQuan,
   laySanPhamTheoSlug,
@@ -32,7 +32,7 @@ export async function generateStaticParams() {
     select: { slug: true },
   });
   return danhSach.flatMap((sp) =>
-    ["vi", "en"].map((lang) => ({ lang, slug: sp.slug })),
+    CAC_NGON_NGU.map((lang) => ({ lang, slug: sp.slug })),
   );
 }
 
@@ -330,6 +330,17 @@ export default async function TrangChiTietSanPham({
               </div>
             </dl>
           </div>
+        </div>
+
+        {/* Đọc hết thông tin mà chưa ưng thì có ngay lối xem khuôn khác */}
+        <div className="mt-10 text-center">
+          <Link
+            href={`/${lang}/san-pham`}
+            className="nut-xanh w-full text-base sm:w-auto"
+          >
+            <ArrowLeft aria-hidden className="h-5 w-5" strokeWidth={2.5} />
+            {t.sanPham.xemKhuonKhac}
+          </Link>
         </div>
       </div>
 

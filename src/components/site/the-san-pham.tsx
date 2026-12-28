@@ -12,12 +12,15 @@ export function TheSanPham({
   ngonNgu,
   t,
   uuTienTaiAnh = false,
+  chiXem = false,
 }: {
   sanPham: SanPhamTrongDanhSach;
   ngonNgu: NgonNgu;
   t: BanDich;
   /** Bật cho vài sản phẩm đầu tiên để ảnh hiện ngay, không phải chờ cuộn */
   uuTienTaiAnh?: boolean;
+  /** Trang chủ: thay nút "Thêm vào giỏ" bằng nút dẫn vào trang của khuôn */
+  chiXem?: boolean;
 }) {
   const ten = theoNgonNgu(ngonNgu, sanPham.nameVi, sanPham.nameEn);
   const moTaNgan = theoNgonNgu(
@@ -138,7 +141,16 @@ export function TheSanPham({
 
         {/* Nút thêm nhanh — nằm cao hơn liên kết phủ thẻ để bấm được */}
         <div className="relative z-10 mt-3.5">
-          <NutThemSanPham sanPham={sanPham} ngonNgu={ngonNgu} t={t} />
+          {chiXem ? (
+            <Link
+              href={duongDan}
+              className="flex min-h-11 w-full items-center justify-center rounded-full bg-la-700 px-4 text-[15px] font-semibold text-white transition-colors hover:bg-la-800"
+            >
+              {t.sanPham.xemKhuonNay}
+            </Link>
+          ) : (
+            <NutThemSanPham sanPham={sanPham} ngonNgu={ngonNgu} t={t} />
+          )}
         </div>
       </div>
     </div>
