@@ -6,6 +6,7 @@ import {
   LayoutDashboard,
   LogOut,
   Package,
+  PenLine,
   ScrollText,
   Settings,
   Store,
@@ -21,6 +22,7 @@ const MENU = [
   { nhan: "Sản phẩm", dich: "/admin/san-pham", icon: Package },
   { nhan: "Tồn kho", dich: "/admin/ton-kho", icon: Boxes },
   { nhan: "Danh mục", dich: "/admin/danh-muc", icon: FolderTree },
+  { nhan: "Nội dung web", dich: "/admin/noi-dung", icon: PenLine },
   { nhan: "Cài đặt", dich: "/admin/cai-dat", icon: Settings },
 ];
 

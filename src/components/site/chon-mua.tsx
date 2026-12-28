@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Check, Minus, Plus, ShoppingBag, ZoomIn } from "lucide-react";
 
-import { PHI_SHIP_CHU } from "@/lib/phi-ship";
+import { chuPhiShip } from "@/lib/phi-ship";
 import { dinhDangTien, phanTramGiam } from "@/lib/dinh-dang";
 import { useGioHang } from "@/lib/gio-hang";
 import { theoNgonNgu, type BanDich, type NgonNgu } from "@/i18n";
@@ -43,6 +43,7 @@ export function ChonMua({
   bienThe,
   anh,
   khungChon,
+  phiShip,
 }: {
   ngonNgu: NgonNgu;
   t: BanDich;
@@ -55,6 +56,7 @@ export function ChonMua({
   };
   bienThe: BienThe[];
   anh: Anh[];
+  phiShip: number;
   /** Thay phần chọn mẫu và nút mua bằng khung khác (công cụ ghép khuôn) */
   khungChon?: React.ReactNode;
 }) {
@@ -304,8 +306,8 @@ export function ChonMua({
           </p>
           <p className="mt-2 text-[13px] text-muc-500">
             {ngonNgu === "vi"
-              ? `Phí vận chuyển đồng giá ${PHI_SHIP_CHU.vi} mỗi đơn, giao toàn quốc`
-              : `Plus a flat ${PHI_SHIP_CHU.en} delivery fee per order, nationwide`}
+              ? `Phí vận chuyển đồng giá ${chuPhiShip(phiShip)} mỗi đơn, giao toàn quốc`
+              : `Plus a flat ${chuPhiShip(phiShip, "en")} delivery fee per order, nationwide`}
           </p>
           {conHang && cacChon.length === 0 && (
             <p className="mt-3 text-[15px] font-medium text-son-700">

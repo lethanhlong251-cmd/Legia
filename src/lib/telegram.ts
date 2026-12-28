@@ -1,6 +1,6 @@
 import "server-only";
 
-import { PHI_SHIP_CHU } from "./phi-ship";
+import { chuPhiShip } from "./phi-ship";
 
 /**
  * GỬI THÔNG BÁO ĐƠN HÀNG QUA TELEGRAM
@@ -20,6 +20,7 @@ type ThongTinDon = {
   address: string;
   note?: string | null;
   total: number;
+  shippingFee: number;
   items: { productName: string; variantLabel: string; quantity: number }[];
   /** Các cỡ sắp hết / vừa hết sau đơn này, để shop kịp nhập thêm */
   canhBaoKho?: string[];
@@ -58,7 +59,7 @@ export async function guiThongBaoDonHang(don: ThongTinDon) {
     "<b>Sản phẩm:</b>",
     danhSachMon,
     "",
-    `<b>Tổng tiền:</b> ${don.total.toLocaleString("vi-VN")}đ (COD, đã gồm ${PHI_SHIP_CHU.vi} ship)`,
+    `<b>Tổng tiền:</b> ${don.total.toLocaleString("vi-VN")}đ (COD, đã gồm ${chuPhiShip(don.shippingFee)} ship)`,
     don.canhBaoKho && don.canhBaoKho.length > 0
       ? ["", "⚠️ <b>Kho sắp hết:</b>", ...don.canhBaoKho.map((d) => `• ${thoat(d)}`)].join("\n")
       : null,

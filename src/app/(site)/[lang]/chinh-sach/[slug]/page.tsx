@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import { thongTinChiaSe } from "@/lib/chia-se";
 import { notFound } from "next/navigation";
-import { AlertTriangle } from "lucide-react";
 
 import { CAC_NGON_NGU, laNgonNguHopLe, type NgonNgu } from "@/i18n";
-import { CHINH_SACH, type MaChinhSach } from "@/noi-dung/chinh-sach";
+import { layNoiDung } from "@/lib/noi-dung";
+import {
+  CHINH_SACH,
+  chuRaChinhSach,
+  type MaChinhSach,
+} from "@/noi-dung/chinh-sach";
 
 export async function generateStaticParams() {
   return Object.keys(CHINH_SACH).flatMap((slug) =>
@@ -21,11 +25,11 @@ export async function generateMetadata({
   return {
     title: trang[lang as NgonNgu].tieuDe,
     alternates: { canonical: `/${lang}/chinh-sach/${slug}` },
-    ...thongTinChiaSe({
+    ...(await thongTinChiaSe({
       lang,
       duongDan: `/chinh-sach/${slug}`,
       tieuDe: trang[lang as NgonNgu].tieuDe,
-    }),
+    })),
   };
 }
 
@@ -38,7 +42,10 @@ export default async function TrangChinhSach({
   const trang = CHINH_SACH[slug as MaChinhSach];
   if (!trang) notFound();
 
-  const noiDung = trang[lang];
+  const noiDung = {
+    tieuDe: trang[lang].tieuDe,
+    cacPhan: chuRaChinhSach((await layNoiDung()).chu(`chinhSach.${slug}`)),
+  };
 
   return (
     <div className="khung max-w-3xl py-12 sm:py-16">
@@ -48,13 +55,17 @@ export default async function TrangChinhSach({
       <div className="duong-vien-dong mt-5 h-px w-full" />
 
       <div className="mt-9 space-y-9">
-        {noiDung.cacPhan.map((phan) => (
-          <section key={phan.tieuDe}>
-            <h2 className="font-display text-lg text-muc-900">{phan.tieuDe}</h2>
+        {noiDung.cacPhan.map((phan, i) => (
+          <section key={i}>
+            {phan.tieuDe && (
+              <h2 className="font-display text-lg text-muc-900">
+                {phan.tieuDe}
+              </h2>
+            )}
             <ul className="mt-3 space-y-2.5">
-              {phan.cacY.map((y) => (
+              {phan.cacY.map((y, j) => (
                 <li
-                  key={y}
+                  key={j}
                   className="flex gap-3 text-[15px] leading-relaxed text-muc-600"
                 >
                   <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-dong-500" />
@@ -66,21 +77,6 @@ export default async function TrangChinhSach({
         ))}
       </div>
 
-      {/* Nhắc chủ shop duyệt nội dung — chỉ hiện khi chạy trên máy tính lập trình */}
-      {process.env.NODE_ENV === "development" && (
-        <div className="mt-6 flex gap-3 rounded-lg border border-amber-300 bg-amber-50 p-5">
-          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
-          <p className="text-[13px] leading-relaxed text-amber-900">
-            <strong>Ghi chú cho chủ shop (chỉ bạn thấy, khách không thấy):</strong>{" "}
-            Nội dung chính sách này được soạn theo thông lệ thương mại điện tử
-            Việt Nam. Hãy đọc lại và sửa cho khớp với cách bạn thực sự vận hành,
-            trong file{" "}
-            <code className="rounded bg-amber-100 px-1.5 py-0.5">
-              src/noi-dung/chinh-sach.ts
-            </code>
-          </p>
-        </div>
-      )}
     </div>
   );
 }

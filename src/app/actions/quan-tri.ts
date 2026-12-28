@@ -15,6 +15,12 @@ import { batBuocDangNhap, taoPhienDangNhap, xoaPhienDangNhap } from "@/lib/xac-t
 import { taoAnhMo } from "@/lib/anh-mo";
 import { dongBoKhoKhiDoiTrangThai, LoiKho } from "@/lib/ton-kho";
 import { KHOA_TAM_DONG } from "@/lib/tam-dong";
+import {
+  CAC_NHOM,
+  KHOA_ANH_MO_DAU,
+  KHOA_MAU_MO_DAU,
+  TIEN_TO,
+} from "@/lib/noi-dung-web";
 import type { OrderStatus } from "@/generated/prisma/enums";
 
 /**
@@ -771,4 +777,125 @@ export async function luuCaiDat(formData: FormData): Promise<KetQua> {
 
   revalidatePath("/", "layout");
   return { ok: true, thongBao: "Đã lưu cài đặt." };
+}
+
+// =====================================================================
+// NỘI DUNG WEB
+// =====================================================================
+
+async function ghiNoiDung(khoa: string, giaTri: string, macDinh: string) {
+  const key = TIEN_TO + khoa;
+  // Trống hoặc giống mặc định thì xoá dòng đã lưu, web tự dùng chữ mặc định
+  if (!giaTri || giaTri === macDinh) {
+    await prisma.siteSetting.deleteMany({ where: { key } });
+    return;
+  }
+  await prisma.siteSetting.upsert({
+    where: { key },
+    update: { value: giaTri },
+    create: { key, value: giaTri },
+  });
+}
+
+function lamMoiNoiDung() {
+  revalidatePath("/", "layout");
+  revalidatePath("/manifest.webmanifest");
+  revalidatePath("/sitemap.xml");
+}
+
+/** Lưu một nhóm nội dung. Kiểm tra hết mọi ô rồi mới ghi, sai một ô là không ghi gì. */
+export async function luuNoiDung(
+  idNhom: string,
+  duLieu: Record<string, string>,
+): Promise<KetQua> {
+  await batBuocDangNhap();
+
+  const nhom = CAC_NHOM.find((n) => n.id === idNhom);
+  if (!nhom) return { ok: false, loi: "Không tìm thấy nhóm nội dung." };
+
+  const canGhi: { khoa: string; giaTri: string; macDinh: string }[] = [];
+  for (const o of nhom.cacO) {
+    const tho = duLieu?.[o.khoa];
+    if (typeof tho !== "string") continue;
+    let giaTri = tho.replace(/\r\n?/g, "\n").trim();
+
+    if (giaTri.length > 10000) {
+      return { ok: false, loi: `Ô "${o.nhan}" dài quá 10.000 ký tự.` };
+    }
+    if (o.kieu === "dong") giaTri = giaTri.replace(/\s*\n\s*/g, " ");
+    if (o.kieu === "tat") giaTri = giaTri === "true" ? "true" : "false";
+    if (o.kieu === "tien" && giaTri) {
+      // Chấp nhận cả "15.000", "15,000đ"
+      const so = giaTri.replace(/[.,\sđ₫]/gi, "");
+      if (!/^\d{1,7}$/.test(so) || Number(so) > 1_000_000) {
+        return {
+          ok: false,
+          loi: `Ô "${o.nhan}" phải là số tiền từ 0 đến 1.000.000.`,
+        };
+      }
+      giaTri = String(Number(so));
+    }
+    if (o.kieu === "link" && giaTri && !/^https:\/\/[^\s"'<>]+$/i.test(giaTri)) {
+      return {
+        ok: false,
+        loi: `Ô "${o.nhan}" phải là địa chỉ web bắt đầu bằng https://`,
+      };
+    }
+    canGhi.push({ khoa: o.khoa, giaTri, macDinh: o.macDinh });
+  }
+
+  for (const { khoa, giaTri, macDinh } of canGhi) {
+    await ghiNoiDung(khoa, giaTri, macDinh);
+  }
+  lamMoiNoiDung();
+  return { ok: true, thongBao: "Đã lưu. Mở web và tải lại trang để xem." };
+}
+
+/** Chọn khuôn lấy ảnh làm ảnh lớn đầu trang chủ, bỏ ảnh tự tải lên */
+export async function chonMauMoDau(slug: string): Promise<KetQua> {
+  await batBuocDangNhap();
+  const sp = await prisma.product.findFirst({
+    where: { slug, isActive: true },
+    select: { id: true },
+  });
+  if (!sp) return { ok: false, loi: "Không tìm thấy khuôn này." };
+  await ghiNoiDung(KHOA_MAU_MO_DAU, slug, "");
+  await ghiNoiDung(KHOA_ANH_MO_DAU, "", "");
+  lamMoiNoiDung();
+  return { ok: true, thongBao: "Đã đổi ảnh lớn đầu trang chủ." };
+}
+
+/** Tải ảnh riêng làm ảnh lớn đầu trang chủ */
+export async function taiAnhMoDau(formData: FormData): Promise<KetQua> {
+  await batBuocDangNhap();
+  const file = formData.get("file");
+  if (!(file instanceof File) || file.size === 0) {
+    return { ok: false, loi: "Bạn chưa chọn ảnh nào." };
+  }
+  if (!DINH_DANG_CHO_PHEP.includes(file.type)) {
+    return { ok: false, loi: "Ảnh phải là JPG, PNG, WebP hoặc AVIF." };
+  }
+  if (file.size > DUNG_LUONG_TOI_DA) {
+    return { ok: false, loi: "Ảnh nặng quá 12MB." };
+  }
+
+  let anh: Buffer;
+  try {
+    anh = await sharp(Buffer.from(await file.arrayBuffer()), { failOn: "none" })
+      .rotate() // Ảnh chụp điện thoại hay bị nằm ngang nếu thiếu bước này
+      .resize(1600, 1600, { fit: "inside", withoutEnlargement: true })
+      .webp({ quality: 84 })
+      .toBuffer();
+  } catch {
+    return { ok: false, loi: "Không đọc được ảnh này, bạn thử ảnh khác." };
+  }
+
+  const thuMuc = path.join(process.cwd(), "public", "uploads");
+  await mkdir(thuMuc, { recursive: true });
+  const tenFile = `trang-chu-${randomUUID().slice(0, 8)}.webp`;
+  await writeFile(path.join(thuMuc, tenFile), anh);
+
+  await ghiNoiDung(KHOA_ANH_MO_DAU, `/uploads/${tenFile}`, "");
+  lamMoiNoiDung();
+  return { ok: true, thongBao: "Đã đổi ảnh lớn đầu trang chủ." };
 }

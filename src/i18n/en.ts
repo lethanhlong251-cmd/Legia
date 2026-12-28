@@ -5,7 +5,6 @@
  * is missing, so nothing can silently fall out of sync.
  */
 
-import { PHI_SHIP_CHU } from "@/lib/phi-ship";
 import type { BanDich } from "./vi";
 
 export const en: BanDich = {
@@ -13,7 +12,7 @@ export const en: BanDich = {
     tenShop: "Thach Lan",
     tenDayDu: "Thach Lan Sticky Rice Molds",
     slogan: "Vietnamese sticky rice molds",
-    doiTac: `Flat ${PHI_SHIP_CHU.en} delivery across Vietnam. Inspect your parcel before you pay.`,
+    doiTac: "Flat {ship} delivery across Vietnam. Inspect your parcel before you pay.",
     dangTai: "Loading…",
     xemThem: "See more",
     quayLai: "Back",
@@ -37,7 +36,7 @@ export const en: BanDich = {
       moTa: "Pay only after your order arrives and you have checked it",
     },
     dongGiaShip: {
-      tieuDe: `Flat ${PHI_SHIP_CHU.en} shipping`,
+      tieuDe: "Flat {ship} shipping",
       moTa: "One fee per order, however many items, anywhere in Vietnam",
     },
     kiemTraHang: {
@@ -66,7 +65,7 @@ export const en: BanDich = {
 
   sanPham: {
     tieuDeTrang: "Sticky rice molds",
-    moTaTrang: `Round, God of Wealth, fish and silicone molds. Flat ${PHI_SHIP_CHU.en} delivery per order across Vietnam.`,
+    moTaTrang: "Round, God of Wealth, fish and silicone molds. Flat {ship} delivery per order across Vietnam.",
     maSanPham: "Product code",
     soMat: "Pattern faces",
     duongKinh: "Diameter",
@@ -97,6 +96,7 @@ export const en: BanDich = {
     trong: "Your cart is empty",
     trongMoTa: "You have not picked a mold yet. Browse the molds to choose one.",
     tiepTucMua: "Keep browsing",
+    themSanPham: "Continue shopping",
     sanPham: "Product",
     donGia: "Unit price",
     banTheoBo: "Each shell comes with at least one face of the same size",

@@ -4,20 +4,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { AlertCircle, Loader2, ShieldCheck } from "lucide-react";
+import { AlertCircle, ArrowLeft, Loader2, ShieldCheck } from "lucide-react";
 
 import { datHang } from "@/app/actions/dat-hang";
 import { dinhDangTien, laSoDienThoaiVN } from "@/lib/dinh-dang";
-import { PHI_SHIP } from "@/lib/phi-ship";
+import { hienPhiShip } from "@/lib/phi-ship";
 import { useGioHang } from "@/lib/gio-hang";
 import type { BanDich, NgonNgu } from "@/i18n";
 
 export function MauThanhToan({
   ngonNgu,
   t,
+  phiShip,
 }: {
   ngonNgu: NgonNgu;
   t: BanDich;
+  phiShip: number;
 }) {
   const router = useRouter();
   const { danhSach, tongTien, daNapXong, xoaHet } = useGioHang();
@@ -85,6 +87,17 @@ export function MauThanhToan({
     >
       {/* ---------- Thông tin nhận hàng ---------- */}
       <div>
+        {/* Điện thoại: phần tóm tắt đơn nằm tít bên dưới nên đặt thêm nút ở đầu */}
+        <div className="mb-5 lg:hidden">
+          <Link
+            href={`/${ngonNgu}/san-pham`}
+            className="nut-xanh min-h-14 w-full text-lg"
+          >
+            <ArrowLeft aria-hidden className="h-5 w-5" strokeWidth={2.5} />
+            {t.gioHang.themSanPham}
+          </Link>
+        </div>
+
         <div className="rounded-lg border border-kem-300 bg-white p-4 sm:p-6">
           <h2 className="font-display text-2xl text-muc-900">
             {t.datHang.tieuDe}
@@ -241,7 +254,7 @@ export function MauThanhToan({
             <div className="flex justify-between">
               <dt className="text-muc-600">{t.gioHang.phiVanChuyen}</dt>
               <dd className="font-medium text-muc-800">
-                {dinhDangTien(PHI_SHIP, ngonNgu)}
+                {hienPhiShip(phiShip, ngonNgu)}
               </dd>
             </div>
             <div className="flex items-baseline justify-between border-t border-kem-300 pt-3">
@@ -249,7 +262,7 @@ export function MauThanhToan({
                 {t.gioHang.tongCong}
               </dt>
               <dd className="font-display text-2xl font-bold text-son-700">
-                {dinhDangTien(tongTien + PHI_SHIP, ngonNgu)}
+                {dinhDangTien(tongTien + phiShip, ngonNgu)}
               </dd>
             </div>
           </dl>
@@ -275,6 +288,15 @@ export function MauThanhToan({
               t.datHang.xacNhanDatHang
             )}
           </button>
+
+          {/* Muốn mua thêm thì quay lại chọn, hàng trong giỏ vẫn còn nguyên */}
+          <Link
+            href={`/${ngonNgu}/san-pham`}
+            className="nut-xanh mt-3 min-h-14 w-full text-lg"
+          >
+            <ArrowLeft aria-hidden className="h-5 w-5" strokeWidth={2.5} />
+            {t.gioHang.themSanPham}
+          </Link>
         </div>
       </div>
 
@@ -283,7 +305,7 @@ export function MauThanhToan({
         <div className="min-w-0 flex-1">
           <p className="text-[15px] text-muc-500">{t.gioHang.tongCong}</p>
           <p className="truncate font-display text-lg font-semibold text-son-700">
-            {dinhDangTien(tongTien + PHI_SHIP, ngonNgu)}
+            {dinhDangTien(tongTien + phiShip, ngonNgu)}
           </p>
         </div>
         <button

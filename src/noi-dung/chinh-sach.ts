@@ -13,8 +13,6 @@
  * cacY }` rồi sửa nội dung.
  */
 
-import { PHI_SHIP_CHU } from "@/lib/phi-ship";
-
 type PhanNoiDung = { tieuDe: string; cacY: string[] };
 type TrangChinhSach = { tieuDe: string; cacPhan: PhanNoiDung[] };
 
@@ -30,7 +28,7 @@ export const CHINH_SACH: Record<
         {
           tieuDe: "Phí vận chuyển",
           cacY: [
-            `Thach Lan tính phí vận chuyển đồng giá ${PHI_SHIP_CHU.vi} cho mỗi đơn hàng, dù bạn mua một hay nhiều món. Phí này được cộng vào tổng tiền trước khi bạn xác nhận đặt hàng, và bạn không phải trả thêm khoản nào khác cho shipper.`,
+            "Thach Lan tính phí vận chuyển đồng giá {ship} cho mỗi đơn hàng, dù bạn mua một hay nhiều món. Phí này được cộng vào tổng tiền trước khi bạn xác nhận đặt hàng, và bạn không phải trả thêm khoản nào khác cho shipper.",
             "Chính sách này áp dụng cho tất cả các tỉnh thành, không phân biệt nội thành hay vùng xa.",
           ],
         },
@@ -66,7 +64,7 @@ export const CHINH_SACH: Record<
         {
           tieuDe: "Shipping cost",
           cacY: [
-            `Thach Lan charges a flat ${PHI_SHIP_CHU.en} per order, however many items you buy. The fee is added to your total before you place the order, and you pay the courier nothing beyond that total.`,
+            "Thach Lan charges a flat {ship} per order, however many items you buy. The fee is added to your total before you place the order, and you pay the courier nothing beyond that total.",
             "This applies to every province, city and rural area alike.",
           ],
         },
@@ -264,3 +262,28 @@ export const CHINH_SACH: Record<
 };
 
 export type MaChinhSach = keyof typeof CHINH_SACH;
+
+/**
+ * Chính sách sửa trong /admin dưới dạng chữ thường: dòng bắt đầu bằng "# " là
+ * tên mục, mỗi dòng còn lại là một ý. Hai hàm dưới đổi qua lại hai dạng.
+ */
+export function chinhSachRaChu(ma: MaChinhSach) {
+  return CHINH_SACH[ma].vi.cacPhan
+    .map((p) => [`# ${p.tieuDe}`, ...p.cacY].join("\n"))
+    .join("\n\n");
+}
+
+export function chuRaChinhSach(chu: string): PhanNoiDung[] {
+  const cacPhan: PhanNoiDung[] = [];
+  for (const dongTho of chu.split("\n")) {
+    const dong = dongTho.trim();
+    if (!dong) continue;
+    if (dong.startsWith("#")) {
+      cacPhan.push({ tieuDe: dong.replace(/^#+\s*/, ""), cacY: [] });
+      continue;
+    }
+    if (cacPhan.length === 0) cacPhan.push({ tieuDe: "", cacY: [] });
+    cacPhan[cacPhan.length - 1].cacY.push(dong.replace(/^[-•]\s*/, ""));
+  }
+  return cacPhan;
+}

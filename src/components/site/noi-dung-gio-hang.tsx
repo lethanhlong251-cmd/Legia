@@ -5,18 +5,21 @@ import Link from "next/link";
 import { ArrowLeft, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 
 import { dinhDangTien } from "@/lib/dinh-dang";
-import { PHI_SHIP } from "@/lib/phi-ship";
+import { hienPhiShip } from "@/lib/phi-ship";
 import { useGioHang, voDaDuMat } from "@/lib/gio-hang";
 import type { BanDich, NgonNgu } from "@/i18n";
+import { SoMonTrongGio } from "./so-mon-trong-gio";
 
 export function NoiDungGioHang({
   ngonNgu,
   t,
+  phiShip,
 }: {
   ngonNgu: NgonNgu;
   t: BanDich;
+  phiShip: number;
 }) {
-  const { danhSach, tongTien, doiSoLuong, xoa, daNapXong } = useGioHang();
+  const { danhSach, soMon, tongTien, doiSoLuong, xoa, daNapXong } = useGioHang();
 
   // Chưa đọc xong localStorage thì để chỗ trống, tránh nội dung nhảy
   if (!daNapXong) {
@@ -43,7 +46,9 @@ export function NoiDungGioHang({
   return (
     <div className="mt-8 grid gap-8 pb-24 lg:grid-cols-[1.6fr_1fr] lg:gap-12 lg:pb-0">
       {/* Danh sách món hàng */}
-      <ul className="divide-y divide-kem-300 overflow-hidden rounded-lg border border-kem-300 bg-white">
+      <div>
+        <SoMonTrongGio ngonNgu={ngonNgu} soMon={soMon} className="mb-4" />
+        <ul className="divide-y divide-kem-300 overflow-hidden rounded-lg border border-kem-300 bg-white">
         {danhSach.map((mon) => (
           <li key={mon.variantId} className="flex gap-4 p-4">
             <Link
@@ -118,7 +123,8 @@ export function NoiDungGioHang({
             </div>
           </li>
         ))}
-      </ul>
+        </ul>
+      </div>
 
       {/* Tổng tiền */}
       <div className="lg:sticky lg:top-28 lg:self-start">
@@ -133,7 +139,7 @@ export function NoiDungGioHang({
             <div className="flex justify-between">
               <dt className="text-muc-600">{t.gioHang.phiVanChuyen}</dt>
               <dd className="font-medium text-muc-800">
-                {dinhDangTien(PHI_SHIP, ngonNgu)}
+                {hienPhiShip(phiShip, ngonNgu)}
               </dd>
             </div>
             <div className="flex items-baseline justify-between border-t border-kem-300 pt-3.5">
@@ -141,7 +147,7 @@ export function NoiDungGioHang({
                 {t.gioHang.tongCong}
               </dt>
               <dd className="font-display text-xl font-semibold text-son-700">
-                {dinhDangTien(tongTien + PHI_SHIP, ngonNgu)}
+                {dinhDangTien(tongTien + phiShip, ngonNgu)}
               </dd>
             </div>
           </dl>
@@ -172,7 +178,7 @@ export function NoiDungGioHang({
         <div className="min-w-0 flex-1">
           <p className="text-xs text-muc-500">{t.gioHang.tongCong}</p>
           <p className="truncate font-display text-lg font-semibold text-son-700">
-            {dinhDangTien(tongTien + PHI_SHIP, ngonNgu)}
+            {dinhDangTien(tongTien + phiShip, ngonNgu)}
           </p>
         </div>
         <Link

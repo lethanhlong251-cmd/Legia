@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { PHI_SHIP_CHU } from "@/lib/phi-ship";
+import { layNoiDung } from "@/lib/noi-dung";
 
 /**
  * THÔNG TIN KHI KHÁCH LƯU WEBSITE RA MÀN HÌNH CHÍNH ĐIỆN THOẠI
@@ -9,12 +9,13 @@ import { PHI_SHIP_CHU } from "@/lib/phi-ship";
  * hoàng thay vì ô trắng, và mở ra không có thanh địa chỉ trình duyệt —
  * nhìn gần giống một ứng dụng.
  */
-export default function manifest(): MetadataRoute.Manifest {
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const { chu } = await layNoiDung();
   return {
     name: "Khuôn xôi Thach Lan",
     short_name: "Thach Lan",
     description:
-      `Khuôn đóng xôi nổi hoa văn. Đồng giá ship ${PHI_SHIP_CHU.vi}, nhận hàng kiểm tra rồi mới thanh toán.`,
+      chu("seo.moTa"),
     start_url: "/vi",
     display: "standalone",
     background_color: "#FBFCF9",

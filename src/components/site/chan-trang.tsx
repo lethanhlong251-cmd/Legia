@@ -10,10 +10,12 @@ export function ChanTrang({
   ngonNgu,
   t,
   caiDat,
+  hienHuongDan,
 }: {
   ngonNgu: NgonNgu;
   t: BanDich;
   caiDat: CaiDat;
+  hienHuongDan: boolean;
 }) {
   const g = (dich: string) => `/${ngonNgu}${dich}`;
 
@@ -23,7 +25,9 @@ export function ChanTrang({
       muc: [
         { nhan: t.dieuHuong.sanPham, dich: g("/san-pham") },
         { nhan: t.dieuHuong.gioiThieu, dich: g("/gioi-thieu") },
-        { nhan: t.dieuHuong.huongDan, dich: g("/huong-dan") },
+        ...(hienHuongDan
+          ? [{ nhan: t.dieuHuong.huongDan, dich: g("/huong-dan") }]
+          : []),
         { nhan: t.dieuHuong.lienHe, dich: g("/lien-he") },
       ],
     },

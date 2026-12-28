@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { PHI_SHIP_CHU } from "./phi-ship";
+import { layNoiDung } from "./noi-dung";
 
 /**
  * THÔNG TIN KHI CHIA SẺ LINK (Facebook, Zalo, Messenger)
@@ -14,17 +14,19 @@ import { PHI_SHIP_CHU } from "./phi-ship";
 
 export const ANH_CHIA_SE = "/anh-chia-se-khuon-xoi.jpg";
 
-export const TIEU_DE_CHUNG = {
-  vi: "Khuôn xôi thiết kế độc quyền",
-  en: "Exclusive design sticky rice molds",
-} as const;
+/** Tiêu đề và mô tả chung, sửa trong /admin → Nội dung web */
+export async function layChiaSeChung(lang: string) {
+  if (lang === "en") {
+    return {
+      tieuDe: "Exclusive design sticky rice molds",
+      moTa: "Molds that press sticky rice into lotus, carp, God of Wealth and lettering designs.",
+    };
+  }
+  const { chu } = await layNoiDung();
+  return { tieuDe: chu("seo.tieuDe"), moTa: chu("seo.moTa") };
+}
 
-export const MO_TA_CHUNG = {
-  vi: `Khuôn đóng xôi hoa sen, cá chép, Thần Tài và chữ Tài Lộc, An Khang. Đồng giá vận chuyển ${PHI_SHIP_CHU.vi} toàn quốc, nhận hàng kiểm tra rồi mới thanh toán.`,
-  en: `Molds that press sticky rice into lotus, carp, God of Wealth and lettering designs. Flat ${PHI_SHIP_CHU.en} nationwide delivery, inspect before you pay.`,
-} as const;
-
-export function thongTinChiaSe({
+export async function thongTinChiaSe({
   lang,
   duongDan,
   tieuDe,
@@ -39,15 +41,16 @@ export function thongTinChiaSe({
   moTa?: string | null;
   /** Ảnh riêng (vd ảnh sản phẩm). Bỏ trống = ảnh chia sẻ chung. */
   anh?: { url: string; width: number; height: number; alt?: string };
-}): Pick<Metadata, "openGraph" | "twitter"> {
+}): Promise<Pick<Metadata, "openGraph" | "twitter">> {
   const ngonNgu = lang === "en" ? "en" : "vi";
-  const tieuDeDayDu = tieuDe ? `${tieuDe} — Thach Lan` : TIEU_DE_CHUNG[ngonNgu];
-  const moTaDayDu = moTa || MO_TA_CHUNG[ngonNgu];
+  const chung = await layChiaSeChung(ngonNgu);
+  const tieuDeDayDu = tieuDe ? `${tieuDe} — Thach Lan` : chung.tieuDe;
+  const moTaDayDu = moTa || chung.moTa;
   const anhDung = anh ?? {
     url: ANH_CHIA_SE,
     width: 1200,
     height: 630,
-    alt: TIEU_DE_CHUNG[ngonNgu],
+    alt: chung.tieuDe,
   };
 
   return {

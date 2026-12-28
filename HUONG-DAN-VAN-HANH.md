@@ -246,13 +246,15 @@ Hệ thống sẽ tạo một mật khẩu mới và in ra màn hình.
 
 ---
 
-## 10. Sửa thông tin liên hệ
+## 10. Sửa chữ, ảnh, phí ship và thông tin liên hệ
 
-Vào **Cài đặt** → mục **Thông tin liên hệ**. Sửa số điện thoại, Zalo, link
-Facebook, khu vực bán hàng, thời gian nhận đơn.
+Vào **Nội dung web** để sửa: ảnh lớn và chữ ở trang chủ, các cam kết, phí vận
+chuyển, form đặt hàng, lời nhắn sau khi đặt, trang Giới thiệu, Liên hệ, chính
+sách, tiêu đề trên Google, và ẩn hiện phần Cách đóng xôi. Mỗi phần có nút
+**Lưu phần này** riêng. Xoá trống một ô rồi lưu là quay về chữ gốc.
 
-Các thông tin này hiện ở: đầu trang, chân trang, trang Liên hệ, và nút Zalo nổi
-ở góc màn hình.
+Số điện thoại, khu vực và giờ nhận đơn thì sửa ở **Cài đặt** →
+mục **Thông tin liên hệ**.
 
 ---
 
@@ -262,10 +264,8 @@ Các việc sau phải sửa trong code, không làm được trong admin:
 
 | Việc | File cần sửa |
 |---|---|
-| Sửa nội dung chính sách đổi trả, vận chuyển, bảo mật | `src/noi-dung/chinh-sach.ts` |
 | Sửa nội dung trang Hướng dẫn dùng khuôn | `src/app/(site)/[lang]/huong-dan/page.tsx` |
-| Sửa câu chuyện thương hiệu ở trang Giới thiệu | `src/app/(site)/[lang]/gioi-thieu/page.tsx` |
-| Sửa chữ trên nút, tiêu đề mục | `src/i18n/vi.ts` |
+| Sửa những chữ không có trong mục Nội dung web | `src/i18n/vi.ts` |
 | Đổi màu sắc toàn website | `src/app/globals.css`, khối `@theme` |
 | Gắn Google Analytics / Facebook Pixel | `src/app/(site)/[lang]/layout.tsx` |
 

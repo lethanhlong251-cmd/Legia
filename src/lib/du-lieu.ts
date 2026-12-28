@@ -26,6 +26,34 @@ export type BoLoc = {
   slugDanhMuc?: string;
 };
 
+/**
+ * Chuẩn bị sản phẩm để hiện ra web: tính còn hàng theo kho, và bỏ giá gạch
+ * ngang khi chủ shop tắt trong /admin → Cài đặt.
+ */
+async function taoBoChuanBi() {
+  const muc = await prisma.siteSetting.findUnique({
+    where: { key: "hienGiaGach" },
+  });
+  const boGiaGach = muc?.value === "false";
+  return <
+    SP extends {
+      inStock: boolean;
+      variants: {
+        inStock: boolean;
+        stock: number | null;
+        comparePrice: number | null;
+      }[];
+    },
+  >(
+    sp: SP,
+  ) =>
+    apDungTonKho(
+      boGiaGach
+        ? { ...sp, variants: sp.variants.map((b) => ({ ...b, comparePrice: null })) }
+        : sp,
+    ) as ReturnType<typeof apDungTonKho<SP>>;
+}
+
 /** Danh sách sản phẩm đang bán, kèm lọc và sắp xếp */
 export async function laySanPham(loc: BoLoc = {}) {
   const danhSach = await prisma.product.findMany({
@@ -56,7 +84,7 @@ export async function laySanPham(loc: BoLoc = {}) {
     );
   }
 
-  return danhSach.map(apDungTonKho);
+  return danhSach.map(await taoBoChuanBi());
 }
 
 /**
@@ -114,7 +142,7 @@ export async function laySanPhamNoiBat(soLuong = 6) {
   });
 
   // Chưa đánh dấu đủ sản phẩm nổi bật thì lấy thêm cho đầy hàng
-  if (noiBat.length >= soLuong) return noiBat.map(apDungTonKho);
+  if (noiBat.length >= soLuong) return noiBat.map(await taoBoChuanBi());
 
   const themVao = await prisma.product.findMany({
     where: {
@@ -127,7 +155,7 @@ export async function laySanPhamNoiBat(soLuong = 6) {
     take: soLuong - noiBat.length,
   });
 
-  return [...noiBat, ...themVao].map(apDungTonKho);
+  return [...noiBat, ...themVao].map(await taoBoChuanBi());
 }
 
 /** Một sản phẩm theo đường dẫn */
@@ -136,7 +164,7 @@ export async function laySanPhamTheoSlug(slug: string) {
     where: { slug, isActive: true },
     include: KEM_ANH_VA_GIA,
   });
-  return sanPham ? apDungTonKho(sanPham) : null;
+  return sanPham ? (await taoBoChuanBi())(sanPham) : null;
 }
 
 /** Vài sản phẩm khác để gợi ý ở cuối trang chi tiết */
@@ -147,7 +175,7 @@ export async function laySanPhamLienQuan(idHienTai: string, soLuong = 4) {
     orderBy: { sortOrder: "asc" },
     take: soLuong,
   });
-  return danhSach.map(apDungTonKho);
+  return danhSach.map(await taoBoChuanBi());
 }
 
 /** Danh mục đang bật, kèm số sản phẩm để hiện trên thanh lọc */

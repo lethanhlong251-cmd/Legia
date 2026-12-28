@@ -29,22 +29,8 @@ export function MauCaiDat({ banDau }: { banDau: CaiDat }) {
       khoa: "hotline",
       nhan: "Số điện thoại / Hotline",
       giaTri: banDau.hotline,
-      goiY: "0377497286",
+      goiY: "0388862472",
       moTa: "Hiện ở đầu trang, chân trang và trang Liên hệ",
-    },
-    {
-      khoa: "zalo",
-      nhan: "Số Zalo",
-      giaTri: banDau.zalo,
-      goiY: "0377497286",
-      moTa: "Dùng cho nút Zalo nổi ở góc màn hình",
-    },
-    {
-      khoa: "email",
-      nhan: "Email",
-      giaTri: banDau.email,
-      goiY: "Không bắt buộc",
-      moTa: "",
     },
     {
       khoa: "diaChi",

@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { MO_TA_CHUNG, TIEU_DE_CHUNG, thongTinChiaSe } from "@/lib/chia-se";
+import { layChiaSeChung, thongTinChiaSe } from "@/lib/chia-se";
 import { Baloo_2, Be_Vietnam_Pro } from "next/font/google";
 import { notFound } from "next/navigation";
 import "@/app/globals.css";
 
-import { CAC_NGON_NGU, laNgonNguHopLe, layBanDich } from "@/i18n";
+import { CAC_NGON_NGU, laNgonNguHopLe } from "@/i18n";
+import { layChu, layNoiDung } from "@/lib/noi-dung";
 import { layCaiDat } from "@/lib/du-lieu";
 import { NhaCungCapGioHang } from "@/lib/gio-hang";
 import { DauTrang } from "@/components/site/dau-trang";
@@ -33,11 +34,10 @@ export async function generateMetadata({
   params,
 }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
-  const t = layBanDich(lang);
+  const t = await layChu(lang);
   const laViet = lang !== "en";
 
-  const tieuDe = TIEU_DE_CHUNG[laViet ? "vi" : "en"];
-  const moTa = MO_TA_CHUNG[laViet ? "vi" : "en"];
+  const { tieuDe, moTa } = await layChiaSeChung(lang);
 
   return {
     metadataBase: new URL(
@@ -59,7 +59,7 @@ export async function generateMetadata({
     alternates: {
       canonical: `/${lang}`,
     },
-    ...thongTinChiaSe({ lang, duongDan: "" }),
+    ...(await thongTinChiaSe({ lang, duongDan: "" })),
     robots: { index: true, follow: true },
     manifest: "/manifest.webmanifest",
     // Màu thanh trạng thái điện thoại, cho khớp với nền lá chuối trên đầu trang
@@ -85,8 +85,10 @@ export default async function BoCucTrangChinh({
   const { lang } = await params;
   if (!laNgonNguHopLe(lang)) notFound();
 
-  const t = layBanDich(lang);
+  const t = await layChu(lang);
   const caiDat = await layCaiDat();
+  const noiDung = await layNoiDung();
+  const hienHuongDan = noiDung.bat("hienHuongDan");
 
   return (
     // suppressHydrationWarning vì đoạn mã ngay bên dưới gắn thêm lớp `js-cuon`
@@ -111,10 +113,20 @@ export default async function BoCucTrangChinh({
       </head>
       <body className="flex min-h-dvh flex-col antialiased">
         <NhaCungCapGioHang>
-          <DauTrang ngonNgu={lang} t={t} hotline={caiDat.hotline} />
+          <DauTrang
+            ngonNgu={lang}
+            t={t}
+            hotline={caiDat.hotline}
+            hienHuongDan={hienHuongDan}
+          />
           <main className="flex-1">{children}</main>
-          <ChanTrang ngonNgu={lang} t={t} caiDat={caiDat} />
-          <NganGioHang ngonNgu={lang} t={t} />
+          <ChanTrang
+            ngonNgu={lang}
+            t={t}
+            caiDat={caiDat}
+            hienHuongDan={hienHuongDan}
+          />
+          <NganGioHang ngonNgu={lang} t={t} phiShip={noiDung.phiShip} />
         </NhaCungCapGioHang>
       </body>
     </html>

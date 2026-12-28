@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { SearchX } from "lucide-react";
 
-import { layBanDich, laNgonNguHopLe } from "@/i18n";
+import { laNgonNguHopLe } from "@/i18n";
+import { layChu } from "@/lib/noi-dung";
 import { demTheoBoLoc, laySanPham, type BoLoc } from "@/lib/du-lieu";
 import { TheSanPham } from "@/components/site/the-san-pham";
 import { BoLocSanPham } from "@/components/site/bo-loc-san-pham";
@@ -14,17 +15,17 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/san-pham">): Promise<Metadata> {
   const { lang } = await params;
-  const t = layBanDich(lang);
+  const t = await layChu(lang);
   return {
     title: t.sanPham.tieuDeTrang,
     description: t.sanPham.moTaTrang,
     alternates: { canonical: `/${lang}/san-pham` },
-    ...thongTinChiaSe({
+    ...(await thongTinChiaSe({
       lang,
       duongDan: "/san-pham",
       tieuDe: t.sanPham.tieuDeTrang,
       moTa: t.sanPham.moTaTrang,
-    }),
+    })),
   };
 }
 
@@ -52,7 +53,7 @@ export default async function TrangDanhSachSanPham({
       sapChon === "gia-tang" || sapChon === "gia-giam" ? sapChon : "mac-dinh",
   };
 
-  const t = layBanDich(lang);
+  const t = await layChu(lang);
   const [danhSach, dem] = await Promise.all([
     laySanPham(boLoc),
     demTheoBoLoc(),

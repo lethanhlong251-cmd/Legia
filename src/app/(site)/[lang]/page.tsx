@@ -2,29 +2,34 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { layBanDich, laNgonNguHopLe, theoNgonNgu } from "@/i18n";
+import { laNgonNguHopLe } from "@/i18n";
+import { layChu, layNoiDung } from "@/lib/noi-dung";
 import { laySanPham } from "@/lib/du-lieu";
+import { KHOA_ANH_MO_DAU, KHOA_MAU_MO_DAU } from "@/lib/noi-dung-web";
 import { TheSanPham } from "@/components/site/the-san-pham";
-
-/** Mẫu lên ảnh mở đầu. Đổi mẫu khác: sửa đường dẫn này. */
-const MAU_MO_DAU = "set-khuon-xoi-13cm-sen-de-tien";
 
 /**
  * TRANG CHỦ — khuôn xôi.
  * Chỉ giới thiệu hình ảnh và dẫn khách vào xem khuôn, không đặt nút thêm vào
  * giỏ hay chọn vỏ, chọn mặt ở đây để khỏi rối. Chọn mua ở trang từng khuôn.
- * Mở đầu → các mẫu → cách đóng xôi.
+ * Mở đầu → các mẫu → cách đóng xôi (đang tạm ẩn, bật ở /admin → Nội dung web).
  */
 export default async function TrangChu({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!laNgonNguHopLe(lang)) notFound();
 
-  const t = layBanDich(lang);
+  const t = await layChu(lang);
   const vi = lang === "vi";
   const tatCa = await laySanPham();
 
-  const moDau = tatCa.find((s) => s.slug === MAU_MO_DAU) ?? tatCa[0];
-  const anhMoDau = moDau?.images.find((a) => a.isMain) ?? moDau?.images[0];
+  // Ảnh lớn đầu trang: ảnh tự tải lên, không có thì lấy ảnh chính của mẫu được
+  // chọn. Cả hai sửa trong /admin → Nội dung web.
+  const noiDung = await layNoiDung();
+  const moDau =
+    tatCa.find((s) => s.slug === noiDung.tho(KHOA_MAU_MO_DAU)) ?? tatCa[0];
+  const anhMoDau =
+    noiDung.tho(KHOA_ANH_MO_DAU) ||
+    (moDau?.images.find((a) => a.isMain) ?? moDau?.images[0])?.url;
 
   const camKet = [
     t.camKet.khongChuyenKhoan,
@@ -73,15 +78,15 @@ export default async function TrangChu({ params }: PageProps<"/[lang]">) {
             </div>
           </div>
 
-          {moDau && anhMoDau && (
+          {anhMoDau && (
             <Link
               href={`/${lang}/san-pham`}
               aria-label={t.trangChu.heroNutChinh}
               className="relative block aspect-square lg:aspect-auto lg:min-h-[640px]"
             >
               <Image
-                src={anhMoDau.url}
-                alt={theoNgonNgu(lang, moDau.nameVi, moDau.nameEn)}
+                src={anhMoDau}
+                alt=""
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 720px"
@@ -133,6 +138,7 @@ export default async function TrangChu({ params }: PageProps<"/[lang]">) {
       </section>
 
       {/* ============ CÁCH ĐÓNG XÔI ============ */}
+      {noiDung.bat("hienHuongDan") && (
       <section className="bg-la-900 text-white">
         <div className="khung py-16 sm:py-24">
           <h2 className="text-4xl text-white sm:text-5xl">
@@ -162,6 +168,7 @@ export default async function TrangChu({ params }: PageProps<"/[lang]">) {
           </Link>
         </div>
       </section>
+      )}
     </>
   );
 }

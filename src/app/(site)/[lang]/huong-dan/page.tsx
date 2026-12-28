@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
 import { thongTinChiaSe } from "@/lib/chia-se";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
-import { layBanDich, laNgonNguHopLe } from "@/i18n";
+import { laNgonNguHopLe } from "@/i18n";
+import { layChu, layNoiDung } from "@/lib/noi-dung";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/huong-dan">): Promise<Metadata> {
   const { lang } = await params;
-  const t = layBanDich(lang);
+  const t = await layChu(lang);
   return {
     title: t.huongDan.tieuDe,
     description: t.huongDan.moTa,
     alternates: { canonical: `/${lang}/huong-dan` },
-    ...thongTinChiaSe({
+    ...(await thongTinChiaSe({
       lang,
       duongDan: "/huong-dan",
       tieuDe: t.huongDan.tieuDe,
       moTa: t.huongDan.moTa,
-    }),
+    })),
   };
 }
 
@@ -112,8 +113,10 @@ export default async function TrangHuongDan({
 }: PageProps<"/[lang]/huong-dan">) {
   const { lang } = await params;
   if (!laNgonNguHopLe(lang)) notFound();
+  // Đang tạm ẩn: ai mở link cũ thì đưa về trang khuôn xôi
+  if (!(await layNoiDung()).bat("hienHuongDan")) redirect(`/${lang}/san-pham`);
 
-  const t = layBanDich(lang);
+  const t = await layChu(lang);
   const noiDung = NOI_DUNG[lang];
   const cacPhan = [
     noiDung.chonKhuon,

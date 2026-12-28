@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { layNoiDung } from "@/lib/noi-dung";
 import { prisma } from "@/lib/prisma";
 import { CAC_NGON_NGU } from "@/i18n";
 
@@ -11,10 +12,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     select: { slug: true, updatedAt: true },
   });
 
+  const hienHuongDan = (await layNoiDung()).bat("hienHuongDan");
   const trangTinh = [
     { duong: "", uuTien: 1 },
     { duong: "/san-pham", uuTien: 0.9 },
-    { duong: "/huong-dan", uuTien: 0.7 },
+    ...(hienHuongDan ? [{ duong: "/huong-dan", uuTien: 0.7 }] : []),
     { duong: "/gioi-thieu", uuTien: 0.6 },
     { duong: "/lien-he", uuTien: 0.6 },
     { duong: "/chinh-sach/van-chuyen", uuTien: 0.3 },

@@ -20,7 +20,7 @@ export default async function TrangCaiDat() {
     <KhungQuanTri
       tenNguoiDung={nguoiDung.ten}
       tieuDe="Cài đặt"
-      moTa="Thông tin liên hệ hiện ở chân trang và trang Liên hệ của website"
+      moTa="Thông tin liên hệ, gửi hàng, mật khẩu. Sửa chữ và ảnh trên web thì vào mục Nội dung web"
     >
       <div className="mb-6">
         <MauTamDongWeb dangDong={caiDat.tamDongWeb} />

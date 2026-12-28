@@ -6,11 +6,11 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { LoiKho, NGUONG_SAP_HET, truKho } from "@/lib/ton-kho";
 import { docBoGhep, timCoDatLe } from "@/lib/ghep-khuon";
-import { PHI_SHIP } from "@/lib/phi-ship";
+import { layChu, layNoiDung } from "@/lib/noi-dung";
 import { laSoDienThoaiVN, taoMaDonHang } from "@/lib/dinh-dang";
 import { guiThongBaoDonHang } from "@/lib/telegram";
 import { guiEmailDonHang } from "@/lib/email";
-import { layBanDich, theoNgonNgu, type NgonNgu } from "@/i18n";
+import { theoNgonNgu, type NgonNgu } from "@/i18n";
 import { webDangTamDong } from "@/lib/tam-dong";
 
 /**
@@ -48,11 +48,12 @@ export async function datHang(duLieuTho: unknown): Promise<KetQuaDatHang> {
   const phanTich = DonHangGui.safeParse(duLieuTho);
 
   if (!phanTich.success) {
-    return { thanhCong: false, loi: layBanDich("vi").datHang.loiChung };
+    return { thanhCong: false, loi: (await layChu("vi")).datHang.loiChung };
   }
 
   const duLieu = phanTich.data;
-  const t = layBanDich(duLieu.lang as NgonNgu);
+  const t = await layChu(duLieu.lang as NgonNgu);
+  const { phiShip } = await layNoiDung();
 
   // Website đang tạm đóng thì không nhận đơn
   if (await webDangTamDong()) {
@@ -185,8 +186,8 @@ export async function datHang(duLieuTho: unknown): Promise<KetQuaDatHang> {
           province: duLieu.province || null,
           note: duLieu.note || null,
           subtotal,
-          shippingFee: PHI_SHIP, // Đồng giá mỗi đơn, xem src/lib/phi-ship.ts
-          total: subtotal + PHI_SHIP,
+          shippingFee: phiShip, // Đồng giá mỗi đơn, sửa trong /admin → Nội dung web
+          total: subtotal + phiShip,
           items: { create: monHang },
         },
         include: { items: true },
@@ -240,6 +241,7 @@ export async function datHang(duLieuTho: unknown): Promise<KetQuaDatHang> {
         address: don.address,
         note: don.note,
         total: don.total,
+        shippingFee: don.shippingFee,
         items: don.items,
         canhBaoKho,
       }),
@@ -251,6 +253,7 @@ export async function datHang(duLieuTho: unknown): Promise<KetQuaDatHang> {
         province: don.province,
         note: don.note,
         total: don.total,
+        shippingFee: don.shippingFee,
         items: don.items,
       }),
     ]);

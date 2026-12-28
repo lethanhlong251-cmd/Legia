@@ -12,14 +12,14 @@ import {
   Truck,
 } from "lucide-react";
 
-import { CAC_NGON_NGU, layBanDich, laNgonNguHopLe, theoNgonNgu } from "@/i18n";
+import { CAC_NGON_NGU, laNgonNguHopLe, theoNgonNgu } from "@/i18n";
+import { layChu, layNoiDung } from "@/lib/noi-dung";
 import {
   laySanPhamLienQuan,
   laySanPhamTheoSlug,
 } from "@/lib/du-lieu";
 import { prisma } from "@/lib/prisma";
-import { dinhDangTien } from "@/lib/dinh-dang";
-import { PHI_SHIP } from "@/lib/phi-ship";
+import { hienPhiShip } from "@/lib/phi-ship";
 import { docBoGhep } from "@/lib/ghep-khuon";
 import { GhepKhuon } from "@/components/site/ghep-khuon";
 import { ChonMua } from "@/components/site/chon-mua";
@@ -59,7 +59,7 @@ export async function generateMetadata({
     alternates: { canonical: `/${lang}/san-pham/${slug}` },
     // Chia sẻ trang sản phẩm thì hiện đúng ảnh mẫu khuôn đó.
     // Không có ảnh thì dùng ảnh chung của shop để không bị trống trơn.
-    ...thongTinChiaSe({
+    ...(await thongTinChiaSe({
       lang,
       duongDan: `/san-pham/${slug}`,
       tieuDe: ten,
@@ -74,7 +74,7 @@ export async function generateMetadata({
             alt: ten,
           }
         : undefined,
-    }),
+    })),
   };
 }
 
@@ -87,7 +87,8 @@ export default async function TrangChiTietSanPham({
   const sanPham = await laySanPhamTheoSlug(slug);
   if (!sanPham) notFound();
 
-  const t = layBanDich(lang);
+  const t = await layChu(lang);
+  const { phiShip } = await layNoiDung();
   const lienQuan = await laySanPhamLienQuan(sanPham.id, 4);
 
   const ten = theoNgonNgu(lang, sanPham.nameVi, sanPham.nameEn);
@@ -222,6 +223,7 @@ export default async function TrangChiTietSanPham({
             }}
             bienThe={sanPham.variants}
             anh={sanPham.images}
+            phiShip={phiShip}
             khungChon={
               boGhep ? (
                 <GhepKhuon ngonNgu={lang} t={t} cacBo={[boGhep]} />
@@ -317,7 +319,7 @@ export default async function TrangChiTietSanPham({
               <div className="flex items-baseline justify-between gap-4 px-4 py-3">
                 <dt className="text-muc-500">{t.gioHang.phiVanChuyen}</dt>
                 <dd className="text-right font-medium text-muc-800">
-                  {dinhDangTien(PHI_SHIP, lang)}
+                  {hienPhiShip(phiShip, lang)}
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-4 px-4 py-3">

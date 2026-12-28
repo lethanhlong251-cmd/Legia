@@ -1,18 +1,17 @@
 /**
  * BẢN DỊCH TIẾNG VIỆT
  * -------------------
- * Muốn đổi chữ trên website: sửa trực tiếp ở đây.
- * Nhớ sửa cả file en.ts cho khớp.
+ * Đây là chữ MẶC ĐỊNH. Phần lớn chữ khách hay thấy sửa được ngay trong
+ * /admin → Nội dung web (danh sách ở src/lib/noi-dung-web.ts), sửa ở đó thì
+ * đè lên chữ ở đây. {ship} tự đổi thành phí vận chuyển đang dùng.
  */
-
-import { PHI_SHIP_CHU } from "@/lib/phi-ship";
 
 export const vi = {
   chung: {
     tenShop: "Thach Lan",
     tenDayDu: "Khuôn xôi Thach Lan",
     slogan: "Khuôn xôi hoa văn Việt",
-    doiTac: `Đồng giá vận chuyển ${PHI_SHIP_CHU.vi} toàn quốc. Nhận hàng, kiểm tra rồi mới trả tiền.`,
+    doiTac: "Đồng giá vận chuyển {ship} toàn quốc. Nhận hàng, kiểm tra rồi mới trả tiền.",
     dangTai: "Đang tải…",
     xemThem: "Xem thêm",
     quayLai: "Quay lại",
@@ -36,7 +35,7 @@ export const vi = {
       moTa: "Nhận hàng, kiểm tra xong mới thanh toán",
     },
     dongGiaShip: {
-      tieuDe: `Đồng giá ship ${PHI_SHIP_CHU.vi}`,
+      tieuDe: "Đồng giá ship {ship}",
       moTa: "Tính theo đơn, mua nhiều món vẫn một mức, giao toàn quốc",
     },
     kiemTraHang: {
@@ -65,7 +64,7 @@ export const vi = {
 
   sanPham: {
     tieuDeTrang: "Khuôn xôi",
-    moTaTrang: `Khuôn tròn, khuôn Thần Tài, khuôn cá và khuôn silicon. Đồng giá vận chuyển ${PHI_SHIP_CHU.vi} mỗi đơn, giao toàn quốc.`,
+    moTaTrang: "Khuôn tròn, khuôn Thần Tài, khuôn cá và khuôn silicon. Đồng giá vận chuyển {ship} mỗi đơn, giao toàn quốc.",
     maSanPham: "Mã sản phẩm",
     soMat: "Số mặt khuôn",
     duongKinh: "Đường kính",
@@ -96,6 +95,7 @@ export const vi = {
     trong: "Giỏ hàng đang trống",
     trongMoTa: "Bạn chưa chọn mẫu khuôn nào. Xem các mẫu khuôn xôi để chọn.",
     tiepTucMua: "Tiếp tục xem hàng",
+    themSanPham: "Tiếp tục mua hàng",
     sanPham: "Sản phẩm",
     donGia: "Đơn giá",
     banTheoBo: "Mỗi vỏ kèm ít nhất 1 mặt cùng cỡ",

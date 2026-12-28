@@ -14,11 +14,13 @@ export function DauTrang({
   ngonNgu,
   t,
   hotline,
+  hienHuongDan,
 }: {
   ngonNgu: NgonNgu;
   t: BanDich;
   /** Sửa trong /admin → Cài đặt. Để trống thì không hiện. */
   hotline: string;
+  hienHuongDan: boolean;
 }) {
   const [moMenu, setMoMenu] = useState(false);
   const { soMon, daNapXong } = useGioHang();
@@ -29,7 +31,9 @@ export function DauTrang({
   const menu = [
     { nhan: t.dieuHuong.trangChu, dich: g("") },
     { nhan: t.dieuHuong.sanPham, dich: g("/san-pham") },
-    { nhan: t.dieuHuong.huongDan, dich: g("/huong-dan") },
+    ...(hienHuongDan
+      ? [{ nhan: t.dieuHuong.huongDan, dich: g("/huong-dan") }]
+      : []),
     { nhan: t.dieuHuong.gioiThieu, dich: g("/gioi-thieu") },
     { nhan: t.dieuHuong.lienHe, dich: g("/lien-he") },
   ];

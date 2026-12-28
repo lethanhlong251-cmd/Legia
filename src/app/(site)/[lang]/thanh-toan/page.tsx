@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { layBanDich, laNgonNguHopLe } from "@/i18n";
+import { laNgonNguHopLe } from "@/i18n";
+import { layChu, layNoiDung } from "@/lib/noi-dung";
 import { MauThanhToan } from "@/components/site/mau-thanh-toan";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
@@ -12,7 +13,7 @@ export default async function TrangThanhToan({
   const { lang } = await params;
   if (!laNgonNguHopLe(lang)) notFound();
 
-  const t = layBanDich(lang);
+  const t = await layChu(lang);
 
   return (
     <div className="khung py-10 sm:py-14">
@@ -20,7 +21,11 @@ export default async function TrangThanhToan({
         {t.gioHang.datHang}
       </h1>
       <div className="duong-vien-dong mt-4 h-px w-full" />
-      <MauThanhToan ngonNgu={lang} t={t} />
+      <MauThanhToan
+        ngonNgu={lang}
+        t={t}
+        phiShip={(await layNoiDung()).phiShip}
+      />
     </div>
   );
 }

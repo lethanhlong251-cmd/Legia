@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 
 import { dinhDangTien } from "@/lib/dinh-dang";
-import { PHI_SHIP } from "@/lib/phi-ship";
+import { hienPhiShip } from "@/lib/phi-ship";
 import {
   dongNganGio,
   useGioHang,
@@ -23,6 +23,7 @@ import {
   voDaDuMat,
 } from "@/lib/gio-hang";
 import type { BanDich, NgonNgu } from "@/i18n";
+import { SoMonTrongGio } from "./so-mon-trong-gio";
 
 /**
  * NGĂN GIỎ HÀNG TRƯỢT TỪ BÊN PHẢI
@@ -34,9 +35,11 @@ import type { BanDich, NgonNgu } from "@/i18n";
 export function NganGioHang({
   ngonNgu,
   t,
+  phiShip,
 }: {
   ngonNgu: NgonNgu;
   t: BanDich;
+  phiShip: number;
 }) {
   const dangMo = useNganGioDangMo();
   const { danhSach, tongTien, soMon, doiSoLuong, xoa } = useGioHang();
@@ -125,6 +128,11 @@ export function NganGioHang({
           </div>
         ) : (
           <>
+            <SoMonTrongGio
+              ngonNgu={ngonNgu}
+              soMon={soMon}
+              className="border-b border-kem-300 bg-la-50 px-5 py-2.5"
+            />
             <ul className="flex-1 divide-y divide-kem-300 overflow-y-auto px-5">
               {danhSach.map((mon) => (
                 <li key={mon.variantId} className="flex gap-3.5 py-4">
@@ -220,18 +228,15 @@ export function NganGioHang({
                 <div className="flex justify-between">
                   <dt className="text-muc-600">{t.gioHang.phiVanChuyen}</dt>
                   <dd className="font-medium text-muc-800">
-                    {dinhDangTien(PHI_SHIP, ngonNgu)}
+                    {hienPhiShip(phiShip, ngonNgu)}
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between">
                   <dt className="font-semibold text-muc-800">
                     {t.gioHang.tongCong}
-                    <span className="ml-1.5 font-normal text-muc-500">
-                      ({soMon})
-                    </span>
                   </dt>
                   <dd className="font-display text-xl font-semibold text-son-700">
-                    {dinhDangTien(tongTien + PHI_SHIP, ngonNgu)}
+                    {dinhDangTien(tongTien + phiShip, ngonNgu)}
                   </dd>
                 </div>
               </dl>
