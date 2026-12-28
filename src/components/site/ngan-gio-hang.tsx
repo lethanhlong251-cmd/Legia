@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, type MouseEvent } from "react";
 import {
   ArrowLeft,
   Check,
@@ -40,6 +41,14 @@ export function NganGioHang({
   const dangMo = useNganGioDangMo();
   const { danhSach, tongTien, soMon, doiSoLuong, xoa } = useGioHang();
   const vi = ngonNgu === "vi";
+
+  // Đang đứng sẵn ở trang danh sách thì chỉ đóng ngăn, giữ nguyên chỗ đang xem
+  const duongDan = usePathname();
+  const trangKhuon = `/${ngonNgu}/san-pham`;
+  function xemTiep(e: MouseEvent) {
+    if (duongDan === trangKhuon) e.preventDefault();
+    dongNganGio();
+  }
 
   // Bấm Esc để đóng
   useEffect(() => {
@@ -107,8 +116,8 @@ export function NganGioHang({
               {t.gioHang.trong}
             </p>
             <Link
-              href={`/${ngonNgu}/san-pham`}
-              onClick={dongNganGio}
+              href={trangKhuon}
+              onClick={xemTiep}
               className="nut-xanh mt-6"
             >
               {t.gioHang.tiepTucMua}
@@ -244,8 +253,8 @@ export function NganGioHang({
                 Màu xanh lá để tách hẳn với nút đỏ đặt hàng.
               */}
               <Link
-                href={`/${ngonNgu}/san-pham`}
-                onClick={dongNganGio}
+                href={trangKhuon}
+                onClick={xemTiep}
                 className="nut-xanh mt-2.5 w-full"
               >
                 <ArrowLeft className="h-4 w-4" />

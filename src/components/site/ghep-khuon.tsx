@@ -7,6 +7,7 @@ import { dinhDangTien } from "@/lib/dinh-dang";
 import { useGioHang } from "@/lib/gio-hang";
 import { monCuaBo, type BoGhep, type CoKhuon } from "@/lib/ghep-khuon";
 import { theoNgonNgu, type BanDich, type NgonNgu } from "@/i18n";
+import { ChanBang } from "./chan-bang";
 import { DongChon } from "./dong-chon";
 
 /** Mặt được chọn sẵn khi mở một cỡ: mặt đầu tiên còn hàng */
@@ -32,10 +33,16 @@ export function GhepKhuon({
   ngonNgu,
   t,
   cacBo,
+  khiThem,
 }: {
   ngonNgu: NgonNgu;
   t: BanDich;
   cacBo: BoGhep[];
+  /**
+   * Có giá trị khi nằm trong bảng chọn nổi (bang-chon-mua.tsx): phần chọn cuộn
+   * được, tổng tiền và nút nằm cố định ở chân. Gọi trước khi thêm vào giỏ.
+   */
+  khiThem?: () => void;
 }) {
   const vi = ngonNgu === "vi";
   const router = useRouter();
@@ -91,8 +98,17 @@ export function GhepKhuon({
         : "border-kem-400 bg-white text-muc-700 hover:border-la-700"
     }`;
 
-  return (
-    <div>
+  const loiNhac =
+    !bo.inStock || !co.vo.inStock
+      ? vi
+        ? "Cỡ này đang tạm hết hàng. Bạn thử chọn cỡ khác."
+        : "This size is out of stock. Try another size."
+      : vi
+        ? "Chọn ít nhất một mặt khuôn để đặt."
+        : "Choose at least one face to order.";
+
+  const phanChon = (
+    <>
       {cacBo.length > 1 && (
         <div
           role="group"
@@ -177,6 +193,33 @@ export function GhepKhuon({
           ))}
         </div>
       </fieldset>
+    </>
+  );
+
+  if (khiThem) {
+    return (
+      <>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6">
+          {phanChon}
+        </div>
+        <ChanBang
+          ngonNgu={ngonNgu}
+          t={t}
+          tong={tong}
+          datDuoc={datDuoc}
+          loiNhac={loiNhac}
+          khiBam={() => {
+            khiThem();
+            themCaBo(true);
+          }}
+        />
+      </>
+    );
+  }
+
+  return (
+    <div>
+      {phanChon}
 
       <div className="mt-8 rounded-xl bg-la-50 p-5 sm:p-6">
         <dl className="space-y-1.5 text-[15px] text-muc-700">
@@ -206,13 +249,7 @@ export function GhepKhuon({
 
         {!datDuoc && (
           <p className="mt-3 text-[15px] font-medium text-son-700">
-            {!bo.inStock || !co.vo.inStock
-              ? vi
-                ? "Cỡ này đang tạm hết hàng. Bạn thử chọn cỡ khác."
-                : "This size is out of stock. Try another size."
-              : vi
-                ? "Chọn ít nhất một mặt khuôn để đặt."
-                : "Choose at least one face to order."}
+            {loiNhac}
           </p>
         )}
 

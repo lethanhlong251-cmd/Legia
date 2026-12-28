@@ -5,7 +5,8 @@ import { Check } from "lucide-react";
 
 /**
  * Một dòng chọn: ô tích, ảnh, tên và giá. Cả dòng là nhãn của ô tích nên
- * bấm vào đâu cũng được.
+ * bấm vào đâu cũng được. Phải có `relative`: ô tích thật bị ẩn bằng vị trí
+ * tuyệt đối, thiếu nó thì lúc bấm trình duyệt cuộn lệch cả bảng chọn.
  */
 export function DongChon({
   anh,
@@ -34,7 +35,7 @@ export function DongChon({
 }) {
   return (
     <label
-      className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-son-700 ${
+      className={`relative flex items-center gap-3 rounded-xl border px-3 py-2.5 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-son-700 ${
         dang
           ? "border-la-700 bg-la-50 ring-1 ring-inset ring-la-700"
           : "border-kem-400 bg-white"

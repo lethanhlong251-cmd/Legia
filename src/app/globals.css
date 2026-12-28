@@ -285,3 +285,22 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Bảng chọn nổi ở trang danh sách (bang-chon-mua.tsx) */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+.bang-chon::backdrop {
+  background: rgb(18 35 27 / 0.6);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bang-chon[open] {
+    animation: bang-chon-len 0.22s ease-out;
+  }
+}
+@keyframes bang-chon-len {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}

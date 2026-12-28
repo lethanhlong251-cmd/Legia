@@ -179,15 +179,24 @@ export function NutThemSanPham({
         nameVi: sanPham.nameVi,
         nameEn: sanPham.nameEn,
         inStock: sanPham.inStock,
-        anhChinh: anhChinh?.url ?? "",
       }}
       bienThe={sanPham.variants.map((b) => ({
         id: b.id,
         labelVi: b.labelVi,
         labelEn: b.labelEn,
+        noteVi: b.noteVi,
+        noteEn: b.noteEn,
         price: b.price,
+        comparePrice: b.comparePrice,
         inStock: b.inStock,
         isAccessory: b.isAccessory,
+        // Ảnh riêng của mẫu (chú thích kết thúc bằng tên mẫu), không có thì
+        // dùng ảnh chính
+        anh:
+          sanPham.images.find((a) => a.altVi?.endsWith(`— ${b.labelVi}`))
+            ?.url ??
+          anhChinh?.url ??
+          "",
       }))}
     />
   );
