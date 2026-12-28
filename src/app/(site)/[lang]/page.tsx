@@ -74,7 +74,7 @@ export default async function TrangChu({ params }: PageProps<"/[lang]">) {
       {/* ============ MỞ ĐẦU ============ */}
       <section className="bg-la-900 text-white">
         <div className="mx-auto grid max-w-[1440px] lg:grid-cols-2">
-          <div className="flex flex-col justify-center px-4 pb-10 pt-10 sm:px-6 lg:py-20 lg:pl-[max(1.5rem,calc((100vw-1240px)/2+1.5rem))] lg:pr-14">
+          <div className="flex flex-col justify-center px-4 pb-10 pt-10 sm:px-6 lg:py-20 lg:pl-[clamp(1.5rem,calc((100vw-1240px)/2+1.5rem),7.75rem)] lg:pr-14">
             <h1 className="text-[2.75rem] leading-[1.05] text-white sm:text-6xl lg:text-[4.25rem]">
               {dongDau}
               <br />
