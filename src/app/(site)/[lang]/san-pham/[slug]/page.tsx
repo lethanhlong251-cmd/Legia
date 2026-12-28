@@ -3,6 +3,7 @@ import { thongTinChiaSe } from "@/lib/chia-se";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
+  ArrowLeft,
   BadgeCheck,
   ChevronRight,
   Info,
@@ -153,10 +154,22 @@ export default async function TrangChiTietSanPham({
       />
 
       <div className="khung py-6 sm:py-10">
-        {/* Đường dẫn phân cấp */}
+        {/*
+          Nút quay lại, cố ý to và rõ: nhiều khách lớn tuổi không quen dùng
+          nút lùi của trình duyệt.
+        */}
+        <Link
+          href={`/${lang}/san-pham`}
+          className="nut-xanh w-full text-base sm:w-auto"
+        >
+          <ArrowLeft aria-hidden className="h-5 w-5" strokeWidth={2.5} />
+          {t.sanPham.xemKhuonKhac}
+        </Link>
+
+        {/* Đường dẫn phân cấp — điện thoại đã có nút quay lại nên ẩn bớt */}
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-1.5 text-[13px] text-muc-500"
+          className="mt-5 hidden flex-wrap items-center gap-1.5 text-[13px] text-muc-500 sm:flex"
         >
           <Link href={`/${lang}`} className="hover:text-son-700">
             {t.dieuHuong.trangChu}
@@ -331,6 +344,15 @@ export default async function TrangChiTietSanPham({
               {lienQuan.map((sp) => (
                 <TheSanPham key={sp.id} sanPham={sp} ngonNgu={lang} t={t} />
               ))}
+            </div>
+            <div className="mt-9 text-center">
+              <Link
+                href={`/${lang}/san-pham`}
+                className="nut-xanh w-full text-base sm:w-auto"
+              >
+                <ArrowLeft aria-hidden className="h-5 w-5" strokeWidth={2.5} />
+                {t.sanPham.xemKhuonKhac}
+              </Link>
             </div>
           </div>
         </section>

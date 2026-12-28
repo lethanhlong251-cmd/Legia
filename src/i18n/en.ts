@@ -84,6 +84,7 @@ export const en: BanDich = {
     moTaSanPham: "Description",
     thongSo: "Specifications",
     sanPhamKhac: "Other molds",
+    xemKhuonKhac: "Back to all molds",
     khongCoSanPham: "No products in this category yet.",
     tuGia: "From",
     soLuong: "Quantity",

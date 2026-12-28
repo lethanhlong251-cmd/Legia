@@ -2,8 +2,9 @@ import { PHI_SHIP_CHU } from "@/lib/phi-ship";
 import type { Metadata } from "next";
 import { thongTinChiaSe } from "@/lib/chia-se";
 import { notFound } from "next/navigation";
-import { Clock, MapPin } from "lucide-react";
+import { Clock, MapPin, Phone } from "lucide-react";
 
+import { dinhDangSdt } from "@/lib/dinh-dang";
 import { layBanDich, laNgonNguHopLe } from "@/i18n";
 import { layCaiDat } from "@/lib/du-lieu";
 
@@ -33,7 +34,24 @@ export default async function TrangLienHe({
   const caiDat = await layCaiDat();
   const vi = lang === "vi";
 
-  const cachLienHe = [
+  const cachLienHe: {
+    icon: typeof Clock;
+    nhan: string;
+    giaTri: string;
+    moTa: string;
+    lienKet?: string;
+  }[] = [
+    ...(caiDat.hotline
+      ? [
+          {
+            icon: Phone,
+            nhan: vi ? "Số điện thoại" : "Phone",
+            giaTri: dinhDangSdt(caiDat.hotline),
+            moTa: vi ? "Bấm vào số để gọi" : "Tap the number to call",
+            lienKet: `tel:${caiDat.hotline.replace(/\s/g, "")}`,
+          },
+        ]
+      : []),
     {
       icon: Clock,
       nhan: vi ? "Thời gian nhận đơn" : "Order hours",
@@ -59,14 +77,14 @@ export default async function TrangLienHe({
       </h1>
       <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muc-600">
         {vi
-          ? "Thời gian nhận đơn và khu vực giao hàng của Thach Lan."
-          : "When we take orders and where we deliver."}
+          ? "Số điện thoại, thời gian nhận đơn và khu vực giao hàng của Thach Lan."
+          : "How to reach us, when we take orders and where we deliver."}
       </p>
 
       <div className="duong-vien-dong mt-6 h-px w-full" />
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        {cachLienHe.map(({ icon: Icon, nhan, giaTri, moTa }) => (
+        {cachLienHe.map(({ icon: Icon, nhan, giaTri, moTa, lienKet }) => (
           <div
             key={nhan}
             className="flex gap-4 rounded-lg border border-kem-300 bg-white p-5"
@@ -77,7 +95,13 @@ export default async function TrangLienHe({
                 {nhan}
               </p>
               <p className="mt-1.5 font-display text-lg text-muc-900">
-                {giaTri}
+                {lienKet ? (
+                  <a href={lienKet} className="text-son-700 hover:underline">
+                    {giaTri}
+                  </a>
+                ) : (
+                  giaTri
+                )}
               </p>
               <p className="mt-1 text-[13px] leading-relaxed text-muc-600">
                 {moTa}

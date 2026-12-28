@@ -46,6 +46,14 @@ export function taoMaDonHang(soThuTu: number) {
   return `CH${yy}${mm}${dd}${String(soThuTu).padStart(4, "0")}`;
 }
 
+/** "0388862472" → "0388 862 472" cho dễ đọc. Số lạ thì giữ nguyên. */
+export function dinhDangSdt(sdt: string) {
+  const so = sdt.replace(/\D/g, "");
+  return so.length === 10
+    ? `${so.slice(0, 4)} ${so.slice(4, 7)} ${so.slice(7)}`
+    : sdt;
+}
+
 /** Kiểm tra số điện thoại Việt Nam */
 export function laSoDienThoaiVN(sdt: string) {
   return /^(0|\+84)(3|5|7|8|9)\d{8}$/.test(sdt.replace(/[\s.-]/g, ""));

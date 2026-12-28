@@ -117,7 +117,7 @@ export default async function BoCucTrangChinh({
       </head>
       <body className="flex min-h-dvh flex-col antialiased">
         <NhaCungCapGioHang>
-          <DauTrang ngonNgu={lang} t={t} />
+          <DauTrang ngonNgu={lang} t={t} hotline={caiDat.hotline} />
           <main className="flex-1">{children}</main>
           <ChanTrang ngonNgu={lang} t={t} caiDat={caiDat} />
           <NganGioHang ngonNgu={lang} t={t} />

@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { MapPin } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 
+import { dinhDangSdt } from "@/lib/dinh-dang";
 import { Logo } from "@/components/logo";
 import type { BanDich, NgonNgu } from "@/i18n";
 import type { CaiDat } from "@/lib/du-lieu";
@@ -55,6 +56,15 @@ export function ChanTrang({
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-la-200">
               {t.chanTrang.gioiThieuNgan}
             </p>
+            {caiDat.hotline && (
+              <a
+                href={`tel:${caiDat.hotline.replace(/\s/g, "")}`}
+                className="mt-5 inline-flex min-h-11 items-center gap-2.5 text-lg font-semibold text-dong-400 transition-colors hover:text-white"
+              >
+                <Phone aria-hidden className="h-5 w-5" />
+                {dinhDangSdt(caiDat.hotline)}
+              </a>
+            )}
           </div>
 
           {/* Các cột liên kết */}

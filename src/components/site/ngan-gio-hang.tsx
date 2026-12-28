@@ -106,13 +106,13 @@ export function NganGioHang({
             <p className="mt-4 font-display text-lg text-muc-900">
               {t.gioHang.trong}
             </p>
-            <button
-              type="button"
+            <Link
+              href={`/${ngonNgu}/san-pham`}
               onClick={dongNganGio}
               className="nut-xanh mt-6"
             >
               {t.gioHang.tiepTucMua}
-            </button>
+            </Link>
           </div>
         ) : (
           <>
@@ -236,20 +236,21 @@ export function NganGioHang({
               </Link>
 
               {/*
-                "Tiếp tục xem hàng" là nút bấm thật, không phải chữ nhỏ mờ.
+                "Tiếp tục xem hàng" luôn dẫn về trang danh sách khuôn, không phải chỉ
+                đóng ngăn giỏ, để khách thấy ngay các mẫu khác.
                 Sau khi thêm hàng, phần lớn khách muốn xem tiếp chứ chưa đặt
                 ngay — để nó thành chữ xám thì nhiều người tưởng chỉ còn cách
                 đóng cửa sổ, hoặc bỏ luôn.
                 Màu xanh lá để tách hẳn với nút đỏ đặt hàng.
               */}
-              <button
-                type="button"
+              <Link
+                href={`/${ngonNgu}/san-pham`}
                 onClick={dongNganGio}
                 className="nut-xanh mt-2.5 w-full"
               >
                 <ArrowLeft className="h-4 w-4" />
                 {t.gioHang.tiepTucMua}
-              </button>
+              </Link>
 
               <Link
                 href={`/${ngonNgu}/gio-hang`}

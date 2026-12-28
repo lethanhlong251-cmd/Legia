@@ -3,18 +3,22 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, ShoppingBag, X } from "lucide-react";
+import { Menu, Phone, ShoppingBag, X } from "lucide-react";
 
 import { Logo } from "@/components/logo";
+import { dinhDangSdt } from "@/lib/dinh-dang";
 import { useGioHang } from "@/lib/gio-hang";
 import type { BanDich, NgonNgu } from "@/i18n";
 
 export function DauTrang({
   ngonNgu,
   t,
+  hotline,
 }: {
   ngonNgu: NgonNgu;
   t: BanDich;
+  /** Sửa trong /admin → Cài đặt. Để trống thì không hiện. */
+  hotline: string;
 }) {
   const [moMenu, setMoMenu] = useState(false);
   const { soMon, daNapXong } = useGioHang();
@@ -76,6 +80,17 @@ export function DauTrang({
           </nav>
 
           <div className="flex items-center gap-1 sm:gap-3">
+            {/* Số điện thoại — trên điện thoại nằm trong menu */}
+            {hotline && (
+              <a
+                href={`tel:${hotline.replace(/\s/g, "")}`}
+                className="hidden h-11 items-center gap-2 whitespace-nowrap text-[15px] font-semibold text-dong-400 transition-colors hover:text-white lg:flex"
+              >
+                <Phone aria-hidden className="h-4 w-4" />
+                {dinhDangSdt(hotline)}
+              </a>
+            )}
+
             {/* Đổi ngôn ngữ */}
             <Link
               href={duongDanNgonNguKhac}
@@ -130,6 +145,15 @@ export function DauTrang({
                   {m.nhan}
                 </Link>
               ))}
+              {hotline && (
+                <a
+                  href={`tel:${hotline.replace(/\s/g, "")}`}
+                  className="flex items-center gap-2.5 border-t border-la-700 py-3.5 text-lg font-semibold text-dong-400"
+                >
+                  <Phone aria-hidden className="h-5 w-5" />
+                  {dinhDangSdt(hotline)}
+                </a>
+              )}
             </div>
           </nav>
         )}
