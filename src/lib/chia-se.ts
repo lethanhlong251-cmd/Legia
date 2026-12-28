@@ -15,8 +15,8 @@ import { PHI_SHIP_CHU } from "./phi-ship";
 export const ANH_CHIA_SE = "/anh-chia-se-khuon-xoi.jpg";
 
 export const TIEU_DE_CHUNG = {
-  vi: "Khuôn xôi Thach Lan: đóng xôi nổi hoa văn, giao toàn quốc",
-  en: "Thach Lan sticky rice molds, delivered across Vietnam",
+  vi: "Khuôn xôi thiết kế độc quyền",
+  en: "Exclusive design sticky rice molds",
 } as const;
 
 export const MO_TA_CHUNG = {
