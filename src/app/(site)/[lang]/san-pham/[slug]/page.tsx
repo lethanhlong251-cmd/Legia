@@ -17,6 +17,8 @@ import {
   laySanPhamTheoSlug,
 } from "@/lib/du-lieu";
 import { prisma } from "@/lib/prisma";
+import { docBoGhep } from "@/lib/ghep-khuon";
+import { GhepKhuon } from "@/components/site/ghep-khuon";
 import { ChonMua } from "@/components/site/chon-mua";
 import { TheSanPham } from "@/components/site/the-san-pham";
 
@@ -104,6 +106,9 @@ export default async function TrangChiTietSanPham({
     sanPham.diameter && { nhan: t.sanPham.duongKinh, giaTri: sanPham.diameter },
     sanPham.material && { nhan: t.sanPham.chatLieu, giaTri: sanPham.material },
   ].filter(Boolean) as { nhan: string; giaTri: string }[];
+
+  // Mẫu bán rời vỏ và mặt thì dùng công cụ ghép khuôn
+  const boGhep = docBoGhep(sanPham);
 
   const camKet = [
     { icon: ShieldCheck, ...t.camKet.khongChuyenKhoan },
@@ -198,11 +203,16 @@ export default async function TrangChiTietSanPham({
             }}
             bienThe={sanPham.variants}
             anh={sanPham.images}
+            khungChon={
+              boGhep ? (
+                <GhepKhuon ngonNgu={lang} t={t} cacBo={[boGhep]} />
+              ) : undefined
+            }
           />
         </div>
 
         {/* Cam kết */}
-        <div className="mt-10 grid gap-3 rounded-lg border border-dong-200 bg-dong-50/60 p-5 sm:grid-cols-3">
+        <div className="mt-10 grid gap-3 rounded-lg bg-la-50 p-5 sm:grid-cols-3">
           {camKet.map(({ icon: Icon, tieuDe, moTa }) => (
             <div key={tieuDe} className="flex gap-3">
               <Icon
@@ -221,7 +231,7 @@ export default async function TrangChiTietSanPham({
 
         {/* Ghi chú quan trọng */}
         {ghiChu && (
-          <div className="mt-6 flex gap-3 rounded-lg border-l-4 border-dong-500 bg-dong-50 p-5">
+          <div className="mt-6 flex gap-3 rounded-lg bg-dong-100 p-5">
             <Info className="mt-0.5 h-5 w-5 shrink-0 text-dong-700" />
             <div>
               <p className="text-sm font-semibold text-muc-800">
@@ -321,7 +331,7 @@ export default async function TrangChiTietSanPham({
       )}
 
       {/* Chừa chỗ cho thanh mua cố định dưới cùng trên điện thoại */}
-      <div className="h-28 lg:hidden" aria-hidden />
+      {!boGhep && <div className="h-28 lg:hidden" aria-hidden />}
     </>
   );
 }

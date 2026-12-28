@@ -9,14 +9,14 @@ import type { MetadataRoute } from "next";
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Khuôn bánh trung thu Thach Lan",
+    name: "Khuôn xôi Thach Lan",
     short_name: "Thach Lan",
     description:
-      "Khuôn bánh trung thu lò xo hoa văn độc quyền. Miễn phí vận chuyển, nhận hàng kiểm tra rồi mới thanh toán.",
+      "Khuôn đóng xôi nổi hoa văn. Miễn phí vận chuyển, nhận hàng kiểm tra rồi mới thanh toán.",
     start_url: "/vi",
     display: "standalone",
-    background_color: "#FAF6EF",
-    theme_color: "#9E2B25",
+    background_color: "#FBFCF9",
+    theme_color: "#0F3324",
     lang: "vi",
     categories: ["shopping", "food"],
     icons: [

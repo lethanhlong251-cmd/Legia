@@ -53,7 +53,7 @@ export default async function TrangLienHe({
 
   return (
     <div className="khung max-w-4xl py-12 sm:py-16">
-      <h1 className="font-display text-3xl text-muc-900 sm:text-4xl">
+      <h1 className="font-display text-4xl text-muc-900 sm:text-5xl">
         {t.dieuHuong.lienHe}
       </h1>
       <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muc-600">
@@ -72,7 +72,7 @@ export default async function TrangLienHe({
           >
             <Icon className="h-5 w-5 shrink-0 text-son-700" strokeWidth={1.7} />
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-dong-700">
+              <p className="text-[13px] font-semibold text-dong-700">
                 {nhan}
               </p>
               <p className="mt-1.5 font-display text-lg text-muc-900">

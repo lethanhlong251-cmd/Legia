@@ -75,8 +75,8 @@ export function BoLocSanPham({
   const kieuNut = (dangChon: boolean) =>
     `rounded-full border px-3.5 py-2 text-[13px] font-medium transition-colors ${
       dangChon
-        ? "border-son-700 bg-son-700 text-kem-50"
-        : "border-kem-400 bg-white text-muc-600 hover:border-son-700 hover:text-son-700"
+        ? "border-la-800 bg-la-800 text-white"
+        : "border-kem-400 bg-white text-muc-600 hover:border-la-700"
     }`;
 
   return (
@@ -87,7 +87,7 @@ export function BoLocSanPham({
         {/* Lọc theo danh mục, chỉ hiện khi có từ 2 danh mục trở lên */}
         {danhMuc.length > 1 && (
           <div className="flex flex-wrap items-center gap-2 border-b border-kem-300 pb-4">
-            <span className="mr-1 w-full text-[11px] font-semibold uppercase tracking-[0.14em] text-muc-500 sm:w-auto">
+            <span className="mr-1 w-full text-[13px] font-semibold text-muc-500 sm:w-auto">
               {vi ? "Danh mục" : "Category"}
             </span>
             {danhMuc.map((d) => (
@@ -107,7 +107,7 @@ export function BoLocSanPham({
 
         {/* Lọc theo số mặt */}
         <div className="flex flex-wrap items-center gap-2">
-          <span className="mr-1 w-full text-[11px] font-semibold uppercase tracking-[0.14em] text-muc-500 sm:w-auto">
+          <span className="mr-1 w-full text-[13px] font-semibold text-muc-500 sm:w-auto">
             {vi ? "Số mặt hoa văn" : "Pattern faces"}
           </span>
           {soMat.map(({ giaTri, soLuong }) => (
@@ -126,7 +126,7 @@ export function BoLocSanPham({
 
         {/* Lọc theo cỡ */}
         <div className="flex flex-wrap items-center gap-2 border-t border-kem-300 pt-4">
-          <span className="mr-1 w-full text-[11px] font-semibold uppercase tracking-[0.14em] text-muc-500 sm:w-auto">
+          <span className="mr-1 w-full text-[13px] font-semibold text-muc-500 sm:w-auto">
             {vi ? "Cỡ bánh" : "Cake size"}
           </span>
           {co.map(({ giaTri, soLuong }) => (

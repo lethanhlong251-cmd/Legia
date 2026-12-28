@@ -10,16 +10,16 @@ import type { Metadata } from "next";
  * hiện tiêu đề trang chủ.
  */
 
-export const ANH_CHIA_SE = "/anh-chia-se-thachlan.jpg";
+export const ANH_CHIA_SE = "/anh-chia-se-khuon-xoi.jpg";
 
 export const TIEU_DE_CHUNG = {
-  vi: "Khuôn bánh trung thu Thach Lan — Độc quyền hoa văn Việt",
-  en: "Thach Lan Mooncake Molds — Exclusive Vietnamese patterns",
+  vi: "Khuôn xôi Thach Lan: đóng xôi nổi hoa văn, giao toàn quốc",
+  en: "Thach Lan sticky rice molds, delivered across Vietnam",
 } as const;
 
 export const MO_TA_CHUNG = {
-  vi: "Khuôn bánh trung thu lò xo hoa văn độc quyền. Miễn phí vận chuyển toàn quốc, nhận hàng kiểm tra rồi mới thanh toán. Thach Lan tự thiết kế hoa văn và bán trực tiếp.",
-  en: "Spring-loaded mooncake molds with exclusive Vietnamese patterns. Free nationwide delivery, inspect before you pay. Designed and sold directly by Thach Lan.",
+  vi: "Khuôn đóng xôi hoa sen, cá chép, Thần Tài và chữ Tài Lộc, An Khang. Miễn phí vận chuyển toàn quốc, nhận hàng kiểm tra rồi mới thanh toán.",
+  en: "Molds that press sticky rice into lotus, carp, God of Wealth and lettering designs. Free nationwide delivery, inspect before you pay.",
 } as const;
 
 export function thongTinChiaSe({

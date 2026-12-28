@@ -60,27 +60,26 @@ export default async function TrangDanhSachSanPham({
 
   const vi = lang === "vi";
 
+  // Ít mẫu thì bộ lọc chỉ làm rối. Đủ nhiều mẫu, hoặc có từ 2 danh mục, mới hiện.
+  const hienBoLoc = dem.tong > 8 || dem.danhMuc.length > 1;
+
   return (
     <>
       {/* Tiêu đề trang */}
-      <div className="border-b border-kem-300 bg-kem-200">
+      <div className="bg-la-900">
         <div className="khung py-12 sm:py-16">
-          <h1 className="font-display text-3xl text-muc-900 sm:text-4xl">
+          <h1 className="font-display text-4xl text-white sm:text-5xl">
             {t.sanPham.tieuDeTrang}
           </h1>
-          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muc-600">
+          <p className="mt-3 max-w-2xl text-[17px] leading-relaxed text-la-100">
             {t.sanPham.moTaTrang}
-          </p>
-          <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-dong-500/40 bg-dong-50 px-3.5 py-1.5 text-xs font-medium text-dong-800">
-            {vi
-              ? `${dem.tong} mẫu khuôn · Tất cả đều độc quyền · Miễn phí vận chuyển`
-              : `${dem.tong} molds · All exclusive · Free shipping`}
           </p>
         </div>
       </div>
 
       <div className="khung py-8 sm:py-10">
         {/* Bộ lọc — bọc Suspense vì có đọc tham số trên địa chỉ trang */}
+        {hienBoLoc && (
         <Suspense fallback={<div className="h-40 rounded-lg bg-kem-200" />}>
           <BoLocSanPham
             ngonNgu={lang}
@@ -91,6 +90,7 @@ export default async function TrangDanhSachSanPham({
             soKetQua={danhSach.length}
           />
         </Suspense>
+        )}
 
         {danhSach.length === 0 ? (
           <div className="flex flex-col items-center py-20 text-center">

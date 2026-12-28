@@ -40,16 +40,16 @@ export function DauTrang({
   return (
     <>
       {/* Dải thông báo trên cùng */}
-      <div className="bg-muc-900 text-kem-200">
-        <div className="khung flex min-h-9 items-center justify-center py-2 text-center text-[11.5px] tracking-[0.04em] sm:text-[12.5px]">
+      <div className="bg-la-800 text-la-100">
+        <div className="khung flex min-h-9 items-center justify-center py-2 text-center text-xs sm:text-[13px]">
           {t.chung.doiTac}
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-kem-300 bg-kem-100/95 backdrop-blur supports-[backdrop-filter]:bg-kem-100/85">
+      <header className="sticky top-0 z-40 bg-la-900 text-white">
         <div className="khung flex h-[72px] items-center justify-between gap-4">
           <Link href={g("")} aria-label={t.chung.tenDayDu}>
-            <Logo />
+            <Logo bien="tren-nen-toi" />
           </Link>
 
           {/* Menu máy tính */}
@@ -63,10 +63,10 @@ export function DauTrang({
                 <Link
                   key={m.dich}
                   href={m.dich}
-                  className={`border-b py-1 text-sm tracking-[0.02em] transition-colors ${
+                  className={`border-b-2 py-1 text-[15px] font-medium transition-colors ${
                     dangO
-                      ? "border-son-700 text-son-700"
-                      : "border-transparent text-muc-700 hover:text-son-700"
+                      ? "border-dong-400 text-white"
+                      : "border-transparent text-la-100 hover:text-white"
                   }`}
                 >
                   {m.nhan}
@@ -79,7 +79,7 @@ export function DauTrang({
             {/* Đổi ngôn ngữ */}
             <Link
               href={duongDanNgonNguKhac}
-              className="flex h-11 items-center px-2 text-xs font-medium tracking-[0.12em] text-muc-500 transition-colors hover:text-son-700"
+              className="flex h-11 items-center px-2 text-sm font-medium text-la-100 transition-colors hover:text-white"
               aria-label={ngonNgu === "vi" ? "Switch to English" : "Chuyển sang tiếng Việt"}
             >
               {ngonNgu === "vi" ? "EN" : "VI"}
@@ -88,12 +88,12 @@ export function DauTrang({
             {/* Giỏ hàng */}
             <Link
               href={g("/gio-hang")}
-              className="relative flex h-11 w-11 items-center justify-center text-muc-800 transition-colors hover:text-son-700"
+              className="relative flex h-11 w-11 items-center justify-center text-white transition-colors hover:text-dong-400"
               aria-label={`${t.dieuHuong.gioHang}${daNapXong && soMon > 0 ? `, ${soMon}` : ""}`}
             >
               <ShoppingBag className="h-[22px] w-[22px]" strokeWidth={1.4} />
               {daNapXong && soMon > 0 && (
-                <span className="absolute right-0.5 top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-son-700 px-1 text-[10px] font-semibold text-kem-50">
+                <span className="absolute right-0.5 top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-dong-400 px-1 text-[11px] font-bold text-la-900">
                   {soMon > 99 ? "99+" : soMon}
                 </span>
               )}
@@ -103,7 +103,7 @@ export function DauTrang({
             <button
               type="button"
               onClick={() => setMoMenu((v) => !v)}
-              className="flex h-11 w-11 items-center justify-center text-muc-800 lg:hidden"
+              className="flex h-11 w-11 items-center justify-center text-white lg:hidden"
               aria-label="Menu"
               aria-expanded={moMenu}
             >
@@ -118,14 +118,14 @@ export function DauTrang({
 
         {/* Menu điện thoại */}
         {moMenu && (
-          <nav className="border-t border-kem-300 bg-kem-100 lg:hidden">
+          <nav className="border-t border-la-700 bg-la-900 lg:hidden">
             <div className="khung flex flex-col py-3">
               {menu.map((m) => (
                 <Link
                   key={m.dich}
                   href={m.dich}
                   onClick={() => setMoMenu(false)}
-                  className="border-b border-kem-300 py-3.5 font-display text-xl text-muc-900 transition-colors last:border-b-0 hover:text-son-700"
+                  className="border-b border-la-700 py-3.5 font-display text-xl font-semibold text-white last:border-b-0"
                 >
                   {m.nhan}
                 </Link>

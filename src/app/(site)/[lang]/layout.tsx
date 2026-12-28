@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { MO_TA_CHUNG, TIEU_DE_CHUNG, thongTinChiaSe } from "@/lib/chia-se";
-import { Cormorant_Garamond, Be_Vietnam_Pro } from "next/font/google";
+import { Baloo_2, Be_Vietnam_Pro } from "next/font/google";
 import { notFound } from "next/navigation";
 import "@/app/globals.css";
 
@@ -11,11 +11,10 @@ import { DauTrang } from "@/components/site/dau-trang";
 import { ChanTrang } from "@/components/site/chan-trang";
 import { NganGioHang } from "@/components/site/ngan-gio-hang";
 
-const cormorant = Cormorant_Garamond({
+const baloo = Baloo_2({
   subsets: ["latin", "vietnamese"],
-  weight: ["500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  weight: ["600", "700"],
+  variable: "--font-baloo",
   display: "swap",
 });
 
@@ -48,15 +47,15 @@ export async function generateMetadata({
     description: moTa,
     keywords: laViet
       ? [
-          "khuôn bánh trung thu",
-          "khuôn lò xo",
-          "khuôn bánh trung thu độc quyền",
-          "khuôn bánh 150g",
-          "khuôn bánh 200g",
-          "đồ làm bánh",
+          "khuôn xôi",
+          "khuôn đóng xôi",
+          "khuôn xôi tròn",
+          "khuôn xôi thần tài",
+          "khuôn xôi cá chép",
+          "khuôn silicon đóng xôi",
           "Thach Lan",
         ]
-      : ["mooncake mold", "vietnamese mooncake mold", "baking tools", "Thach Lan"],
+      : ["sticky rice mold", "xoi mold", "vietnamese sticky rice mold", "Thach Lan"],
     alternates: {
       canonical: `/${lang}`,
       languages: {
@@ -69,7 +68,7 @@ export async function generateMetadata({
     ...thongTinChiaSe({ lang, duongDan: "" }),
     robots: { index: true, follow: true },
     manifest: "/manifest.webmanifest",
-    // Màu thanh trạng thái điện thoại, cho khớp với dải đỏ trên đầu trang
+    // Màu thanh trạng thái điện thoại, cho khớp với nền lá chuối trên đầu trang
     appleWebApp: {
       capable: true,
       title: "Thach Lan",
@@ -80,7 +79,7 @@ export async function generateMetadata({
 
 /** Màu thanh địa chỉ trên trình duyệt điện thoại */
 export const viewport: Viewport = {
-  themeColor: "#9E2B25",
+  themeColor: "#0F3324",
   width: "device-width",
   initialScale: 1,
 };
@@ -102,7 +101,7 @@ export default async function BoCucTrangChinh({
     <html
       lang={lang}
       suppressHydrationWarning
-      className={`${cormorant.variable} ${beVietnam.variable}`}
+      className={`${baloo.variable} ${beVietnam.variable}`}
     >
       <head>
         {/*

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { dinhDangTien, phanTramGiam } from "@/lib/dinh-dang";
 import { theoNgonNgu, type BanDich, type NgonNgu } from "@/i18n";
 import type { SanPhamTrongDanhSach } from "@/lib/du-lieu";
+import { docBoGhep } from "@/lib/ghep-khuon";
 import { NutThemNhanh } from "./nut-them-nhanh";
 
 export function TheSanPham({
@@ -34,11 +35,16 @@ export function TheSanPham({
   const cacCoBanChinh = sanPham.variants.filter((b) => !b.isAccessory);
   const cacCo = cacCoBanChinh.length > 0 ? cacCoBanChinh : sanPham.variants;
 
+  // Mẫu bán rời vỏ và mặt: hiện giá đủ bộ dùng được, và dẫn khách vào
+  // trang ghép khuôn thay vì thêm nhanh mỗi cái vỏ vào giỏ.
+  const boGhep = docBoGhep(sanPham);
+
   const giaCacCo = cacCo.map((b) => b.price);
-  const giaThapNhat = giaCacCo.length ? Math.min(...giaCacCo) : 0;
+  const giaThapNhat =
+    boGhep?.giaTronBo ?? (giaCacCo.length ? Math.min(...giaCacCo) : 0);
   const bienTheReNhat = cacCo.find((b) => b.price === giaThapNhat);
   const giamGia = phanTramGiam(giaThapNhat, bienTheReNhat?.comparePrice);
-  const nhieuCo = new Set(giaCacCo).size > 1;
+  const nhieuCo = boGhep !== null || new Set(giaCacCo).size > 1;
 
   const duongDan = `/${ngonNgu}/san-pham/${sanPham.slug}`;
 
@@ -51,7 +57,7 @@ export function TheSanPham({
     // dung, mỗi thẻ một chiều rộng, và vì ảnh là hình vuông nên chiều cao
     // cũng lệch theo — cả hàng sản phẩm sẽ so le nhau.
     <div className="group relative flex h-full w-full flex-col">
-      <div className="relative aspect-square overflow-hidden bg-kem-200">
+      <div className="relative aspect-square overflow-hidden rounded-lg bg-kem-300">
         {anhChinh ? (
           <Image
             src={anhChinh.url}
@@ -62,7 +68,7 @@ export function TheSanPham({
             {...(anhChinh.blurData
               ? { placeholder: "blur" as const, blurDataURL: anhChinh.blurData }
               : {})}
-            className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+            className="object-cover"
           />
         ) : (
           <div className="flex h-full items-center justify-center text-sm text-muc-400">
@@ -73,12 +79,12 @@ export function TheSanPham({
         {/* Huy hiệu góc trên trái */}
         <div className="absolute left-2.5 top-2.5 flex flex-col items-start gap-1.5">
           {sanPham.isExclusive && (
-            <span className="huy-hieu bg-kem-50/95 text-muc-900">
+            <span className="huy-hieu bg-la-900 text-white">
               {t.sanPham.docQuyen}
             </span>
           )}
           {giamGia !== null && (
-            <span className="huy-hieu bg-son-700 text-kem-50">
+            <span className="huy-hieu bg-dong-400 text-la-900">
               −{giamGia}%
             </span>
           )}
@@ -87,7 +93,7 @@ export function TheSanPham({
         {/* Hết hàng thì phủ lớp mờ lên ảnh */}
         {!sanPham.inStock && (
           <div className="absolute inset-0 flex items-center justify-center bg-kem-100/75">
-            <span className="bg-muc-800 px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-kem-100">
+            <span className="bg-muc-800 px-3.5 py-2 text-xs font-semibold text-kem-100">
               {t.sanPham.hetHang}
             </span>
           </div>
@@ -100,20 +106,14 @@ export function TheSanPham({
         thấp so le nhau, nhìn rất lộn xộn.
       */}
       <div className="flex flex-1 flex-col pt-4">
-        <span className="min-h-[1.1rem] text-[11px] font-medium uppercase tracking-[0.14em] text-muc-500">
-          {sanPham.faceCount
-            ? `${sanPham.faceCount} ${ngonNgu === "vi" ? "mặt hoa văn" : "faces"}`
-            : ""}
-        </span>
-
-        <h3 className="mt-1.5 line-clamp-2 min-h-[3rem] font-display text-[22px] font-semibold leading-tight text-muc-900 transition-colors group-hover:text-son-700">
+        <h3 className="line-clamp-2 min-h-[3.1rem] font-display text-xl font-bold leading-tight sm:text-[22px] text-muc-900 transition-colors group-hover:text-son-700">
           {/* Liên kết phủ toàn thẻ, trừ những chỗ bấm được nằm cao hơn */}
           <Link href={duongDan} className="before:absolute before:inset-0">
             {ten}
           </Link>
         </h3>
 
-        <p className="mt-1 line-clamp-2 min-h-[2.6rem] text-[13px] leading-relaxed text-muc-500">
+        <p className="mt-1 line-clamp-2 min-h-[2.6rem] text-sm leading-relaxed text-muc-500">
           {moTaNgan}
         </p>
 
@@ -121,7 +121,7 @@ export function TheSanPham({
           {nhieuCo && (
             <span className="text-xs text-muc-500">{t.sanPham.tuGia}</span>
           )}
-          <span className="text-[15px] font-medium text-muc-900">
+          <span className="font-display text-xl font-bold leading-none text-son-700">
             {dinhDangTien(giaThapNhat, ngonNgu)}
           </span>
           {bienTheReNhat?.comparePrice ? (
@@ -129,10 +129,23 @@ export function TheSanPham({
               {dinhDangTien(bienTheReNhat.comparePrice, ngonNgu)}
             </span>
           ) : null}
+          {boGhep && (
+            <span className="w-full text-[13px] text-muc-500">
+              {ngonNgu === "vi" ? "1 vỏ và 1 mặt" : "1 shell and 1 face"}
+            </span>
+          )}
         </div>
 
         {/* Nút thêm nhanh — nằm cao hơn liên kết phủ thẻ để bấm được */}
         <div className="relative z-10 mt-3.5">
+          {boGhep && sanPham.inStock ? (
+            <Link
+              href={duongDan}
+              className="flex min-h-11 w-full items-center justify-center rounded-full border border-la-800 px-4 text-sm font-semibold text-la-800 transition-colors hover:bg-la-800 hover:text-white"
+            >
+              {ngonNgu === "vi" ? "Ghép khuôn" : "Build a set"}
+            </Link>
+          ) : (
           <NutThemNhanh
             ngonNgu={ngonNgu}
             t={t}
@@ -153,6 +166,7 @@ export function TheSanPham({
               isAccessory: b.isAccessory,
             }))}
           />
+          )}
         </div>
       </div>
     </div>

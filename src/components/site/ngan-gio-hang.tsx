@@ -71,8 +71,8 @@ export function NganGioHang({
         aria-modal="true"
         aria-label={t.dieuHuong.gioHang}
         aria-hidden={!dangMo}
-        className={`fixed inset-y-0 right-0 z-[56] flex w-full max-w-[26rem] flex-col bg-kem-100 shadow-manh transition-transform duration-300 ${
-          dangMo ? "translate-x-0" : "translate-x-full"
+        className={`fixed inset-y-0 right-0 z-[56] flex w-full max-w-[26rem] flex-col bg-kem-100 transition-transform duration-300 ${
+          dangMo ? "translate-x-0 shadow-manh" : "translate-x-full"
         }`}
       >
         {/* Đầu ngăn */}
@@ -228,7 +228,7 @@ export function NganGioHang({
               <button
                 type="button"
                 onClick={dongNganGio}
-                className="mt-2.5 flex h-12 w-full items-center justify-center gap-2 rounded-md border-2 border-son-700/35 bg-white text-sm font-semibold text-son-700 transition-colors hover:border-son-700 hover:bg-son-50 active:bg-son-100"
+                className="mt-2.5 flex h-12 w-full items-center justify-center gap-2 rounded-full border border-la-800 bg-white text-[15px] font-semibold text-la-800 transition-colors hover:bg-la-50"
               >
                 <ArrowLeft className="h-4 w-4" />
                 {t.gioHang.tiepTucMua}

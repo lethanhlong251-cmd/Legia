@@ -46,13 +46,13 @@ export function ChanTrang({
   ];
 
   return (
-    <footer className="mt-20 bg-muc-900 text-kem-400">
+    <footer className="bg-la-900 text-la-200">
       <div className="khung pb-10 pt-16">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr]">
           {/* Cột giới thiệu */}
           <div>
             <Logo bien="tren-nen-toi" />
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-kem-400">
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-la-200">
               {t.chanTrang.gioiThieuNgan}
             </p>
           </div>
@@ -60,7 +60,7 @@ export function ChanTrang({
           {/* Các cột liên kết */}
           {cotLienKet.map((cot) => (
             <div key={cot.tieuDe}>
-              <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-kem-100">
+              <h3 className="font-sans text-[15px] font-semibold text-white">
                 {cot.tieuDe}
               </h3>
               <ul className="mt-5 space-y-3">
@@ -68,7 +68,7 @@ export function ChanTrang({
                   <li key={m.dich}>
                     <Link
                       href={m.dich}
-                      className="text-sm text-kem-400 transition-colors hover:text-kem-50"
+                      className="text-sm text-la-200 transition-colors hover:text-white"
                     >
                       {m.nhan}
                     </Link>
@@ -80,7 +80,7 @@ export function ChanTrang({
         </div>
 
         {/* Dòng cuối */}
-        <div className="mt-14 flex flex-col gap-4 border-t border-muc-700 pt-7 text-xs text-muc-400 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-4 border-t border-la-700 pt-7 text-xs text-la-200 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {t.chanTrang.banQuyen}
           </p>

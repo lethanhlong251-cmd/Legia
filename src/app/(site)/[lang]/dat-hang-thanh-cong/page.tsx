@@ -36,7 +36,7 @@ export default async function TrangDatHangThanhCong({
 
       {maDon && (
         <div className="mt-8 rounded-lg border border-dong-300 bg-dong-50 px-8 py-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-dong-700">
+          <p className="text-xs font-semibold text-dong-700">
             {t.thanhCong.maDon}
           </p>
           <p className="mt-2 font-display text-2xl font-semibold tracking-wide text-son-700">

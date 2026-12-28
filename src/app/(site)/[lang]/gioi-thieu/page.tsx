@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { BadgeCheck, PackageCheck, ShieldCheck, Truck } from "lucide-react";
 
 import { layBanDich, laNgonNguHopLe } from "@/i18n";
-import { BieuTuongKhuon } from "@/components/logo";
 
 export async function generateMetadata({
   params,
@@ -43,20 +42,14 @@ export default async function TrangGioiThieu({
 
   return (
     <>
-      <section className="border-b border-kem-300">
-        <div className="khung flex flex-col items-center py-16 text-center sm:py-24">
-          <BieuTuongKhuon
-            className="h-12 w-12"
-            mauChinh="#9E2B25"
-            mauNhan="#C8A24A"
-          />
-          <span className="nhan-muc mt-8">{t.chung.tenShop}</span>
-          <h1 className="mt-4 font-display text-[2.4rem] leading-tight sm:text-[3.2rem]">
+      <section className="bg-la-900">
+        <div className="khung py-16 sm:py-24">
+          <h1 className="max-w-3xl text-4xl text-white sm:text-6xl">
             {vi
-              ? "Hoa văn do chính tay chúng tôi thiết kế"
-              : "Patterns we design ourselves"}
+              ? "Khuôn xôi do chính Thach Lan vẽ mẫu"
+              : "Sticky rice molds we design ourselves"}
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muc-500">
+          <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-la-100">
             {t.chanTrang.gioiThieuNgan}
           </p>
         </div>
@@ -66,95 +59,69 @@ export default async function TrangGioiThieu({
         <div className="space-y-6 text-[16px] leading-[1.85] text-muc-700">
           {vi ? (
             <>
-              <p className="font-display text-xl leading-relaxed text-muc-900">
-                Thach Lan bắt đầu từ một điều rất giản dị: một chiếc bánh trung
-                thu đẹp phải bắt đầu từ một chiếc khuôn đủ sắc nét.
+              <p>
+                Đĩa xôi có mặt trong gần như mọi dịp của người Việt: mâm cúng
+                ngày Tết, lễ khai trương, đầy tháng, giỗ chạp, bữa cơm họp mặt.
+                Xôi ngon rồi, nhưng để đĩa xôi vuông vắn và nổi rõ hoa văn thì
+                cần một chiếc khuôn tốt.
               </p>
               <p>
-                Ai từng đóng bánh đều biết cảm giác ấy — bột đã nhồi kỹ, nhân đã
-                sên đúng độ, vậy mà chiếc bánh lấy ra khỏi khuôn lại nhoè nhoẹt,
-                cánh hoa không rõ, chữ không đọc được. Vấn đề gần như luôn nằm ở
-                chiếc khuôn: hoa văn khắc quá nông, lò xo yếu, mặt khuôn không
-                phẳng.
+                <strong className="text-muc-900">Thach Lan</strong> tự thiết kế
+                hoa văn cho khuôn xôi: hoa sen, cá chép, Thần Tài, túi tiền, và
+                những chữ người Việt hay chúc nhau như Tài Lộc, Bình An, An
+                Khang, Thịnh Vượng. Khuôn được bán trực tiếp tới bạn, không qua
+                trung gian.
               </p>
               <p>
-                Vì vậy{" "}
-                <strong className="text-muc-900">Thach Lan</strong> tự tay thiết
-                kế từng bộ hoa văn — sen tứ quý, mẫu đơn, cúc, cá đôi, thần tài —
-                và bán trực tiếp tới bạn,{" "}
-                <strong className="text-muc-900">không qua trung gian</strong>.
-                Mỗi hoa văn là một thiết kế riêng, không sản xuất đại trà, và bạn
-                sẽ không tìm thấy chúng ở nơi nào khác.
+                Nhiều mẫu có vỏ và mặt tháo rời. Bạn mua một vỏ, rồi mua thêm mặt
+                khi cần hoa văn mới, không phải mua lại cả bộ.
               </p>
               <p>
-                Chúng tôi cũng biết chuyện mua hàng qua mạng không phải lúc nào
-                cũng dễ chịu. Đã có quá nhiều người chuyển khoản rồi nhận về một
-                thứ khác hẳn với ảnh. Nên Thach Lan làm ngược lại:{" "}
+                Mua hàng qua mạng, ai cũng ngại hàng về không giống ảnh. Vì vậy{" "}
                 <strong className="text-muc-900">
-                  chúng tôi không bao giờ yêu cầu bạn chuyển khoản trước
+                  Thach Lan không yêu cầu chuyển khoản trước
                 </strong>
-                . Hàng đến tay, bạn mở hộp, cầm chiếc khuôn lên xem hoa văn có
-                sâu và sắc như ảnh không — rồi mới trả tiền cho shipper. Phí vận
-                chuyển đã nằm trong giá niêm yết, bạn không phải trả thêm đồng
-                nào.
-              </p>
-              <p>
-                Trước mắt Thach Lan tập trung vào khuôn bánh trung thu. Nhưng
-                chúng tôi đang chuẩn bị để mang thêm về những dụng cụ và nguyên
-                liệu làm bánh khác — vẫn với đúng cách làm này: chọn kỹ, nói
-                thật, và để bạn kiểm tra trước khi trả tiền.
+                . Hàng đến, bạn mở hộp xem hoa văn có sâu và rõ không, rồi mới
+                trả tiền cho shipper. Phí giao hàng đã nằm trong giá niêm yết.
               </p>
             </>
           ) : (
             <>
-              <p className="font-display text-xl leading-relaxed text-muc-900">
-                Thach Lan began with something very simple: a beautiful mooncake
-                has to start with a mold sharp enough to make one.
+              <p>
+                A plate of xôi, Vietnamese sticky rice, belongs at almost every
+                occasion: Tết offerings, shop openings, a baby&apos;s first
+                month, family gatherings. Good rice is the start. A clean shape
+                and a clear pattern take a good mold.
               </p>
               <p>
-                Anyone who has pressed mooncakes knows the feeling — the dough
-                was kneaded properly, the filling cooked just right, and yet the
-                cake comes out of the mold smudged, petals blurred, characters
-                unreadable. The fault is almost always the mold: patterns cut too
-                shallow, a weak spring, a face that is not quite flat.
+                <strong className="text-muc-900">Thach Lan</strong> designs its
+                own patterns: lotus, carp, God of Wealth, money bag, and the
+                words Vietnamese people wish each other, such as Tài Lộc
+                (fortune) and Bình An (peace). We sell them to you directly.
               </p>
               <p>
-                That is why{" "}
-                <strong className="text-muc-900">Thach Lan</strong> designs every
-                pattern set by hand — lotus, peony, chrysanthemum, twin fish,
-                fortune — and sells it to you directly,{" "}
-                <strong className="text-muc-900">with no middlemen</strong>. Each
-                pattern is an exclusive design, never mass produced, and you will
-                not find them anywhere else.
+                Many of our molds have a separate shell and faces. Buy one
+                shell, then add a face whenever you want a new pattern.
               </p>
               <p>
-                We also know that buying online is not always comfortable. Too
-                many people have transferred money and received something quite
-                unlike the photo. So Thach Lan does it the other way round:{" "}
+                Buying online, everyone worries that the parcel will not match
+                the photo. So{" "}
                 <strong className="text-muc-900">
                   we never ask you to pay in advance
                 </strong>
-                . The parcel arrives, you open it, you pick up the mold and check
-                whether the pattern really is as deep and crisp as the photo —
-                and only then do you pay the courier. Delivery is already
-                included in the listed price.
-              </p>
-              <p>
-                For now Thach Lan focuses on mooncake molds. But we are preparing
-                to bring in other baking tools and ingredients — in exactly the
-                same way: chosen carefully, described honestly, and yours to
-                inspect before you pay.
+                . Open the parcel, check how deep and clear the pattern is, then
+                pay the courier. Delivery is included in the listed price.
               </p>
             </>
           )}
         </div>
 
         {/* Cam kết */}
-        <div className="mt-14 grid gap-4 sm:grid-cols-2">
+        <div className="mt-14 grid gap-x-8 gap-y-6 border-t border-kem-300 pt-10 sm:grid-cols-2">
           {camKet.map(({ icon: Icon, tieuDe, moTa }) => (
             <div
               key={tieuDe}
-              className="flex gap-3.5 border border-kem-300 bg-kem-50 p-5"
+              className="flex gap-3.5"
             >
               <Icon
                 className="mt-0.5 h-5 w-5 shrink-0 text-son-700"

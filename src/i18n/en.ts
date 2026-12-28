@@ -10,9 +10,9 @@ import type { BanDich } from "./vi";
 export const en: BanDich = {
   chung: {
     tenShop: "Thach Lan",
-    tenDayDu: "Thach Lan Mooncake Molds",
-    slogan: "Exclusive Vietnamese patterns",
-    doiTac: "Free delivery nationwide · Inspect your parcel before you pay",
+    tenDayDu: "Thach Lan Sticky Rice Molds",
+    slogan: "Vietnamese sticky rice molds",
+    doiTac: "Free delivery across Vietnam. Inspect your parcel before you pay.",
     dangTai: "Loading…",
     xemThem: "See more",
     quayLai: "Back",
@@ -23,7 +23,7 @@ export const en: BanDich = {
   dieuHuong: {
     trangChu: "Home",
     sanPham: "Molds",
-    huongDan: "How to use",
+    huongDan: "How to press",
     gioiThieu: "About",
     lienHe: "Contact",
     gioHang: "Cart",
@@ -44,19 +44,19 @@ export const en: BanDich = {
       moTa: "Open the parcel and check it before handing money to the courier",
     },
     docQuyen: {
-      tieuDe: "Exclusive designs",
-      moTa: "Patterns designed by Thach Lan — available nowhere else",
+      tieuDe: "Our own patterns",
+      moTa: "Drawn and sold directly by Thach Lan",
     },
   },
 
   trangChu: {
-    heroNhan: "Mid-Autumn 2026",
-    heroTieuDe: "Vietnamese patterns,\npressed into every cake",
+    heroNhan: "Thach Lan sticky rice molds",
+    heroTieuDe: "Sticky rice in bloom,\nready for the table",
     heroMoTa:
-      "Spring-loaded mooncake molds whose patterns Thach Lan designs and sells directly. Every design is our own, cut sharp enough to print each petal clearly.",
-    heroNutChinh: "Browse the collection",
+      "Molds that press sticky rice into lotus, carp, God of Wealth and lettering designs. For offerings, family feasts and boxed sticky rice.",
+    heroNutChinh: "See the molds",
     heroNutPhu: "Message us",
-    noiBatTieuDe: "Most loved this season",
+    noiBatTieuDe: "Our sticky rice molds",
     noiBatMoTa: "The molds our customers order most",
     tatCaSanPham: "See every mold",
     vaySaoTieuDe: "Why Thach Lan",
@@ -64,14 +64,14 @@ export const en: BanDich = {
   },
 
   sanPham: {
-    tieuDeTrang: "The mold collection",
-    moTaTrang: "Every exclusive mold currently available from Thach Lan",
+    tieuDeTrang: "Sticky rice molds",
+    moTaTrang: "Round, God of Wealth, fish and silicone molds. Prices include delivery across Vietnam.",
     maSanPham: "Product code",
     soMat: "Pattern faces",
     duongKinh: "Diameter",
     chatLieu: "Material",
     hoaVan: "Pattern on each face",
-    chonPhienBan: "Choose a size",
+    chonPhienBan: "Choose a design",
     themVaoGio: "Add to cart",
     daThemVaoGio: "Added to cart",
     muaNgay: "Buy now",
@@ -92,7 +92,7 @@ export const en: BanDich = {
   gioHang: {
     tieuDe: "Your cart",
     trong: "Your cart is empty",
-    trongMoTa: "You have not picked a mold yet. Have a look at the collection.",
+    trongMoTa: "You have not picked a mold yet. Browse the molds to choose one.",
     tiepTucMua: "Keep browsing",
     sanPham: "Product",
     donGia: "Unit price",
@@ -145,7 +145,7 @@ export const en: BanDich = {
 
   chanTrang: {
     gioiThieuNgan:
-      "Vietnamese-pattern mooncake molds, designed and sold directly by Thach Lan. Inspect your parcel first, pay afterwards.",
+      "Vietnamese-pattern sticky rice molds, designed and sold directly by Thach Lan. Inspect your parcel first, pay afterwards.",
     lienKet: "Links",
     hoTro: "Support",
     lienHe: "Contact",
@@ -155,7 +155,7 @@ export const en: BanDich = {
   },
 
   huongDan: {
-    tieuDe: "How to use your mold",
-    moTa: "Pick the right size, press crisp patterns, keep the mold in good shape",
+    tieuDe: "How to press sticky rice",
+    moTa: "Choose a mold, press a clear pattern, and look after it",
   },
 };

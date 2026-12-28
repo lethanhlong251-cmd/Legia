@@ -8,9 +8,9 @@
 export const vi = {
   chung: {
     tenShop: "Thach Lan",
-    tenDayDu: "Khuôn bánh trung thu Thach Lan",
-    slogan: "Độc quyền hoa văn Việt",
-    doiTac: "Miễn phí vận chuyển toàn quốc · Nhận hàng, kiểm tra rồi mới thanh toán",
+    tenDayDu: "Khuôn xôi Thach Lan",
+    slogan: "Khuôn xôi hoa văn Việt",
+    doiTac: "Miễn phí vận chuyển toàn quốc. Nhận hàng, kiểm tra rồi mới trả tiền.",
     dangTai: "Đang tải…",
     xemThem: "Xem thêm",
     quayLai: "Quay lại",
@@ -20,8 +20,8 @@ export const vi = {
 
   dieuHuong: {
     trangChu: "Trang chủ",
-    sanPham: "Sản phẩm",
-    huongDan: "Hướng dẫn",
+    sanPham: "Khuôn xôi",
+    huongDan: "Cách đóng xôi",
     gioiThieu: "Giới thiệu",
     lienHe: "Liên hệ",
     gioHang: "Giỏ hàng",
@@ -42,34 +42,34 @@ export const vi = {
       moTa: "Mở hộp kiểm tra trước khi trả tiền cho shipper",
     },
     docQuyen: {
-      tieuDe: "Mẫu độc quyền",
-      moTa: "Hoa văn thiết kế riêng, không nơi nào khác có",
+      tieuDe: "Hoa văn tự thiết kế",
+      moTa: "Thach Lan vẽ mẫu và bán trực tiếp",
     },
   },
 
   trangChu: {
-    heroNhan: "Mùa trăng 2026",
-    heroTieuDe: "Hoa văn Việt,\nkhắc trọn từng chiếc bánh",
+    heroNhan: "Khuôn xôi Thach Lan",
+    heroTieuDe: "Đĩa xôi nổi hoa,\nđẹp cả mâm cỗ",
     heroMoTa:
-      "Khuôn bánh trung thu lò xo do Thach Lan tự thiết kế hoa văn và trực tiếp bán ra. Mỗi mẫu là thiết kế riêng, đường nét sắc, bánh in ra rõ từng cánh hoa.",
-    heroNutChinh: "Xem bộ sưu tập",
+      "Khuôn đóng xôi hoa sen, cá chép, Thần Tài và chữ Tài Lộc, An Khang. Dùng cho mâm cúng, tiệc nhà hay xôi bán theo hộp.",
+    heroNutChinh: "Xem khuôn xôi",
     heroNutPhu: "Nhắn tin tư vấn",
-    noiBatTieuDe: "Được chọn nhiều nhất mùa này",
+    noiBatTieuDe: "Các mẫu khuôn xôi",
     noiBatMoTa: "Những bộ khuôn khách đặt nhiều nhất mùa này",
-    tatCaSanPham: "Xem tất cả sản phẩm",
+    tatCaSanPham: "Xem tất cả khuôn",
     vaySaoTieuDe: "Vì sao chọn Thach Lan",
     cauChuyenTieuDe: "Về Thach Lan",
   },
 
   sanPham: {
-    tieuDeTrang: "Bộ sưu tập khuôn",
-    moTaTrang: "Toàn bộ mẫu khuôn độc quyền hiện có tại Thach Lan",
+    tieuDeTrang: "Khuôn xôi",
+    moTaTrang: "Khuôn tròn, khuôn Thần Tài, khuôn cá và khuôn silicon. Giá đã gồm phí giao hàng toàn quốc.",
     maSanPham: "Mã sản phẩm",
     soMat: "Số mặt khuôn",
     duongKinh: "Đường kính",
     chatLieu: "Chất liệu",
     hoaVan: "Hoa văn từng mặt",
-    chonPhienBan: "Chọn cỡ khuôn",
+    chonPhienBan: "Chọn mẫu",
     themVaoGio: "Thêm vào giỏ",
     daThemVaoGio: "Đã thêm vào giỏ",
     muaNgay: "Mua ngay",
@@ -90,7 +90,7 @@ export const vi = {
   gioHang: {
     tieuDe: "Giỏ hàng",
     trong: "Giỏ hàng đang trống",
-    trongMoTa: "Bạn chưa chọn mẫu khuôn nào. Ghé xem bộ sưu tập nhé.",
+    trongMoTa: "Bạn chưa chọn mẫu khuôn nào. Xem các mẫu khuôn xôi để chọn.",
     tiepTucMua: "Tiếp tục xem hàng",
     sanPham: "Sản phẩm",
     donGia: "Đơn giá",
@@ -143,7 +143,7 @@ export const vi = {
 
   chanTrang: {
     gioiThieuNgan:
-      "Khuôn bánh trung thu hoa văn Việt, do Thach Lan tự thiết kế và bán trực tiếp. Nhận hàng kiểm tra rồi mới thanh toán.",
+      "Khuôn đóng xôi hoa văn Việt, do Thach Lan tự thiết kế và bán trực tiếp. Nhận hàng, kiểm tra rồi mới trả tiền.",
     lienKet: "Liên kết",
     hoTro: "Hỗ trợ",
     lienHe: "Liên hệ",
@@ -153,8 +153,8 @@ export const vi = {
   },
 
   huongDan: {
-    tieuDe: "Hướng dẫn dùng khuôn",
-    moTa: "Chọn đúng cỡ, đóng bánh sắc nét, giữ khuôn bền lâu",
+    tieuDe: "Cách đóng xôi bằng khuôn",
+    moTa: "Chọn khuôn, đóng xôi rõ nét và giữ khuôn dùng được lâu",
   },
 } as const;
 

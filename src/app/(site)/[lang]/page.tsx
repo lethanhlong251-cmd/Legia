@@ -1,17 +1,32 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 
 import { layBanDich, laNgonNguHopLe, theoNgonNgu } from "@/i18n";
-import { laySanPhamNoiBat } from "@/lib/du-lieu";
+import { laySanPham } from "@/lib/du-lieu";
+import { dinhDangTien } from "@/lib/dinh-dang";
+import { docBoGhep, type BoGhep } from "@/lib/ghep-khuon";
 import { TheSanPham } from "@/components/site/the-san-pham";
-import { HienDan } from "@/components/site/hien-dan";
+import { GhepKhuon } from "@/components/site/ghep-khuon";
+
+/** Mẫu lên ảnh mở đầu. Đổi mẫu khác: sửa đường dẫn này. */
+const MAU_MO_DAU = "set-khuon-xoi-13cm-sen-de-tien";
 
 /**
- * TRANG CHỦ — phong cách tối giản, sang trọng.
- * Thứ tự: mở đầu → 4 cam kết → sản phẩm nổi bật → về Thach Lan →
- * danh mục.
+ * Các cỡ khuôn đang bán, vẽ đúng tỉ lệ ở phần "So cỡ khuôn".
+ * Thêm cỡ mới: thêm một dòng. Sản phẩm bị ẩn thì cỡ đó tự biến mất.
+ */
+const CAC_CO = [
+  { cm: 9, slug: "khuon-xoi-tron-tuy-chon", vi: "Khuôn tròn, khuôn silicon", en: "Round, silicone" },
+  { cm: 9.5, slug: "khuon-xoi-than-tai-tui-tien", vi: "Thần Tài, Túi Tiền", en: "God of Wealth, Money Bag" },
+  { cm: 11, slug: "khuon-xoi-tron-tuy-chon", vi: "Khuôn tròn", en: "Round" },
+  { cm: 12, slug: "khuon-xoi-than-tai-tui-tien", vi: "Thần Tài, Túi Tiền", en: "God of Wealth, Money Bag" },
+  { cm: 13, slug: "set-khuon-xoi-13cm-sen-de-tien", vi: "Set Sen và Dê, đóng 300-500g xôi", en: "Lotus and Goat set, holds 300-500g" },
+];
+
+/**
+ * TRANG CHỦ — khuôn xôi.
+ * Mở đầu → ghép khuôn → tất cả mẫu → so cỡ → cách đóng xôi.
  */
 export default async function TrangChu({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -19,236 +34,232 @@ export default async function TrangChu({ params }: PageProps<"/[lang]">) {
 
   const t = layBanDich(lang);
   const vi = lang === "vi";
-  const sanPhamNoiBat = await laySanPhamNoiBat(8);
+  const tatCa = await laySanPham();
 
-  const anhCua = (slug: string) => {
-    const sp = sanPhamNoiBat.find((s) => s.slug === slug);
-    const anh = sp?.images.find((a) => a.isMain) ?? sp?.images[0];
-    return sp && anh ? { sp, anh } : null;
-  };
-  const dauTien = () => {
-    const sp = sanPhamNoiBat[0];
-    const anh = sp?.images.find((a) => a.isMain) ?? sp?.images[0];
-    return sp && anh ? { sp, anh } : null;
-  };
-
-  // Ảnh mở đầu: ưu tiên ảnh hộp bánh Vuông Sen vì nhìn ra ngay thành phẩm
-  const moDau = anhCua("vuong-sen") ?? anhCua("lx-011-7") ?? dauTien();
-  // Ảnh phần câu chuyện
-  const cauChuyen =
-    anhCua("mau-don-sen-cuc") ?? anhCua("sen-tu-quy") ?? dauTien();
-
+  const moDau = tatCa.find((s) => s.slug === MAU_MO_DAU) ?? tatCa[0];
+  const anhMoDau = moDau?.images.find((a) => a.isMain) ?? moDau?.images[0];
+  const cacBo = tatCa
+    .map(docBoGhep)
+    .filter((b): b is BoGhep => b !== null && b.inStock);
+  const cacCo = CAC_CO.filter((c) => tatCa.some((s) => s.slug === c.slug));
+  // Ảnh chụp vỏ khuôn và phần nhấn, minh hoạ cho mục ghép khuôn
+  const anhVo = tatCa
+    .find((s) => s.slug === "khuon-xoi-tron-tuy-chon")
+    ?.images.find((a) => a.altVi?.includes("Vỏ khuôn"));
   const [dongDau, dongSau] = t.trangChu.heroTieuDe.split("\n");
+
   const camKet = [
     t.camKet.khongChuyenKhoan,
     t.camKet.mienShip,
     t.camKet.kiemTraHang,
-    t.camKet.docQuyen,
   ];
+
+  // Bốn bước đóng xôi. Muốn sửa cách làm: sửa ngay tại đây.
+  const cacBuoc = vi
+    ? [
+        ["Chuẩn bị khuôn", "Khuôn sạch và khô, quét một lớp dầu ăn thật mỏng vào mặt hoa văn."],
+        ["Lên màu hoa văn", "Miết đậu xanh hoặc xôi khác màu vào các nét chìm để hoa văn nổi rõ."],
+        ["Cho xôi vào", "Dùng xôi còn ấm, dàn đều rồi ấn chặt tay, nhất là sát mép."],
+        ["Lấy xôi ra", "Ấn đều tay, nhấc khuôn thẳng lên. Xôi giữ nguyên hình trên đĩa."],
+      ]
+    : [
+        ["Prepare the mold", "Start clean and dry, then brush a very thin film of oil over the pattern."],
+        ["Color the pattern", "Press mung bean paste or rice of another color into the grooves."],
+        ["Fill with rice", "Use warm sticky rice, spread it evenly and press firmly, especially at the edge."],
+        ["Release", "Press evenly and lift the mold straight up. The rice keeps its shape on the plate."],
+      ];
 
   return (
     <>
       {/* ============ MỞ ĐẦU ============ */}
-      <section className="khung grid items-center gap-12 pb-20 pt-12 sm:pt-16 lg:grid-cols-[1fr_1fr] lg:gap-16 lg:pb-24 lg:pt-20">
-        <div className="hien-len">
-          <span className="nhan-muc">{t.trangChu.heroNhan}</span>
-          <h1 className="mt-6 font-display text-[2.6rem] leading-[1.04] sm:text-[3.4rem] lg:text-[4rem]">
-            {dongDau}
-            <br />
-            <em className="italic text-son-700">
-              {dongSau?.split(" ").slice(0, 2).join(" ")}
-            </em>{" "}
-            {dongSau?.split(" ").slice(2).join(" ")}
-          </h1>
-          <p className="mt-7 max-w-[30rem] text-base leading-[1.75] text-muc-500 sm:text-[16.5px]">
-            {t.trangChu.heroMoTa}
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Link href={`/${lang}/san-pham`} className="nut-chinh">
-              {t.trangChu.heroNutChinh}
-            </Link>
+      <section className="bg-la-900 text-white">
+        <div className="mx-auto grid max-w-[1440px] lg:grid-cols-2">
+          <div className="flex flex-col justify-center px-4 pb-10 pt-10 sm:px-6 lg:py-20 lg:pl-[max(1.5rem,calc((100vw-1240px)/2+1.5rem))] lg:pr-14">
+            <h1 className="text-[2.75rem] leading-[1.05] text-white sm:text-6xl lg:text-[4.25rem]">
+              {dongDau}
+              <br />
+              {dongSau}
+            </h1>
+            <p className="mt-6 max-w-[30rem] text-[17px] leading-relaxed text-la-100">
+              {t.trangChu.heroMoTa}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              {cacBo.length > 0 && (
+                <a href="#ghep-khuon" className="nut-dong">
+                  {vi ? "Ghép khuôn của bạn" : "Build your mold"}
+                </a>
+              )}
+              <Link
+                href={`/${lang}/san-pham`}
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-la-200 px-7 text-[15px] font-semibold text-white transition-colors hover:bg-la-800"
+              >
+                {t.trangChu.heroNutChinh}
+              </Link>
+            </div>
           </div>
-        </div>
 
-        {moDau && (
-          <Link
-            href={`/${lang}/san-pham/${moDau.sp.slug}`}
-            className="group relative block"
-          >
-            <div className="relative aspect-[4/5] overflow-hidden bg-kem-200">
+          {moDau && anhMoDau && (
+            <Link
+              href={`/${lang}/san-pham/${moDau.slug}`}
+              className="relative block aspect-square lg:aspect-auto lg:min-h-[640px]"
+            >
               <Image
-                src={moDau.anh.url}
-                alt={theoNgonNgu(lang, moDau.sp.nameVi, moDau.sp.nameEn)}
+                src={anhMoDau.url}
+                alt={theoNgonNgu(lang, moDau.nameVi, moDau.nameEn)}
                 fill
                 priority
-                sizes="(max-width: 1024px) 92vw, 600px"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                sizes="(max-width: 1024px) 100vw, 720px"
+                className="object-cover"
               />
-            </div>
-            <span className="absolute bottom-0 left-0 bg-kem-100 pr-5 pt-3.5 text-[13px] tracking-[0.02em] text-muc-500">
-              {theoNgonNgu(lang, moDau.sp.nameVi, moDau.sp.nameEn)}
-              {moDau.sp.faceCount
-                ? vi
-                  ? ` — ${moDau.sp.faceCount} mặt hoa văn`
-                  : ` — ${moDau.sp.faceCount} pattern faces`
-                : ""}
-            </span>
-          </Link>
-        )}
+              <span className="absolute bottom-4 left-4 rounded-lg bg-white px-4 py-3 text-muc-900 sm:bottom-6 sm:left-6">
+                <span className="block text-[15px] font-semibold">
+                  {theoNgonNgu(lang, moDau.nameVi, moDau.nameEn)}
+                </span>
+                <span className="mt-0.5 block font-display text-xl font-bold text-son-700">
+                  {dinhDangTien(
+                    Math.min(...moDau.variants.map((b) => b.price)),
+                    lang,
+                  )}
+                </span>
+              </span>
+            </Link>
+          )}
+        </div>
       </section>
 
       {/* ============ CAM KẾT ============ */}
-      <section className="border-y border-kem-300">
-        <div className="khung grid grid-cols-2 lg:grid-cols-4">
-          {camKet.map(({ tieuDe, moTa }, i) => (
-            <HienDan
-              key={tieuDe}
-              tre={i * 80}
-              className="flex flex-col gap-2 py-8 pr-4 sm:pr-6"
-            >
-              <span className="font-display text-[15px] text-dong-700">
-                0{i + 1}
-              </span>
-              <h3 className="font-sans text-[15px] font-semibold tracking-normal text-muc-900 [font-size-adjust:none]">
+      <section className="bg-dong-400 text-la-900">
+        <ul className="khung grid gap-x-10 gap-y-4 py-6 sm:grid-cols-3">
+          {camKet.map(({ tieuDe, moTa }) => (
+            <li key={tieuDe}>
+              <p className="font-display text-lg font-bold leading-tight">
                 {tieuDe}
-              </h3>
-              <p className="text-[13.5px] leading-relaxed text-muc-500">
-                {moTa}
               </p>
-            </HienDan>
+              <p className="mt-0.5 text-[15px] leading-snug">{moTa}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      {/* ============ SẢN PHẨM NỔI BẬT ============ */}
-      <section className="khung py-20 sm:py-24">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <span className="nhan-muc">{vi ? "Bộ sưu tập" : "Collection"}</span>
-            <h2 className="mt-3 font-display text-[2rem] leading-tight sm:text-[2.6rem]">
-              {t.trangChu.noiBatTieuDe}
+      {/* ============ GHÉP KHUÔN ============ */}
+      {cacBo.length > 0 && (
+        <section
+          id="ghep-khuon"
+          className="khung scroll-mt-20 grid gap-10 py-16 sm:py-24 lg:grid-cols-[1fr_1.5fr] lg:gap-16"
+        >
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <h2 className="text-4xl sm:text-5xl">
+              {vi ? "Một vỏ, nhiều mặt" : "One shell, many faces"}
             </h2>
-          </div>
-          <Link href={`/${lang}/san-pham`} className="lien-ket-gach">
-            {t.trangChu.tatCaSanPham}
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4">
-          {sanPhamNoiBat.map((sp, i) => (
-            <HienDan key={sp.id} tre={(i % 4) * 70} className="flex">
-              <TheSanPham
-                sanPham={sp}
-                ngonNgu={lang}
-                t={t}
-                uuTienTaiAnh={i < 4}
-              />
-            </HienDan>
-          ))}
-        </div>
-      </section>
-
-      {/* ============ VỀ THACH LAN ============ */}
-      <section className="bg-kem-200">
-        <div className="khung grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-2 lg:gap-16">
-          {cauChuyen && (
-            <div className="relative aspect-square overflow-hidden bg-kem-300">
-              <Image
-                src={cauChuyen.anh.url}
-                alt={theoNgonNgu(lang, cauChuyen.sp.nameVi, cauChuyen.sp.nameEn)}
-                fill
-                sizes="(max-width: 1024px) 92vw, 600px"
-                className="object-cover"
-              />
-            </div>
-          )}
-
-          <div className="max-w-[33rem]">
-            <span className="nhan-muc">{t.trangChu.cauChuyenTieuDe}</span>
-            <h2 className="mt-4 font-display text-[2rem] leading-[1.12] sm:text-[2.6rem]">
+            <p className="mt-5 max-w-md text-[17px] leading-relaxed text-muc-600">
               {vi
-                ? "Một chiếc bánh đẹp bắt đầu từ một chiếc khuôn đủ sắc nét"
-                : "A beautiful cake starts with a mold sharp enough to make it"}
-            </h2>
-            <div className="mt-6 space-y-4 text-base leading-[1.8] text-muc-600">
-              {vi ? (
-                <>
-                  <p>
-                    Thach Lan tự tay thiết kế từng bộ hoa văn — sen tứ quý, mẫu
-                    đơn, cúc, cá đôi, thần tài — để mâm cỗ trung thu của gia
-                    đình Việt có những chiếc bánh không lẫn với ai.
-                  </p>
-                  <p>
-                    Không qua trung gian: bạn mua khuôn trực tiếp từ người làm
-                    ra hoa văn. Và vì lòng tin phải đến trước đồng tiền, Thach
-                    Lan{" "}
-                    <strong className="font-semibold text-muc-800">
-                      không bao giờ yêu cầu chuyển khoản trước
-                    </strong>
-                    .
-                  </p>
-                </>
-              ) : (
-                <>
-                  <p>
-                    Thach Lan designs every pattern set by hand — four-season
-                    lotus, peony, chrysanthemum, twin fish, the god of fortune —
-                    so a Vietnamese family&apos;s Mid-Autumn table has cakes
-                    that look like no one else&apos;s.
-                  </p>
-                  <p>
-                    No middlemen: you buy straight from the people who draw the
-                    patterns. And because trust comes before money, Thach Lan{" "}
-                    <strong className="font-semibold text-muc-800">
-                      never asks for a bank transfer up front
-                    </strong>
-                    .
-                  </p>
-                </>
-              )}
-            </div>
-            <Link href={`/${lang}/gioi-thieu`} className="lien-ket-gach mt-8">
-              {vi ? "Đọc câu chuyện của chúng tôi" : "Read our story"}
-            </Link>
+                ? "Khuôn gồm vỏ và mặt hoa văn tháo rời. Mua một vỏ, rồi thay mặt theo dịp: Tài Lộc ngày khai trương, An Khang ngày Tết, hoa đào cho bữa tiệc nhà."
+                : "Each mold is a shell with removable pattern faces. Buy one shell, then change the face to suit the day."}
+            </p>
+            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muc-500">
+              {vi
+                ? "Hàng đặt trước: khuôn tròn 7-10 ngày, khuôn Thần Tài 1-2 tuần."
+                : "Made to order: round molds take 7-10 days, God of Wealth molds 1-2 weeks."}
+            </p>
+            {anhVo && (
+              <div className="relative mt-8 hidden aspect-[4/3] max-w-md overflow-hidden rounded-xl lg:block">
+                <Image
+                  src={anhVo.url}
+                  alt={
+                    vi
+                      ? "Vỏ khuôn tròn 16 múi và phần nhấn"
+                      : "Round scalloped shell and press"
+                  }
+                  fill
+                  sizes="450px"
+                  className="object-cover"
+                />
+              </div>
+            )}
           </div>
+          <GhepKhuon ngonNgu={lang} t={t} cacBo={cacBo} />
+        </section>
+      )}
+
+      {/* ============ CÁC MẪU ============ */}
+      <section className="bg-kem-200">
+        <div className="khung py-16 sm:py-24">
+          <h2 className="text-4xl sm:text-5xl">{t.trangChu.noiBatTieuDe}</h2>
+          <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
+            {tatCa.slice(0, 8).map((sp) => (
+              <TheSanPham key={sp.id} sanPham={sp} ngonNgu={lang} t={t} />
+            ))}
+          </div>
+          {tatCa.length > 8 && (
+            <Link href={`/${lang}/san-pham`} className="lien-ket-gach mt-10">
+              {t.trangChu.tatCaSanPham}
+            </Link>
+          )}
         </div>
       </section>
 
-      {/* ============ DANH MỤC ============ */}
-      <section className="khung py-20 sm:py-24">
-        <h2 className="mb-10 font-display text-[1.9rem] sm:text-[2.2rem]">
-          {vi ? "Danh mục" : "Categories"}
-        </h2>
-        <div className="grid gap-5 md:grid-cols-2">
+      {/* ============ SO CỠ ============ */}
+      {cacCo.length > 1 && (
+        <section className="khung py-16 sm:py-24">
+          <h2 className="text-4xl sm:text-5xl">
+            {vi ? "So cỡ khuôn" : "Compare sizes"}
+          </h2>
+          <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-muc-600">
+            {vi
+              ? "Các vòng tròn vẽ đúng tỉ lệ với nhau, tính theo đường kính khuôn."
+              : "The circles are drawn to scale with each other, by mold diameter."}
+          </p>
+          <ul className="mt-10 grid grid-cols-2 items-end gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
+            {cacCo.map((c) => (
+              <li key={c.cm}>
+                <Link
+                  href={`/${lang}/san-pham/${c.slug}`}
+                  className="group block"
+                >
+                  <span
+                    className="vien-mui flex aspect-square items-center justify-center bg-son-600 font-display text-xl font-bold text-white transition-colors group-hover:bg-son-700 sm:text-2xl"
+                    style={{ width: `${(c.cm / 13) * 100}%` }}
+                  >
+                    {vi ? String(c.cm).replace(".", ",") : c.cm}cm
+                  </span>
+                  <span className="mt-4 block min-h-[2.75rem] text-[15px] leading-snug text-muc-700 group-hover:underline">
+                    {vi ? c.vi : c.en}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* ============ CÁCH ĐÓNG XÔI ============ */}
+      <section className="bg-la-900 text-white">
+        <div className="khung py-16 sm:py-24">
+          <h2 className="text-4xl text-white sm:text-5xl">
+            {vi ? "Đóng một đĩa xôi" : "Pressing a plate of xôi"}
+          </h2>
+          <ol className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+            {cacBuoc.map(([ten, moTa], i) => (
+              <li key={ten}>
+                <span
+                  aria-hidden
+                  className="vien-mui flex h-14 w-14 items-center justify-center bg-dong-400 font-display text-2xl font-bold text-la-900"
+                >
+                  {i + 1}
+                </span>
+                <h3 className="mt-4 text-2xl text-white">{ten}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-la-100">
+                  {moTa}
+                </p>
+              </li>
+            ))}
+          </ol>
           <Link
-            href={`/${lang}/san-pham`}
-            className="group flex min-h-44 items-end justify-between gap-4 border border-muc-800 p-7 transition-colors hover:border-son-700 sm:p-8"
+            href={`/${lang}/huong-dan`}
+            className="mt-10 inline-block border-b-2 border-dong-400 pb-0.5 text-[15px] font-semibold text-white"
           >
-            <div>
-              <span className="block font-display text-[1.75rem] font-semibold text-muc-900 transition-colors group-hover:text-son-700">
-                {vi ? "Khuôn trung thu" : "Mooncake molds"}
-              </span>
-              <span className="mt-2 block text-sm text-muc-500">
-                {vi
-                  ? "Khuôn lò xo 2 – 7 mặt hoa văn, cỡ 75g đến 200g"
-                  : "Spring molds with 2 – 7 pattern faces, 75g to 200g"}
-              </span>
-            </div>
-            <ArrowRight
-              className="h-6 w-6 shrink-0 text-muc-800 transition-transform group-hover:translate-x-1 group-hover:text-son-700"
-              strokeWidth={1.3}
-            />
+            {vi ? "Xem hướng dẫn đầy đủ" : "Read the full guide"}
           </Link>
-          <div className="flex min-h-44 items-end border border-dashed border-kem-500 p-7 text-muc-500 sm:p-8">
-            <div>
-              <span className="block font-display text-[1.75rem] font-semibold">
-                {vi ? "Dụng cụ làm bánh" : "Baking tools"}
-              </span>
-              <span className="mt-2 block text-sm">
-                {vi ? "Sắp ra mắt" : "Coming soon"}
-              </span>
-            </div>
-          </div>
         </div>
       </section>
     </>

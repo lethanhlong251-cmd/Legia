@@ -119,7 +119,7 @@ export const CHINH_SACH: Record<
         {
           tieuDe: "Điều kiện đổi trả",
           cacY: [
-            "Khuôn còn nguyên vẹn, chưa qua sử dụng để đóng bánh.",
+            "Khuôn còn nguyên vẹn, chưa qua sử dụng để đóng xôi.",
             "Còn đầy đủ hộp và phụ kiện đi kèm.",
             "Không áp dụng cho khuôn đã dùng rồi mới báo lỗi do va đập hoặc do vệ sinh sai cách.",
           ],
@@ -162,7 +162,7 @@ export const CHINH_SACH: Record<
         {
           tieuDe: "Conditions",
           cacY: [
-            "The mold is intact and has not been used to press cakes.",
+            "The mold is intact and has not been used to press rice.",
             "The box and all accessories are complete.",
             "Not applicable where a fault is reported after use and stems from impact damage or incorrect cleaning.",
           ],

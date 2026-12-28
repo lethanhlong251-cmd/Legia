@@ -1,5 +1,7 @@
 # Dựng lại ảnh chia sẻ (khi muốn đổi ảnh hoặc đổi chữ)
 
+Bản khuôn xôi (12/2026) dùng mẫu `mau-khuon-xoi.html`, chữ Baloo 2, xuất ra `public/anh-chia-se-khuon-xoi.jpg`. Phần dưới là cách làm của bản trung thu cũ.
+
 Ảnh hiện ra khi dán link website vào Messenger, Zalo hay Facebook nằm ở:
 
 ```

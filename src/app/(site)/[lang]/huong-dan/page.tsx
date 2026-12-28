@@ -28,80 +28,80 @@ export async function generateMetadata({
  */
 const NOI_DUNG = {
   vi: {
-    chonCo: {
-      tieuDe: "Chọn cỡ khuôn cho đúng",
+    chonKhuon: {
+      tieuDe: "Chọn khuôn",
       cacY: [
-        "Cỡ khuôn ghi trên sản phẩm là trọng lượng bánh, không phải trọng lượng khuôn. Khuôn 150g đóng bánh nặng khoảng 150g.",
-        "Khuôn 150g đựng vừa khay số 9. Khuôn 200g đựng vừa khay số 10. Nếu bạn đã có sẵn khay, cứ theo số khay mà chọn.",
-        "Mỗi cỡ khuôn có khoảng co giãn nhất định — ví dụ khuôn 150g đóng được bánh 150 đến 180g. Nhồi quá nhiều bột, bánh sẽ bị chân cao và mất nét.",
-        "Làm bánh biếu tặng thì nên chọn cỡ 150g hoặc 200g. Cỡ 75g hợp làm bánh cho trẻ con hoặc bán theo hộp nhiều chiếc.",
+        "Cỡ ghi trên khuôn là đường kính, tính bằng cm. Khuôn 13cm (set Sen và Dê) đóng được 300-500g xôi một đĩa.",
+        "Khuôn xôi tròn và khuôn Thần Tài, Túi Tiền bán vỏ và mặt riêng. Lần đầu mua, bạn cần 1 vỏ và ít nhất 1 mặt cùng cỡ.",
+        "Đã có vỏ rồi thì chỉ cần mua thêm mặt cùng cỡ để đổi hoa văn.",
+        "Đếm số đĩa xôi mỗi lần làm trước khi chọn cỡ: khuôn nhỏ hợp xôi chia phần, khuôn lớn hợp đĩa bày mâm.",
       ],
     },
-    dongBanh: {
-      tieuDe: "Đóng bánh sắc nét",
+    dongXoi: {
+      tieuDe: "Đóng xôi",
       cacY: [
-        "Trước lần đóng đầu tiên, rửa khuôn bằng nước ấm và lau thật khô. Khuôn còn ẩm sẽ làm bột dính.",
-        "Rắc một lớp bột áo thật mỏng vào lòng khuôn rồi dốc ngược cho rơi hết phần thừa. Bột áo dày sẽ lấp mất các nét khắc nhỏ.",
-        "Vê bột thành khối tròn nhỏ hơn lòng khuôn một chút rồi mới cho vào. Nhét khối bột quá to sẽ làm bột tràn ra mép.",
-        "Nhấn dứt khoát một lần, giữ khoảng 2 đến 3 giây rồi mới nhả. Nhấn rồi nhả liên tục nhiều lần sẽ làm hoa văn bị nhoè.",
-        "Nhấc khuôn lên theo phương thẳng đứng, không nghiêng hay xoay.",
+        "Rửa khuôn bằng nước ấm và lau thật khô trước lần dùng đầu tiên.",
+        "Quét một lớp dầu ăn thật mỏng vào mặt hoa văn và thành khuôn. Nhiều dầu quá xôi sẽ bóng ướt và mất nét.",
+        "Muốn hoa văn nổi màu, miết đậu xanh sên nhuyễn hoặc xôi khác màu vào các nét chìm trước, gạt phẳng phần thừa.",
+        "Cho xôi vào lúc còn ấm. Xôi nguội hạt sẽ rời, khó bám thành hình. Dàn đều rồi ấn chặt, nhất là sát mép khuôn.",
+        "Ấn đều tay để đẩy xôi ra, nhấc khuôn theo phương thẳng đứng, không nghiêng hay xoay.",
       ],
     },
-    giuBen: {
-      tieuDe: "Giữ khuôn bền lâu",
+    giuKhuon: {
+      tieuDe: "Giữ khuôn",
       cacY: [
-        "Rửa ngay sau khi dùng bằng nước ấm và bàn chải mềm. Bột khô cứng lại trong khe hoa văn rất khó lấy ra.",
-        "Không ngâm khuôn trong nước lâu, không rửa bằng nước quá nóng và không cho vào máy rửa bát.",
-        "Lau khô hoàn toàn, đặc biệt là phần lò xo, rồi mới cất. Cất khi còn ẩm sẽ làm lò xo kém đàn hồi.",
-        "Cất nơi khô ráo, tránh ánh nắng trực tiếp và tránh để vật nặng đè lên mặt khuôn.",
+        "Rửa ngay sau khi dùng bằng nước ấm và bàn chải mềm. Xôi khô cứng trong khe hoa văn rất khó lấy ra.",
+        "Không dùng cọ kim loại, không cho khuôn nhựa vào máy rửa bát.",
+        "Lau hoặc hong khô hoàn toàn rồi mới cất. Với khuôn lò xo, nhớ lau khô cả phần lò xo.",
+        "Cất nơi khô ráo, tránh nắng trực tiếp và tránh để vật nặng đè lên mặt khuôn.",
       ],
     },
     hoiDap: {
       tieuDe: "Câu hỏi thường gặp",
       cacY: [
-        "Khuôn có dùng cho bánh dẻo được không? Được. Bánh dẻo mềm nên còn ra nét đẹp hơn cả bánh nướng.",
-        "Có đóng được xôi đậu, bánh in, rau câu không? Được, nhiều khách vẫn dùng khuôn cho những món này, nhất là các bộ cỡ lớn 300g.",
-        "Bánh bị dính khuôn phải làm sao? Gần như luôn do quên bột áo hoặc khuôn còn ẩm. Rắc bột áo mỏng và lau khuôn thật khô là hết.",
-        "Có thể thay mặt hoa văn giữa các bộ khuôn khác nhau không? Không. Mỗi mặt chỉ lắp vừa đúng thân khuôn của bộ đó.",
+        "Mặt 9cm có lắp vào vỏ 11cm được không? Không. Mặt chỉ lắp vừa vỏ cùng cỡ và cùng mẫu khuôn.",
+        "Đặt hàng bao lâu thì có? Khuôn xôi tròn 7-10 ngày mới về, khuôn Thần Tài, Túi Tiền 1-2 tuần. Bạn nên đặt sớm trước ngày cần dùng.",
+        "Mặt cá chép Lộc và mặt cúc 13cm mua riêng được không? Hai mặt này chỉ bổ sung cho set khuôn xôi 13cm Sen và Dê Tiền.",
+        "Xôi bị dính khuôn phải làm sao? Thường do khuôn còn ẩm hoặc quên quét dầu. Lau khô, quét lại một lớp dầu mỏng rồi đóng tiếp.",
       ],
     },
   },
   en: {
-    chonCo: {
-      tieuDe: "Choosing the right size",
+    chonKhuon: {
+      tieuDe: "Choosing a mold",
       cacY: [
-        "The size printed on a mold is the weight of the cake, not of the mold. A 150g mold presses a cake of roughly 150g.",
-        "A 150g mold fits a No. 9 tray; a 200g mold fits a No. 10 tray. If you already own trays, choose by tray number.",
-        "Each size has some room to move — a 150g mold handles cakes from 150 to 180g. Overfill it and the cake gets a tall foot and loses definition.",
-        "For gift cakes, pick 150g or 200g. The 75g size suits cakes for children or boxes with many small pieces.",
+        "Sizes are diameters in centimeters. The 13cm mold (Lotus and Goat set) holds 300-500g of sticky rice.",
+        "Round molds and God of Wealth molds sell shells and faces separately. For a first order you need one shell and at least one face of the same size.",
+        "If you already own the shell, buy only extra faces in the same size to change the pattern.",
+        "Think about how you serve: small molds suit single portions, large molds suit a plate for the table.",
       ],
     },
-    dongBanh: {
-      tieuDe: "Pressing a crisp pattern",
+    dongXoi: {
+      tieuDe: "Pressing the rice",
       cacY: [
-        "Before the first use, wash the mold in warm water and dry it completely. A damp mold makes dough stick.",
-        "Dust the cavity with a very thin layer of flour, then tip it upside down to shed the excess. Too much flour fills in the fine cuts.",
-        "Roll the dough into a ball slightly smaller than the cavity before inserting it. Too large and the dough squeezes out at the rim.",
-        "Press firmly once, hold for two or three seconds, then release. Repeated pumping blurs the pattern.",
-        "Lift the mold straight up, without tilting or twisting.",
+        "Wash the mold in warm water and dry it completely before first use.",
+        "Brush a very thin film of oil over the pattern and the sides. Too much oil blurs the detail.",
+        "For a colored pattern, press smooth mung bean paste or rice of another color into the grooves first and scrape it level.",
+        "Fill while the rice is still warm. Cold grains separate and will not hold a shape. Press firmly, especially at the edge.",
+        "Push evenly to release and lift the mold straight up, without tilting or twisting.",
       ],
     },
-    giuBen: {
-      tieuDe: "Making your mold last",
+    giuKhuon: {
+      tieuDe: "Caring for the mold",
       cacY: [
-        "Wash it right after use with warm water and a soft brush. Dough that dries inside the pattern grooves is very hard to remove.",
-        "Do not soak the mold, do not use very hot water, and never put it in a dishwasher.",
-        "Dry it completely, especially the spring, before storing. Storing it damp weakens the spring.",
-        "Keep it somewhere dry, out of direct sunlight, with nothing heavy resting on the pattern face.",
+        "Wash right after use with warm water and a soft brush. Rice that dries in the grooves is hard to remove.",
+        "Do not use metal scourers, and keep plastic molds out of the dishwasher.",
+        "Dry completely before storing. On spring molds, dry the spring as well.",
+        "Store somewhere dry, out of direct sun, with nothing heavy on the pattern face.",
       ],
     },
     hoiDap: {
       tieuDe: "Frequently asked questions",
       cacY: [
-        "Can I use it for snow-skin mooncakes? Yes. The softer dough often takes the pattern even better than baked dough.",
-        "Does it work for sticky rice, pressed cakes or jelly? Yes, many customers use them for exactly that, especially the large 300g sets.",
-        "The cake sticks to the mold — what now? Almost always a missing dusting of flour, or a mold that was still damp. A thin dusting and a properly dried mold fixes it.",
-        "Can I swap pattern faces between different sets? No. Each face only fits the body it was made for.",
+        "Does a 9cm face fit an 11cm shell? No. A face only fits a shell of the same size and the same mold.",
+        "How long do orders take? Round molds take 7-10 days and God of Wealth molds 1-2 weeks, so order ahead of the day you need them.",
+        "Can I buy the 13cm carp and chrysanthemum faces on their own? They are add-ons for the 13cm Lotus and Goat set only.",
+        "The rice sticks. What now? Usually the mold was damp or not oiled. Dry it, brush on a thin film of oil and press again.",
       ],
     },
   },
@@ -116,15 +116,15 @@ export default async function TrangHuongDan({
   const t = layBanDich(lang);
   const noiDung = NOI_DUNG[lang];
   const cacPhan = [
-    noiDung.chonCo,
-    noiDung.dongBanh,
-    noiDung.giuBen,
+    noiDung.chonKhuon,
+    noiDung.dongXoi,
+    noiDung.giuKhuon,
     noiDung.hoiDap,
   ];
 
   return (
     <div className="khung max-w-3xl py-12 sm:py-16">
-      <h1 className="font-display text-3xl text-muc-900 sm:text-4xl">
+      <h1 className="font-display text-4xl text-muc-900 sm:text-5xl">
         {t.huongDan.tieuDe}
       </h1>
       <p className="mt-3 text-[15px] leading-relaxed text-muc-600">
@@ -134,19 +134,16 @@ export default async function TrangHuongDan({
       <div className="duong-vien-dong mt-6 h-px w-full" />
 
       <div className="mt-10 space-y-11">
-        {cacPhan.map((phan, i) => (
+        {cacPhan.map((phan) => (
           <section key={phan.tieuDe}>
-            <h2 className="flex items-baseline gap-3 font-display text-xl text-muc-900">
-              <span className="font-display text-2xl text-dong-500">
-                {String(i + 1).padStart(2, "0")}
-              </span>
+            <h2 className="text-2xl text-muc-900 sm:text-3xl">
               {phan.tieuDe}
             </h2>
             <ul className="mt-4 space-y-3">
               {phan.cacY.map((y) => (
                 <li
                   key={y}
-                  className="flex gap-3 text-[15px] leading-relaxed text-muc-600"
+                  className="flex gap-3 text-base leading-relaxed text-muc-600"
                 >
                   <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-dong-500" />
                   {y}

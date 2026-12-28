@@ -40,6 +40,7 @@ export function ChonMua({
   sanPham,
   bienThe,
   anh,
+  khungChon,
 }: {
   ngonNgu: NgonNgu;
   t: BanDich;
@@ -52,6 +53,8 @@ export function ChonMua({
   };
   bienThe: BienThe[];
   anh: Anh[];
+  /** Thay phần chọn mẫu và nút mua bằng khung khác (công cụ ghép khuôn) */
+  khungChon?: React.ReactNode;
 }) {
   const router = useRouter();
   const { them } = useGioHang();
@@ -134,14 +137,14 @@ export function ChonMua({
             />
           ) : null}
 
-          {giamGia !== null && (
-            <span className="huy-hieu absolute left-3 top-3 bg-son-700 text-kem-50 shadow-nhe">
+          {!khungChon && giamGia !== null && (
+            <span className="huy-hieu absolute left-3 top-3 bg-dong-400 text-la-900">
               −{giamGia}%
             </span>
           )}
 
           {/* Gợi ý bấm để xem rõ hoa văn */}
-          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-muc-900/70 px-3 py-1.5 text-[11px] font-medium text-kem-100 backdrop-blur-sm transition-opacity group-hover:bg-muc-900/85">
+          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-muc-900/70 px-3 py-1.5 text-[13px] font-medium text-kem-100 backdrop-blur-sm transition-opacity group-hover:bg-muc-900/85">
             <ZoomIn className="h-3.5 w-3.5" />
             {ngonNgu === "vi" ? "Xem rõ hoa văn" : "See the detail"}
           </span>
@@ -176,6 +179,8 @@ export function ChonMua({
       </div>
 
       {/* ---------- Chọn cỡ và mua ---------- */}
+      {khungChon}
+      {!khungChon && (
       <div>
         {/* Giá */}
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -197,7 +202,7 @@ export function ChonMua({
 
         {/* Chọn cỡ */}
         <div className="mt-7">
-          <h2 className="text-[13px] font-semibold uppercase tracking-[0.14em] text-muc-600">
+          <h2 className="text-[13px] font-semibold text-muc-600">
             {t.sanPham.chonPhienBan}
           </h2>
           <div className="mt-3 space-y-2.5">
@@ -244,7 +249,7 @@ export function ChonMua({
 
         {/* Số lượng */}
         <div className="mt-7 flex items-center gap-4">
-          <span className="text-[13px] font-semibold uppercase tracking-[0.14em] text-muc-600">
+          <span className="text-[13px] font-semibold text-muc-600">
             {t.sanPham.soLuong}
           </span>
           <div className="flex items-center rounded-md border border-kem-400 bg-white">
@@ -310,6 +315,7 @@ export function ChonMua({
           </p>
         )}
       </div>
+      )}
 
       {/* Thanh mua cố định dưới cùng — chỉ hiện trên điện thoại, luôn trong tầm tay dù cuộn tới đâu */}
       {/*
@@ -317,6 +323,7 @@ export function ChonMua({
         mỗi biểu tượng, khách khó nhận ra là bấm được. Nay cả hai cùng chiều
         cao, cùng chiều rộng và đều có chữ.
       */}
+      {!khungChon && (
       <div className="fixed inset-x-0 bottom-0 z-30 flex items-stretch gap-2.5 border-t border-kem-300 bg-white/95 px-4 py-3 backdrop-blur pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
         <button
           type="button"
@@ -363,6 +370,7 @@ export function ChonMua({
           )}
         </button>
       </div>
+      )}
 
       {/* Khung xem ảnh phóng to */}
       {moKhungXemAnh && anh.length > 0 && (

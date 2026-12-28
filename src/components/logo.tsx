@@ -1,7 +1,7 @@
 /**
  * LOGO THACH LAN
  * --------------
- * Biểu tượng là một mặt khuôn bánh trung thu 8 cánh, bên trong là hoa sen 6 cánh.
+ * Biểu tượng là một mặt khuôn 8 cánh, bên trong là hoa sen 6 cánh.
  * Vẽ bằng SVG nên phóng to cỡ nào cũng nét, in ấn được, và đổi màu theo nền.
  *
  * Cách dùng:
@@ -110,19 +110,19 @@ export function Logo({
       />
       <span className="flex flex-col leading-none">
         <span
-          className={`font-display text-[22px] font-semibold tracking-[0.22em] ${
+          className={`font-display text-2xl font-bold ${
             toi ? "text-kem-50" : "text-muc-900"
           }`}
         >
-          THACH LAN
+          Thach Lan
         </span>
         {hienSlogan && (
           <span
-            className={`mt-1.5 hidden whitespace-nowrap text-[8.5px] font-medium tracking-[0.26em] min-[400px]:block ${
+            className={`mt-1.5 hidden whitespace-nowrap text-[8.5px] font-medium  min-[400px]:block ${
               toi ? "text-dong-400" : "text-dong-700"
             }`}
           >
-            KHUÔN BÁNH HOA VĂN VIỆT
+            Khuôn xôi hoa văn Việt
           </span>
         )}
       </span>

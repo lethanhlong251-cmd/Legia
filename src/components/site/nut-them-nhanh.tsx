@@ -112,7 +112,7 @@ export function NutThemNhanh({
       {/* Bảng chọn cỡ, hiện đè lên phía trên nút */}
       {moBangChon && (
         <div className="absolute bottom-full left-0 right-0 z-20 mb-2 overflow-hidden rounded-lg border border-kem-400 bg-white shadow-manh">
-          <p className="border-b border-kem-300 bg-kem-50 px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-muc-500">
+          <p className="border-b border-kem-300 bg-kem-50 px-3 py-2 text-[13px] font-semibold text-muc-500">
             {t.sanPham.chonPhienBan}
           </p>
           <ul className="max-h-56 overflow-y-auto">
@@ -146,10 +146,10 @@ export function NutThemNhanh({
         onClick={bamNut}
         aria-expanded={cacCoBan.length > 1 ? moBangChon : undefined}
         aria-label={`${t.sanPham.themVaoGio} — ${tenSanPham}`}
-        className={`flex min-h-11 w-full items-center justify-center gap-2 border px-4 py-2.5 text-[13px] font-medium tracking-[0.04em] transition-colors ${
+        className={`flex min-h-11 w-full items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors ${
           vuaThem
             ? "border-emerald-700 bg-emerald-700 text-white"
-            : "border-muc-800 bg-transparent text-muc-800 hover:border-son-700 hover:bg-son-700 hover:text-kem-50"
+            : "border-la-800 bg-transparent text-la-800 hover:bg-la-800 hover:text-white"
         }`}
       >
         {vuaThem ? (
@@ -166,8 +166,8 @@ export function NutThemNhanh({
             )}
             {cacCoBan.length > 1
               ? vi
-                ? "Chọn cỡ"
-                : "Choose size"
+                ? "Chọn mẫu"
+                : "Choose design"
               : t.sanPham.themVaoGio}
           </>
         )}
