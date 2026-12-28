@@ -114,8 +114,8 @@ export const en: BanDich = {
     hoTenGoiY: "",
     soDienThoai: "Phone number",
     soDienThoaiGoiY: "",
-    diaChi: "Delivery address",
-    diaChiGoiY: "House number, street, ward, district",
+    diaChi: "Delivery address (new address after the merger)",
+    diaChiGoiY: "House number, street, ward or commune",
     tinhThanh: "Province / City",
     ghiChu: "Note for the shop",
     ghiChuGoiY: "For example: deliver during office hours, call before arriving…",
@@ -140,7 +140,7 @@ export const en: BanDich = {
 
   thanhCong: {
     tieuDe: "Order placed",
-    moTa: "To confirm your order, please message the phone number you ordered with to our Facebook page, Thạch Lan.",
+    moTa: "To confirm your order, please message the phone number you ordered with to our Facebook page, Thach Lan.",
     maDon: "Your order code",
     luuMa: "Please keep this code so you can check on your order later.",
     veTrangChu: "Back to home",

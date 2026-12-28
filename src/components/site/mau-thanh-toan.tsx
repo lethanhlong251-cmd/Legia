@@ -30,8 +30,8 @@ export function MauThanhToan({
   if (danhSach.length === 0) {
     return (
       <div className="flex flex-col items-center py-20 text-center">
-        <h2 className="font-display text-xl text-muc-900">{t.gioHang.trong}</h2>
-        <p className="mt-2 text-sm text-muc-500">{t.gioHang.trongMoTa}</p>
+        <h2 className="font-display text-2xl text-muc-900">{t.gioHang.trong}</h2>
+        <p className="mt-2 text-base text-muc-500">{t.gioHang.trongMoTa}</p>
         <Link href={`/${ngonNgu}/san-pham`} className="nut-xanh mt-7">
           {t.gioHang.tiepTucMua}
         </Link>
@@ -81,21 +81,21 @@ export function MauThanhToan({
   return (
     <form
       action={guiDon}
-      className="mt-8 grid gap-8 pb-24 lg:grid-cols-[1.4fr_1fr] lg:gap-12 lg:pb-0"
+      className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-8 pb-24 lg:grid-cols-[1.4fr_1fr] lg:gap-12 lg:pb-0"
     >
       {/* ---------- Thông tin nhận hàng ---------- */}
       <div>
-        <div className="rounded-lg border border-kem-300 bg-white p-6">
-          <h2 className="font-display text-xl text-muc-900">
+        <div className="rounded-lg border border-kem-300 bg-white p-4 sm:p-6">
+          <h2 className="font-display text-2xl text-muc-900">
             {t.datHang.tieuDe}
           </h2>
-          <p className="mt-1.5 text-sm leading-relaxed text-muc-500">
+          <p className="mt-1.5 text-base leading-relaxed text-muc-500">
             {t.datHang.moTa}
           </p>
 
           <div className="mt-6 space-y-5">
             <div>
-              <label htmlFor="customerName" className="nhan-o-nhap">
+              <label htmlFor="customerName" className="nhan-o-nhap text-lg">
                 {t.datHang.hoTen} <span className="text-son-700">*</span>
               </label>
               <input
@@ -105,17 +105,17 @@ export function MauThanhToan({
                 required
                 placeholder={t.datHang.hoTenGoiY}
                 aria-invalid={!!loiTung0.customerName}
-                className="o-nhap"
+                className="o-nhap text-lg"
               />
               {loiTung0.customerName && (
-                <p className="mt-1.5 text-xs text-son-700">
+                <p className="mt-1.5 text-[15px] text-son-700">
                   {loiTung0.customerName}
                 </p>
               )}
             </div>
 
             <div>
-              <label htmlFor="phone" className="nhan-o-nhap">
+              <label htmlFor="phone" className="nhan-o-nhap text-lg">
                 {t.datHang.soDienThoai} <span className="text-son-700">*</span>
               </label>
               <input
@@ -127,15 +127,15 @@ export function MauThanhToan({
                 required
                 placeholder={t.datHang.soDienThoaiGoiY}
                 aria-invalid={!!loiTung0.phone}
-                className="o-nhap"
+                className="o-nhap text-lg"
               />
               {loiTung0.phone && (
-                <p className="mt-1.5 text-xs text-son-700">{loiTung0.phone}</p>
+                <p className="mt-1.5 text-[15px] text-son-700">{loiTung0.phone}</p>
               )}
             </div>
 
             <div>
-              <label htmlFor="address" className="nhan-o-nhap">
+              <label htmlFor="address" className="nhan-o-nhap text-lg">
                 {t.datHang.diaChi} <span className="text-son-700">*</span>
               </label>
               <textarea
@@ -146,29 +146,29 @@ export function MauThanhToan({
                 required
                 placeholder={t.datHang.diaChiGoiY}
                 aria-invalid={!!loiTung0.address}
-                className="o-nhap resize-y"
+                className="o-nhap resize-y text-lg"
               />
               {loiTung0.address && (
-                <p className="mt-1.5 text-xs text-son-700">
+                <p className="mt-1.5 text-[15px] text-son-700">
                   {loiTung0.address}
                 </p>
               )}
             </div>
 
             <div>
-              <label htmlFor="province" className="nhan-o-nhap">
+              <label htmlFor="province" className="nhan-o-nhap text-lg">
                 {t.datHang.tinhThanh}
               </label>
               <input
                 id="province"
                 name="province"
                 autoComplete="address-level1"
-                className="o-nhap"
+                className="o-nhap text-lg"
               />
             </div>
 
             <div>
-              <label htmlFor="note" className="nhan-o-nhap">
+              <label htmlFor="note" className="nhan-o-nhap text-lg">
                 {t.datHang.ghiChu}
               </label>
               <textarea
@@ -176,7 +176,7 @@ export function MauThanhToan({
                 name="note"
                 rows={2}
                 placeholder={t.datHang.ghiChuGoiY}
-                className="o-nhap resize-y"
+                className="o-nhap resize-y text-lg"
               />
             </div>
           </div>
@@ -186,10 +186,10 @@ export function MauThanhToan({
         <div className="mt-5 flex gap-3 rounded-lg border border-emerald-200 bg-emerald-50 p-5">
           <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
           <div>
-            <p className="text-sm font-semibold text-emerald-900">
+            <p className="text-base font-semibold text-emerald-900">
               {t.datHang.thanhToanKhiNhan}
             </p>
-            <p className="mt-1 text-[13px] leading-relaxed text-emerald-800">
+            <p className="mt-1 text-base leading-relaxed text-emerald-800">
               {t.datHang.thanhToanMoTa}
             </p>
           </div>
@@ -199,7 +199,7 @@ export function MauThanhToan({
       {/* ---------- Tóm tắt đơn ---------- */}
       <div className="lg:sticky lg:top-28 lg:self-start">
         <div className="rounded-lg border border-kem-300 bg-white p-6">
-          <h2 className="font-display text-lg text-muc-900">
+          <h2 className="font-display text-2xl text-muc-900">
             {t.datHang.donHangCuaBan}
           </h2>
 
@@ -216,24 +216,24 @@ export function MauThanhToan({
                       className="object-cover"
                     />
                   )}
-                  <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-muc-800 px-1 text-[10px] font-bold text-kem-50">
+                  <span className="absolute -right-1 -top-1 flex h-6 min-w-6 items-center justify-center rounded-full bg-muc-800 px-1 text-[13px] font-bold text-kem-50">
                     {mon.quantity}
                   </span>
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-muc-800">
+                  <p className="text-base font-medium leading-snug text-muc-800">
                     {mon.productName}
                   </p>
-                  <p className="text-xs text-muc-500">{mon.variantLabel}</p>
+                  <p className="text-[15px] text-muc-500">{mon.variantLabel}</p>
                 </div>
-                <span className="shrink-0 text-sm font-semibold text-muc-800">
+                <span className="shrink-0 text-base font-semibold text-muc-800">
                   {dinhDangTien(mon.unitPrice * mon.quantity, ngonNgu)}
                 </span>
               </li>
             ))}
           </ul>
 
-          <dl className="mt-5 space-y-2.5 border-t border-kem-300 pt-5 text-sm">
+          <dl className="mt-5 space-y-2.5 border-t border-kem-300 pt-5 text-base">
             <div className="flex justify-between">
               <dt className="text-muc-600">{t.gioHang.tamTinh}</dt>
               <dd className="font-medium">{dinhDangTien(tongTien, ngonNgu)}</dd>
@@ -248,7 +248,7 @@ export function MauThanhToan({
               <dt className="font-semibold text-muc-800">
                 {t.gioHang.tongCong}
               </dt>
-              <dd className="font-display text-xl font-semibold text-son-700">
+              <dd className="font-display text-2xl font-bold text-son-700">
                 {dinhDangTien(tongTien + PHI_SHIP, ngonNgu)}
               </dd>
             </div>
@@ -257,14 +257,14 @@ export function MauThanhToan({
           {loi && (
             <div className="mt-5 flex gap-2.5 rounded-md border border-son-200 bg-son-50 p-3.5">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-son-700" />
-              <p className="text-[13px] leading-relaxed text-son-800">{loi}</p>
+              <p className="text-base leading-relaxed text-son-800">{loi}</p>
             </div>
           )}
 
           <button
             type="submit"
             disabled={dangGui}
-            className="nut-chinh mt-5 hidden w-full lg:inline-flex"
+            className="nut-chinh mt-5 hidden min-h-14 w-full text-lg lg:inline-flex"
           >
             {dangGui ? (
               <>
@@ -281,7 +281,7 @@ export function MauThanhToan({
       {/* Thanh xác nhận đặt hàng cố định dưới cùng — chỉ hiện trên điện thoại */}
       <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-4 border-t border-kem-300 bg-white/95 px-4 py-3 backdrop-blur pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
         <div className="min-w-0 flex-1">
-          <p className="text-xs text-muc-500">{t.gioHang.tongCong}</p>
+          <p className="text-[15px] text-muc-500">{t.gioHang.tongCong}</p>
           <p className="truncate font-display text-lg font-semibold text-son-700">
             {dinhDangTien(tongTien + PHI_SHIP, ngonNgu)}
           </p>

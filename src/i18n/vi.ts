@@ -113,8 +113,8 @@ export const vi = {
     hoTenGoiY: "",
     soDienThoai: "Số điện thoại",
     soDienThoaiGoiY: "",
-    diaChi: "Địa chỉ nhận hàng",
-    diaChiGoiY: "Số nhà, tên đường, phường/xã, quận/huyện",
+    diaChi: "Địa chỉ nhận hàng (địa chỉ mới sau sáp nhập)",
+    diaChiGoiY: "Số nhà, tên đường, phường/xã",
     tinhThanh: "Tỉnh / Thành phố",
     ghiChu: "Ghi chú cho shop",
     ghiChuGoiY: "Ví dụ: giao giờ hành chính, gọi trước khi giao…",
@@ -139,7 +139,7 @@ export const vi = {
 
   thanhCong: {
     tieuDe: "Đặt hàng thành công",
-    moTa: "Sau khi đặt hàng thành công, quý khách vui lòng nhắn tin số điện thoại đặt hàng qua Facebook Thạch Lan để xác nhận đơn hàng.",
+    moTa: "Sau khi đặt hàng thành công, quý khách vui lòng nhắn tin số điện thoại đặt hàng qua Facebook Thach Lan để xác nhận đơn hàng.",
     maDon: "Mã đơn hàng của bạn",
     luuMa: "Bạn hãy lưu lại mã này để tiện tra cứu khi cần.",
     veTrangChu: "Về trang chủ",

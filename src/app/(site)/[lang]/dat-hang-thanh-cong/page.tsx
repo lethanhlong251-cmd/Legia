@@ -30,19 +30,19 @@ export default async function TrangDatHangThanhCong({
       <h1 className="mt-7 font-display text-3xl text-muc-900 sm:text-4xl">
         {t.thanhCong.tieuDe}
       </h1>
-      <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-muc-600">
+      <p className="mt-3 max-w-xl text-xl leading-relaxed text-muc-800">
         {t.thanhCong.moTa}
       </p>
 
       {maDon && (
         <div className="mt-8 rounded-lg border border-dong-300 bg-dong-50 px-8 py-6">
-          <p className="text-xs font-semibold text-dong-700">
+          <p className="text-base font-semibold text-dong-700">
             {t.thanhCong.maDon}
           </p>
-          <p className="mt-2 font-display text-2xl font-semibold tracking-wide text-son-700">
+          <p className="mt-2 font-display text-3xl font-semibold tracking-wide text-son-700">
             {maDon}
           </p>
-          <p className="mt-2 text-xs text-muc-600">{t.thanhCong.luuMa}</p>
+          <p className="mt-2 text-base text-muc-600">{t.thanhCong.luuMa}</p>
         </div>
       )}
 

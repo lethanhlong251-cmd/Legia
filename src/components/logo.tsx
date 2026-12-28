@@ -42,13 +42,13 @@ export function Logo({
   const toi = bien === "tren-nen-toi";
 
   return (
-    <span className={`inline-flex items-center gap-3 ${className}`}>
+    <span className={`inline-flex items-center gap-2 min-[400px]:gap-3 ${className}`}>
       <BieuTuong
         className={`h-12 w-12 shrink-0 ${toi ? "ring-2 ring-white" : ""}`}
       />
       <span className="flex flex-col leading-none">
         <span
-          className={`font-display text-2xl font-bold ${
+          className={`whitespace-nowrap font-display text-xl font-bold min-[400px]:text-2xl ${
             toi ? "text-kem-50" : "text-muc-900"
           }`}
         >

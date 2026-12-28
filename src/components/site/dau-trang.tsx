@@ -51,7 +51,7 @@ export function DauTrang({
       </div>
 
       <header className="sticky top-0 z-40 bg-la-900 text-white">
-        <div className="khung flex h-[72px] items-center justify-between gap-4">
+        <div className="khung flex h-[72px] items-center justify-between gap-2 sm:gap-4">
           <Link href={g("")} aria-label={t.chung.tenDayDu}>
             <Logo bien="tren-nen-toi" />
           </Link>
@@ -94,21 +94,24 @@ export function DauTrang({
             {/* Đổi ngôn ngữ */}
             <Link
               href={duongDanNgonNguKhac}
-              className="flex h-11 items-center px-2 text-sm font-medium text-la-100 transition-colors hover:text-white"
+              className="flex h-11 items-center px-1.5 text-sm sm:px-2 font-medium text-la-100 transition-colors hover:text-white"
               aria-label={ngonNgu === "vi" ? "Switch to English" : "Chuyển sang tiếng Việt"}
             >
               {ngonNgu === "vi" ? "EN" : "VI"}
             </Link>
 
-            {/* Giỏ hàng */}
+            {/* Giỏ hàng — nút vàng đặc và số đỏ to để khách nhận ra ngay */}
             <Link
               href={g("/gio-hang")}
-              className="relative flex h-11 w-11 items-center justify-center text-white transition-colors hover:text-dong-400"
+              className="relative flex h-12 min-w-12 items-center justify-center gap-2 rounded-full bg-dong-400 text-la-900 transition-colors hover:bg-dong-300 xl:px-5"
               aria-label={`${t.dieuHuong.gioHang}${daNapXong && soMon > 0 ? `, ${soMon}` : ""}`}
             >
-              <ShoppingBag className="h-[22px] w-[22px]" strokeWidth={1.4} />
+              <ShoppingBag className="h-7 w-7 shrink-0" strokeWidth={2} />
+              <span className="hidden whitespace-nowrap text-base font-bold xl:inline">
+                {t.dieuHuong.gioHang}
+              </span>
               {daNapXong && soMon > 0 && (
-                <span className="absolute right-0.5 top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-dong-400 px-1 text-[11px] font-bold text-la-900">
+                <span className="absolute -right-2 -top-2 flex h-7 min-w-7 items-center justify-center rounded-full border-2 border-la-900 bg-son-700 px-1 text-[15px] font-bold leading-none text-white">
                   {soMon > 99 ? "99+" : soMon}
                 </span>
               )}
