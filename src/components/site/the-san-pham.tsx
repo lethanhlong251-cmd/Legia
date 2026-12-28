@@ -35,8 +35,8 @@ export function TheSanPham({
   const cacCoBanChinh = sanPham.variants.filter((b) => !b.isAccessory);
   const cacCo = cacCoBanChinh.length > 0 ? cacCoBanChinh : sanPham.variants;
 
-  // Mẫu bán rời vỏ và mặt: hiện giá đủ bộ dùng được, và dẫn khách vào
-  // trang ghép khuôn thay vì thêm nhanh mỗi cái vỏ vào giỏ.
+  // Mẫu bán rời vỏ và mặt: hiện giá đủ bộ dùng được, và nút
+  // thêm vào giỏ sẽ thêm cả vỏ lẫn mặt.
   const boGhep = docBoGhep(sanPham);
 
   const giaCacCo = cacCo.map((b) => b.price);
@@ -138,37 +138,45 @@ export function TheSanPham({
 
         {/* Nút thêm nhanh — nằm cao hơn liên kết phủ thẻ để bấm được */}
         <div className="relative z-10 mt-3.5">
-          {boGhep && sanPham.inStock ? (
-            <Link
-              href={duongDan}
-              className="flex min-h-11 w-full items-center justify-center rounded-full border border-la-800 px-4 text-sm font-semibold text-la-800 transition-colors hover:bg-la-800 hover:text-white"
-            >
-              {ngonNgu === "vi" ? "Ghép khuôn" : "Build a set"}
-            </Link>
-          ) : (
-          <NutThemNhanh
-            ngonNgu={ngonNgu}
-            t={t}
-            sanPham={{
-              slug: sanPham.slug,
-              sku: sanPham.sku,
-              nameVi: sanPham.nameVi,
-              nameEn: sanPham.nameEn,
-              inStock: sanPham.inStock,
-              anhChinh: anhChinh?.url ?? "",
-            }}
-            bienThe={sanPham.variants.map((b) => ({
-              id: b.id,
-              labelVi: b.labelVi,
-              labelEn: b.labelEn,
-              price: b.price,
-              inStock: b.inStock,
-              isAccessory: b.isAccessory,
-            }))}
-          />
-          )}
+          <NutThemSanPham sanPham={sanPham} ngonNgu={ngonNgu} t={t} />
         </div>
       </div>
     </div>
+  );
+}
+
+/** Nút "Thêm vào giỏ" của một sản phẩm, dùng ở thẻ sản phẩm và ảnh mở đầu */
+export function NutThemSanPham({
+  sanPham,
+  ngonNgu,
+  t,
+}: {
+  sanPham: SanPhamTrongDanhSach;
+  ngonNgu: NgonNgu;
+  t: BanDich;
+}) {
+  const anhChinh = sanPham.images.find((a) => a.isMain) ?? sanPham.images[0];
+  return (
+    <NutThemNhanh
+      ngonNgu={ngonNgu}
+      t={t}
+      boGhep={docBoGhep(sanPham)}
+      sanPham={{
+        slug: sanPham.slug,
+        sku: sanPham.sku,
+        nameVi: sanPham.nameVi,
+        nameEn: sanPham.nameEn,
+        inStock: sanPham.inStock,
+        anhChinh: anhChinh?.url ?? "",
+      }}
+      bienThe={sanPham.variants.map((b) => ({
+        id: b.id,
+        labelVi: b.labelVi,
+        labelEn: b.labelEn,
+        price: b.price,
+        inStock: b.inStock,
+        isAccessory: b.isAccessory,
+      }))}
+    />
   );
 }

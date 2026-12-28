@@ -69,7 +69,7 @@ export const vi = {
     duongKinh: "Đường kính",
     chatLieu: "Chất liệu",
     hoaVan: "Hoa văn từng mặt",
-    chonPhienBan: "Chọn mẫu",
+    chonPhienBan: "Phân loại",
     themVaoGio: "Thêm vào giỏ",
     daThemVaoGio: "Đã thêm vào giỏ",
     muaNgay: "Mua ngay",
@@ -94,6 +94,7 @@ export const vi = {
     tiepTucMua: "Tiếp tục xem hàng",
     sanPham: "Sản phẩm",
     donGia: "Đơn giá",
+    banTheoBo: "Mỗi vỏ kèm ít nhất 1 mặt cùng cỡ",
     thanhTien: "Thành tiền",
     xoa: "Xoá",
     tamTinh: "Tạm tính",
@@ -129,6 +130,8 @@ export const vi = {
       "{ten} vừa hết hàng. Bạn vui lòng bỏ món này khỏi giỏ hoặc chọn cỡ khác.",
     loiKhongDu:
       "{ten} không còn đủ số lượng bạn chọn. Bạn vui lòng giảm số lượng.",
+    loiThieuBo:
+      "{ten} bán theo bộ, mỗi vỏ kèm ít nhất 1 mặt cùng cỡ. Bạn vui lòng bỏ món này khỏi giỏ rồi thêm lại cả bộ.",
     loiChung: "Có lỗi xảy ra, vui lòng thử lại.",
   },
 

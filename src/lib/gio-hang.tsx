@@ -22,7 +22,38 @@ export type MonHang = {
   imageUrl: string;
   unitPrice: number;
   quantity: number;
+  /** Chỉ có ở khuôn bán theo bộ vỏ + mặt. `nhom` là mẫu và cỡ. */
+  bo?: { nhom: string; loai: "vo" | "mat" };
 };
+
+const tongMat = (gio: MonHang[], nhom: string) =>
+  gio.reduce(
+    (s, m) => (m.bo?.nhom === nhom && m.bo.loai === "mat" ? s + m.quantity : s),
+    0,
+  );
+
+/**
+ * Shop không bán lẻ vỏ hay mặt. Sau mỗi lần khách bớt hàng trong giỏ:
+ *   - hết vỏ  → bỏ luôn các mặt cùng bộ
+ *   - bớt mặt → số vỏ giảm theo, không bao giờ nhiều hơn số mặt
+ */
+function giuDungBo(gio: MonHang[]): MonHang[] {
+  return gio.flatMap((m) => {
+    if (!m.bo) return [m];
+    const { nhom, loai } = m.bo;
+    if (loai === "mat") {
+      const conVo = gio.some((x) => x.bo?.nhom === nhom && x.bo.loai === "vo");
+      return conVo ? [m] : [];
+    }
+    const quantity = Math.min(m.quantity, tongMat(gio, nhom));
+    return quantity > 0 ? [{ ...m, quantity }] : [];
+  });
+}
+
+/** Vỏ đã bằng số mặt thì không tăng thêm được nữa, phải thêm mặt trước */
+export function voDaDuMat(mon: MonHang, gio: MonHang[]) {
+  return mon.bo?.loai === "vo" && mon.quantity >= tongMat(gio, mon.bo.nhom);
+}
 
 const KHOA_LUU = "chourmas-gio-hang";
 const GIO_TRONG: MonHang[] = [];
@@ -154,7 +185,7 @@ export function useGioHang() {
         daCo
           ? anhChup.map((m) =>
               m.variantId === mon.variantId
-                ? { ...m, quantity: Math.min(m.quantity + soLuong, 99) }
+                ? { ...m, ...mon, quantity: Math.min(m.quantity + soLuong, 99) }
                 : m,
             )
           : [...anhChup, { ...mon, quantity: soLuong }],
@@ -166,18 +197,20 @@ export function useGioHang() {
 
   const doiSoLuong = useCallback((variantId: string, soLuong: number) => {
     dat(
-      soLuong <= 0
-        ? anhChup.filter((m) => m.variantId !== variantId)
-        : anhChup.map((m) =>
-            m.variantId === variantId
-              ? { ...m, quantity: Math.min(soLuong, 99) }
-              : m,
-          ),
+      giuDungBo(
+        soLuong <= 0
+          ? anhChup.filter((m) => m.variantId !== variantId)
+          : anhChup.map((m) =>
+              m.variantId === variantId
+                ? { ...m, quantity: Math.min(soLuong, 99) }
+                : m,
+            ),
+      ),
     );
   }, []);
 
   const xoa = useCallback((variantId: string) => {
-    dat(anhChup.filter((m) => m.variantId !== variantId));
+    dat(giuDungBo(anhChup.filter((m) => m.variantId !== variantId)));
   }, []);
 
   const xoaHet = useCallback(() => dat(GIO_TRONG), []);

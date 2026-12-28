@@ -71,7 +71,7 @@ export const en: BanDich = {
     duongKinh: "Diameter",
     chatLieu: "Material",
     hoaVan: "Pattern on each face",
-    chonPhienBan: "Choose a design",
+    chonPhienBan: "Options",
     themVaoGio: "Add to cart",
     daThemVaoGio: "Added to cart",
     muaNgay: "Buy now",
@@ -96,6 +96,7 @@ export const en: BanDich = {
     tiepTucMua: "Keep browsing",
     sanPham: "Product",
     donGia: "Unit price",
+    banTheoBo: "Each shell comes with at least one face of the same size",
     thanhTien: "Subtotal",
     xoa: "Remove",
     tamTinh: "Items total",
@@ -131,6 +132,8 @@ export const en: BanDich = {
       "{ten} has just sold out. Please remove it from your cart or pick another size.",
     loiKhongDu:
       "We do not have enough of {ten} for the quantity you chose. Please lower the quantity.",
+    loiThieuBo:
+      "{ten} is sold as a set: each shell needs at least one face of the same size. Please remove it from your cart and add the full set again.",
     loiChung: "Something went wrong. Please try again.",
   },
 

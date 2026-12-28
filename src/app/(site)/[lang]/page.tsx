@@ -6,7 +6,7 @@ import { layBanDich, laNgonNguHopLe, theoNgonNgu } from "@/i18n";
 import { laySanPham } from "@/lib/du-lieu";
 import { dinhDangTien } from "@/lib/dinh-dang";
 import { docBoGhep, type BoGhep } from "@/lib/ghep-khuon";
-import { TheSanPham } from "@/components/site/the-san-pham";
+import { NutThemSanPham, TheSanPham } from "@/components/site/the-san-pham";
 import { GhepKhuon } from "@/components/site/ghep-khuon";
 
 /** Mẫu lên ảnh mở đầu. Đổi mẫu khác: sửa đường dẫn này. */
@@ -84,45 +84,45 @@ export default async function TrangChu({ params }: PageProps<"/[lang]">) {
               {t.trangChu.heroMoTa}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              {cacBo.length > 0 && (
-                <a href="#ghep-khuon" className="nut-dong">
-                  {vi ? "Ghép khuôn của bạn" : "Build your mold"}
-                </a>
-              )}
-              <Link
-                href={`/${lang}/san-pham`}
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-la-200 px-7 text-[15px] font-semibold text-white transition-colors hover:bg-la-800"
-              >
+              <Link href={`/${lang}/san-pham`} className="nut-dong">
                 {t.trangChu.heroNutChinh}
               </Link>
             </div>
           </div>
 
           {moDau && anhMoDau && (
-            <Link
-              href={`/${lang}/san-pham/${moDau.slug}`}
-              className="relative block aspect-square lg:aspect-auto lg:min-h-[640px]"
-            >
-              <Image
-                src={anhMoDau.url}
-                alt={theoNgonNgu(lang, moDau.nameVi, moDau.nameEn)}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 720px"
-                className="object-cover"
-              />
-              <span className="absolute bottom-4 left-4 rounded-lg bg-white px-4 py-3 text-muc-900 sm:bottom-6 sm:left-6">
-                <span className="block text-[15px] font-semibold">
+            <div className="relative aspect-square lg:aspect-auto lg:min-h-[640px]">
+              <Link
+                href={`/${lang}/san-pham/${moDau.slug}`}
+                className="absolute inset-0"
+              >
+                <Image
+                  src={anhMoDau.url}
+                  alt={theoNgonNgu(lang, moDau.nameVi, moDau.nameEn)}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 720px"
+                  className="object-cover"
+                />
+              </Link>
+              <div className="absolute bottom-4 left-4 rounded-lg bg-white px-4 py-3 text-muc-900 sm:bottom-6 sm:left-6">
+                <Link
+                  href={`/${lang}/san-pham/${moDau.slug}`}
+                  className="block text-[15px] font-semibold hover:text-son-700"
+                >
                   {theoNgonNgu(lang, moDau.nameVi, moDau.nameEn)}
-                </span>
+                </Link>
                 <span className="mt-0.5 block font-display text-xl font-bold text-son-700">
                   {dinhDangTien(
                     Math.min(...moDau.variants.map((b) => b.price)),
                     lang,
                   )}
                 </span>
-              </span>
-            </Link>
+                <div className="mt-3">
+                  <NutThemSanPham sanPham={moDau} ngonNgu={lang} t={t} />
+                </div>
+              </div>
+            </div>
           )}
         </div>
       </section>
@@ -153,8 +153,8 @@ export default async function TrangChu({ params }: PageProps<"/[lang]">) {
             </h2>
             <p className="mt-5 max-w-md text-[17px] leading-relaxed text-muc-600">
               {vi
-                ? "Khuôn gồm vỏ và mặt hoa văn tháo rời. Mua một vỏ, rồi thay mặt theo dịp: Tài Lộc ngày khai trương, An Khang ngày Tết, hoa đào cho bữa tiệc nhà."
-                : "Each mold is a shell with removable pattern faces. Buy one shell, then change the face to suit the day."}
+                ? "Khuôn gồm vỏ và mặt hoa văn tháo rời. Mua một vỏ kèm các mặt bạn thích, rồi thay mặt theo dịp: Tài Lộc ngày khai trương, An Khang ngày Tết, hoa đào cho bữa tiệc nhà."
+                : "Each mold is a shell with removable pattern faces. Buy one shell with the faces you like, then change the face to suit the day."}
             </p>
             <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muc-500">
               {vi

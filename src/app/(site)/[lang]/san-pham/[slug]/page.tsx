@@ -117,8 +117,12 @@ export default async function TrangChiTietSanPham({
   ];
 
   // Dữ liệu có cấu trúc để Google hiện giá ngay trên kết quả tìm kiếm
-  const giaThapNhat = Math.min(...sanPham.variants.map((b) => b.price));
-  const giaCaoNhat = Math.max(...sanPham.variants.map((b) => b.price));
+  // Khuôn bán theo bộ thì tính giá 1 vỏ + 1 mặt, vì không bán lẻ
+  const cacGia = boGhep
+    ? boGhep.cacCo.flatMap((c) => c.mat.map((m) => c.vo.price + m.price))
+    : sanPham.variants.map((b) => b.price);
+  const giaThapNhat = Math.min(...cacGia);
+  const giaCaoNhat = Math.max(...cacGia);
   const duLieuCoCauTruc = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -132,7 +136,7 @@ export default async function TrangChiTietSanPham({
       priceCurrency: "VND",
       lowPrice: giaThapNhat,
       highPrice: giaCaoNhat,
-      offerCount: sanPham.variants.length,
+      offerCount: cacGia.length,
       availability: sanPham.inStock
         ? "https://schema.org/InStock"
         : "https://schema.org/OutOfStock",

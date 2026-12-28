@@ -10,9 +10,14 @@
  *   - Mặt khuôn bật công tắc "Mua lẻ / phụ kiện", vỏ khuôn thì không
  *   - Ảnh của mặt có chú thích kết thúc bằng tên mặt: "… — Mặt Hướng dương"
  *
+ * Shop KHÔNG bán lẻ vỏ hay mặt: mỗi vỏ phải đi kèm ít nhất 1 mặt cùng cỡ.
+ * Giỏ hàng tự giữ đúng quy tắc này, máy chủ kiểm tra lại lúc nhận đơn.
+ *
  * Tên không theo quy ước thì hàm trả về null, và trang sản phẩm tự quay về
  * danh sách phân loại thông thường. Khách vẫn mua được bình thường.
  */
+
+import type { MonHang } from "./gio-hang";
 
 type BienTheVao = {
   id: string;
@@ -139,4 +144,45 @@ export function docBoGhep(sp: SanPhamVao): BoGhep | null {
       ...cacCo.map((c) => c.vo.price + Math.min(...c.mat.map((m) => m.price))),
     ),
   };
+}
+
+/** Các dòng cần thêm vào giỏ cho một bộ: 1 vỏ và các mặt đã chọn */
+export function monCuaBo(
+  bo: BoGhep,
+  co: CoKhuon,
+  cacMat: MatKhuon[],
+  ngonNgu: "vi" | "en",
+): Omit<MonHang, "quantity">[] {
+  const vi = ngonNgu === "vi";
+  const dong = (m: MonGhep, loai: "vo" | "mat", anh: string | null) => ({
+    variantId: m.id,
+    productSlug: bo.slug,
+    productName: vi ? bo.nameVi : bo.nameEn || bo.nameVi,
+    variantLabel: vi ? m.labelVi : m.labelEn || m.labelVi,
+    sku: bo.sku,
+    imageUrl: anh ?? bo.anhChinh,
+    unitPrice: m.price,
+    bo: { nhom: `${bo.slug}|${co.co}`, loai },
+  });
+  return [
+    dong(co.vo, "vo", null),
+    ...cacMat.map((m) => dong(m, "mat", m.anh)),
+  ];
+}
+
+/**
+ * Tìm cỡ bị đặt lẻ trong một đơn (có mặt mà thiếu vỏ, hoặc vỏ nhiều hơn mặt).
+ * Trả về null khi đơn hợp lệ.
+ */
+export function timCoDatLe(
+  bo: BoGhep,
+  soLuong: Map<string, number>,
+): CoKhuon | null {
+  return (
+    bo.cacCo.find((c) => {
+      const soVo = soLuong.get(c.vo.id) ?? 0;
+      const soMat = c.mat.reduce((s, m) => s + (soLuong.get(m.id) ?? 0), 0);
+      return (soVo > 0 || soMat > 0) && (soVo < 1 || soMat < soVo);
+    }) ?? null
+  );
 }

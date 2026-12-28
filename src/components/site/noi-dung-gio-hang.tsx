@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
+import { ArrowLeft, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 
 import { dinhDangTien } from "@/lib/dinh-dang";
-import { useGioHang } from "@/lib/gio-hang";
+import { useGioHang, voDaDuMat } from "@/lib/gio-hang";
 import type { BanDich, NgonNgu } from "@/i18n";
 
 export function NoiDungGioHang({
@@ -70,6 +70,11 @@ export function NoiDungGioHang({
               <p className="mt-0.5 text-[13px] text-muc-500">
                 {mon.variantLabel} · {mon.sku}
               </p>
+              {mon.bo?.loai === "vo" && (
+                <p className="mt-0.5 text-[13px] text-muc-500">
+                  {t.gioHang.banTheoBo}
+                </p>
+              )}
 
               <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-3">
                 <div className="flex items-center rounded-md border border-kem-400">
@@ -87,7 +92,8 @@ export function NoiDungGioHang({
                   <button
                     type="button"
                     onClick={() => doiSoLuong(mon.variantId, mon.quantity + 1)}
-                    className="p-2 text-muc-600 transition-colors hover:text-son-700"
+                    disabled={voDaDuMat(mon, danhSach)}
+                    className="p-2 text-muc-600 transition-colors hover:text-son-700 disabled:cursor-not-allowed disabled:opacity-30"
                     aria-label="Tăng số lượng"
                   >
                     <Plus className="h-3.5 w-3.5" />
@@ -146,17 +152,18 @@ export function NoiDungGioHang({
             {t.gioHang.datHang}
           </Link>
 
+          <Link
+            href={`/${ngonNgu}/san-pham`}
+            className="nut-phu mt-3 w-full"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            {t.gioHang.tiepTucMua}
+          </Link>
+
           <p className="mt-3 text-center text-xs leading-relaxed text-muc-500">
             {t.datHang.thanhToanMoTa}
           </p>
         </div>
-
-        <Link
-          href={`/${ngonNgu}/san-pham`}
-          className="mt-4 block text-center text-sm font-medium text-son-700 underline-offset-4 hover:underline"
-        >
-          ← {t.gioHang.tiepTucMua}
-        </Link>
       </div>
 
       {/* Thanh tổng tiền cố định dưới cùng — chỉ hiện trên điện thoại */}

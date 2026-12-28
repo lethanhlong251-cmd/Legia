@@ -7,7 +7,7 @@ import { Check } from "lucide-react";
 
 import { dinhDangTien } from "@/lib/dinh-dang";
 import { useGioHang } from "@/lib/gio-hang";
-import type { BoGhep, CoKhuon } from "@/lib/ghep-khuon";
+import { monCuaBo, type BoGhep, type CoKhuon } from "@/lib/ghep-khuon";
 import { theoNgonNgu, type BanDich, type NgonNgu } from "@/i18n";
 
 /** Mặt được chọn sẵn khi mở một cỡ: mặt đầu tiên còn hàng */
@@ -25,8 +25,7 @@ const coMacDinh = (b: BoGhep) =>
  * CÔNG CỤ GHÉP KHUÔN
  * ------------------
  * Chọn cỡ → chọn một hoặc nhiều mặt → thấy ngay tổng tiền cả bộ.
- * Vỏ luôn được tính sẵn, trừ khi khách bấm "Tôi đã có vỏ cỡ này", nên không
- * ai mua nhầm mỗi vỏ hoặc mỗi mặt rồi về không dùng được.
+ * Shop không bán lẻ vỏ hay mặt: vỏ luôn nằm trong bộ, khách chọn ít nhất 1 mặt.
  *
  * Dùng ở trang chủ (nhiều mẫu, có nút đổi mẫu) và trang chi tiết (một mẫu).
  */
@@ -48,24 +47,19 @@ export function GhepKhuon({
   const [matChon, setMatChon] = useState<string[]>(() =>
     matMacDinh(cacBo[0].cacCo[coMacDinh(cacBo[0])]),
   );
-  const [daCoVo, setDaCoVo] = useState(false);
   const [vuaThem, setVuaThem] = useState(false);
 
   const bo = cacBo[viTriBo];
   const co = bo.cacCo[viTriCo];
   const cacMat = co.mat.filter((m) => matChon.includes(m.id));
-  const muaVo = !daCoVo;
-  const tong =
-    (muaVo ? co.vo.price : 0) + cacMat.reduce((s, m) => s + m.price, 0);
-  const datDuoc =
-    bo.inStock && cacMat.length > 0 && (!muaVo || co.vo.inStock);
+  const tong = co.vo.price + cacMat.reduce((s, m) => s + m.price, 0);
+  const datDuoc = bo.inStock && cacMat.length > 0 && co.vo.inStock;
 
   function doiBo(i: number) {
     const c = coMacDinh(cacBo[i]);
     setViTriBo(i);
     setViTriCo(c);
     setMatChon(matMacDinh(cacBo[i].cacCo[c]));
-    setDaCoVo(false);
   }
 
   function doiCo(i: number) {
@@ -76,7 +70,6 @@ export function GhepKhuon({
       .map((m) => m.id);
     setViTriCo(i);
     setMatChon(giuLai.length ? giuLai : matMacDinh(bo.cacCo[i]));
-    setDaCoVo(false);
   }
 
   function batTatMat(id: string) {
@@ -87,25 +80,8 @@ export function GhepKhuon({
 
   function themCaBo(moNgan: boolean) {
     if (!datDuoc) return false;
-    const mon = [
-      ...(muaVo ? [{ ...co.vo, anh: bo.anhChinh }] : []),
-      ...cacMat.map((m) => ({ ...m, anh: m.anh ?? bo.anhChinh })),
-    ];
-    mon.forEach((m, i) =>
-      them(
-        {
-          variantId: m.id,
-          productSlug: bo.slug,
-          productName: theoNgonNgu(ngonNgu, bo.nameVi, bo.nameEn),
-          variantLabel: theoNgonNgu(ngonNgu, m.labelVi, m.labelEn),
-          sku: bo.sku,
-          imageUrl: m.anh,
-          unitPrice: m.price,
-        },
-        1,
-        moNgan && i === mon.length - 1,
-      ),
-    );
+    const mon = monCuaBo(bo, co, cacMat, ngonNgu);
+    mon.forEach((m, i) => them(m, 1, moNgan && i === mon.length - 1));
     return true;
   }
 
@@ -217,12 +193,8 @@ export function GhepKhuon({
       <div className="mt-8 rounded-xl bg-la-50 p-5 sm:p-6">
         <dl className="space-y-1.5 text-[15px] text-muc-700">
           <div className="flex justify-between gap-4">
-            <dt className={daCoVo ? "text-muc-500 line-through" : ""}>
-              {theoNgonNgu(ngonNgu, co.vo.labelVi, co.vo.labelEn)}
-            </dt>
-            <dd className={daCoVo ? "text-muc-500 line-through" : ""}>
-              {dinhDangTien(co.vo.price, ngonNgu)}
-            </dd>
+            <dt>{theoNgonNgu(ngonNgu, co.vo.labelVi, co.vo.labelEn)}</dt>
+            <dd>{dinhDangTien(co.vo.price, ngonNgu)}</dd>
           </div>
           {cacMat.map((m) => (
             <div key={m.id} className="flex justify-between gap-4">
@@ -232,19 +204,9 @@ export function GhepKhuon({
           ))}
         </dl>
 
-        <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-2.5 text-[15px] text-muc-700">
-          <input
-            type="checkbox"
-            checked={daCoVo}
-            onChange={(e) => setDaCoVo(e.target.checked)}
-            className="h-5 w-5 accent-la-700"
-          />
-          {vi ? "Tôi đã có vỏ cỡ này" : "I already have this shell"}
-        </label>
-
         <p
           aria-live="polite"
-          className="mt-2 flex items-baseline justify-between gap-4 border-t border-la-200 pt-4"
+          className="mt-4 flex items-baseline justify-between gap-4 border-t border-la-200 pt-4"
         >
           <span className="text-[15px] font-semibold text-muc-800">
             {vi ? "Tổng cả bộ" : "Set total"}
@@ -256,7 +218,7 @@ export function GhepKhuon({
 
         {!datDuoc && (
           <p className="mt-3 text-[15px] font-medium text-son-700">
-            {!bo.inStock || (muaVo && !co.vo.inStock)
+            {!bo.inStock || !co.vo.inStock
               ? vi
                 ? "Cỡ này đang tạm hết hàng. Bạn thử chọn cỡ khác."
                 : "This size is out of stock. Try another size."

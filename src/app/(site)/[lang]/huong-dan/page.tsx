@@ -32,8 +32,8 @@ const NOI_DUNG = {
       tieuDe: "Chọn khuôn",
       cacY: [
         "Cỡ ghi trên khuôn là đường kính, tính bằng cm. Khuôn 13cm (set Sen và Dê) đóng được 300-500g xôi một đĩa.",
-        "Khuôn xôi tròn và khuôn Thần Tài, Túi Tiền bán vỏ và mặt riêng. Lần đầu mua, bạn cần 1 vỏ và ít nhất 1 mặt cùng cỡ.",
-        "Đã có vỏ rồi thì chỉ cần mua thêm mặt cùng cỡ để đổi hoa văn.",
+        "Khuôn xôi tròn và khuôn Thần Tài, Túi Tiền bán theo bộ: 1 vỏ kèm ít nhất 1 mặt cùng cỡ. Shop không bán lẻ vỏ hay mặt.",
+        "Một vỏ lắp được nhiều mặt cùng cỡ. Muốn đổi hoa văn theo dịp, bạn chọn thêm mặt ngay khi đặt bộ.",
         "Đếm số đĩa xôi mỗi lần làm trước khi chọn cỡ: khuôn nhỏ hợp xôi chia phần, khuôn lớn hợp đĩa bày mâm.",
       ],
     },
@@ -71,8 +71,8 @@ const NOI_DUNG = {
       tieuDe: "Choosing a mold",
       cacY: [
         "Sizes are diameters in centimeters. The 13cm mold (Lotus and Goat set) holds 300-500g of sticky rice.",
-        "Round molds and God of Wealth molds sell shells and faces separately. For a first order you need one shell and at least one face of the same size.",
-        "If you already own the shell, buy only extra faces in the same size to change the pattern.",
+        "Round molds and God of Wealth molds are sold as a set: one shell with at least one face of the same size. We do not sell shells or faces on their own.",
+        "One shell fits every face of its size. To change patterns through the year, add extra faces when you order the set.",
         "Think about how you serve: small molds suit single portions, large molds suit a plate for the table.",
       ],
     },

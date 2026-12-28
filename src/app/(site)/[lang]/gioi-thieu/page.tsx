@@ -73,8 +73,8 @@ export default async function TrangGioiThieu({
                 trung gian.
               </p>
               <p>
-                Nhiều mẫu có vỏ và mặt tháo rời. Bạn mua một vỏ, rồi mua thêm mặt
-                khi cần hoa văn mới, không phải mua lại cả bộ.
+                Nhiều mẫu có vỏ và mặt tháo rời. Bạn mua một vỏ kèm nhiều
+                mặt, rồi thay mặt theo từng dịp.
               </p>
               <p>
                 Mua hàng qua mạng, ai cũng ngại hàng về không giống ảnh. Vì vậy{" "}
@@ -101,7 +101,7 @@ export default async function TrangGioiThieu({
               </p>
               <p>
                 Many of our molds have a separate shell and faces. Buy one
-                shell, then add a face whenever you want a new pattern.
+                shell with several faces, then change the face to suit the day.
               </p>
               <p>
                 Buying online, everyone worries that the parcel will not match

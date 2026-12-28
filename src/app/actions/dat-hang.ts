@@ -5,6 +5,7 @@ import { z } from "zod";
 
 import { prisma } from "@/lib/prisma";
 import { LoiKho, NGUONG_SAP_HET, truKho } from "@/lib/ton-kho";
+import { docBoGhep, timCoDatLe } from "@/lib/ghep-khuon";
 import { laSoDienThoaiVN, taoMaDonHang } from "@/lib/dinh-dang";
 import { guiThongBaoDonHang } from "@/lib/telegram";
 import { guiEmailDonHang } from "@/lib/email";
@@ -71,7 +72,12 @@ export async function datHang(duLieuTho: unknown): Promise<KetQuaDatHang> {
   const cacBienThe = await prisma.productVariant.findMany({
     where: { id: { in: duLieu.items.map((m) => m.variantId) } },
     include: {
-      product: { include: { images: { orderBy: { sortOrder: "asc" } } } },
+      product: {
+        include: {
+          images: { orderBy: { sortOrder: "asc" } },
+          variants: { orderBy: { sortOrder: "asc" } },
+        },
+      },
     },
   });
 
@@ -103,6 +109,21 @@ export async function datHang(duLieuTho: unknown): Promise<KetQuaDatHang> {
     }
     if (b.stock !== null && b.stock < soLuong) {
       return { thanhCong: false, loi: baoLoiKho(variantId, "khongDu") };
+    }
+  }
+
+  // Khuôn bán theo bộ: mỗi vỏ phải kèm ít nhất 1 mặt cùng cỡ, không bán lẻ
+  const cacSanPham = new Map(cacBienThe.map((b) => [b.productId, b.product]));
+  for (const sp of cacSanPham.values()) {
+    if (!sp.isActive) continue;
+    const bo = docBoGhep(sp);
+    const coLe = bo && timCoDatLe(bo, tongTheoCo);
+    if (coLe) {
+      const ten = theoNgonNgu(duLieu.lang, sp.nameVi, sp.nameEn);
+      return {
+        thanhCong: false,
+        loi: t.datHang.loiThieuBo.replace("{ten}", `${ten} ${coLe.co}`),
+      };
     }
   }
 

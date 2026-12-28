@@ -14,7 +14,12 @@ import {
 } from "lucide-react";
 
 import { dinhDangTien } from "@/lib/dinh-dang";
-import { dongNganGio, useGioHang, useNganGioDangMo } from "@/lib/gio-hang";
+import {
+  dongNganGio,
+  useGioHang,
+  useNganGioDangMo,
+  voDaDuMat,
+} from "@/lib/gio-hang";
 import type { BanDich, NgonNgu } from "@/i18n";
 
 /**
@@ -140,6 +145,11 @@ export function NganGioHang({
                     <p className="mt-0.5 text-xs text-muc-500">
                       {mon.variantLabel}
                     </p>
+                    {mon.bo?.loai === "vo" && (
+                      <p className="mt-0.5 text-xs text-muc-500">
+                        {t.gioHang.banTheoBo}
+                      </p>
+                    )}
 
                     <div className="mt-auto flex items-center justify-between gap-2 pt-2">
                       <div className="flex items-center rounded-md border border-kem-400 bg-white">
@@ -161,8 +171,9 @@ export function NganGioHang({
                           onClick={() =>
                             doiSoLuong(mon.variantId, mon.quantity + 1)
                           }
+                          disabled={voDaDuMat(mon, danhSach)}
                           aria-label={vi ? "Tăng số lượng" : "Increase"}
-                          className="p-1.5 text-muc-600 hover:text-son-700"
+                          className="p-1.5 text-muc-600 hover:text-son-700 disabled:cursor-not-allowed disabled:opacity-30"
                         >
                           <Plus className="h-3.5 w-3.5" />
                         </button>
