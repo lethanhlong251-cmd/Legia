@@ -61,6 +61,8 @@ export type BoGhep = {
   nameEn: string;
   inStock: boolean;
   anhChinh: string;
+  /** Ảnh chụp vỏ khuôn, lấy từ ảnh có chú thích "… — Vỏ khuôn" */
+  anhVo: string | null;
   cacCo: CoKhuon[];
   /** Giá thấp nhất để có một bộ dùng được: 1 vỏ + 1 mặt cùng cỡ */
   giaTronBo: number;
@@ -139,6 +141,7 @@ export function docBoGhep(sp: SanPhamVao): BoGhep | null {
     nameEn: sp.nameEn,
     inStock: sp.inStock,
     anhChinh: anhChinh?.url ?? "",
+    anhVo: sp.images.find((a) => /—\s*vỏ khuôn/i.test(a.altVi ?? ""))?.url ?? null,
     cacCo,
     giaTronBo: Math.min(
       ...cacCo.map((c) => c.vo.price + Math.min(...c.mat.map((m) => m.price))),
@@ -165,7 +168,7 @@ export function monCuaBo(
     bo: { nhom: `${bo.slug}|${co.co}`, loai },
   });
   return [
-    dong(co.vo, "vo", null),
+    dong(co.vo, "vo", bo.anhVo),
     ...cacMat.map((m) => dong(m, "mat", m.anh)),
   ];
 }

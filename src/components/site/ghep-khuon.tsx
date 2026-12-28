@@ -135,14 +135,37 @@ export function GhepKhuon({
 
       <fieldset className="mt-7">
         <legend className="font-display text-xl font-bold text-muc-900">
-          {vi ? "Mặt khuôn" : "Pattern faces"}
+          {vi ? "Vỏ và mặt khuôn" : "Shell and faces"}
         </legend>
         <p className="mt-1 text-[15px] text-muc-500">
           {vi
-            ? "Chọn một hoặc nhiều mặt, lắp chung một vỏ."
-            : "Choose one or more. They all fit the same shell."}
+            ? "Mỗi bộ gồm 1 vỏ (bắt buộc) và ít nhất 1 mặt. Chọn thêm mặt để lắp chung vỏ."
+            : "Each set has 1 shell (required) and at least 1 face. Extra faces fit the same shell."}
         </p>
         <div className="mt-4 grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-4">
+          {/* Vỏ là lựa chọn bắt buộc: luôn được chọn sẵn, không bỏ được */}
+          <div
+            role="checkbox"
+            aria-checked
+            aria-disabled
+            aria-label={vi ? "Vỏ khuôn, bắt buộc" : "Shell, required"}
+            tabIndex={0}
+            className={`flex cursor-default flex-col items-center text-center ${
+              co.vo.inStock ? "" : "opacity-40"
+            }`}
+          >
+            <OChon
+              anh={bo.anhVo ?? bo.anhChinh}
+              ten={vi ? "Vỏ khuôn" : "Shell"}
+              gia={
+                co.vo.inStock
+                  ? dinhDangTien(co.vo.price, ngonNgu)
+                  : t.sanPham.hetHang
+              }
+              dang={co.vo.inStock}
+              nhan={vi ? "Bắt buộc" : "Required"}
+            />
+          </div>
           {co.mat.map((m) => {
             const dang = matChon.includes(m.id);
             return (
@@ -154,36 +177,14 @@ export function GhepKhuon({
                 onClick={() => batTatMat(m.id)}
                 className="group flex flex-col items-center text-center disabled:cursor-not-allowed disabled:opacity-40"
               >
-                <span
-                  className={`vien-mui relative block aspect-square w-full p-[5px] transition-colors ${
-                    dang ? "bg-dong-400" : "bg-kem-300 group-hover:bg-la-200"
-                  }`}
-                >
-                  <span className="vien-mui relative block h-full w-full bg-kem-200">
-                    {m.anh && (
-                      <Image
-                        src={m.anh}
-                        alt=""
-                        fill
-                        sizes="(max-width: 640px) 30vw, 160px"
-                        className="object-cover"
-                      />
-                    )}
-                  </span>
-                </span>
-                <span className="mt-2 text-sm font-semibold leading-snug text-muc-800">
-                  {dang && (
-                    <Check
-                      aria-hidden
-                      className="mr-1 inline h-4 w-4 align-[-3px] text-la-600"
-                      strokeWidth={3}
-                    />
-                  )}
-                  {theoNgonNgu(ngonNgu, m.tenVi, m.tenEn)}
-                </span>
-                <span className="text-sm text-muc-500">
-                  {m.inStock ? dinhDangTien(m.price, ngonNgu) : t.sanPham.hetHang}
-                </span>
+                <OChon
+                  anh={m.anh}
+                  ten={theoNgonNgu(ngonNgu, m.tenVi, m.tenEn)}
+                  gia={
+                    m.inStock ? dinhDangTien(m.price, ngonNgu) : t.sanPham.hetHang
+                  }
+                  dang={dang}
+                />
               </button>
             );
           })}
@@ -254,5 +255,58 @@ export function GhepKhuon({
         </div>
       </div>
     </div>
+  );
+}
+
+/** Một ô chọn: ảnh viền múi, dấu tích khi đang chọn, tên và giá */
+function OChon({
+  anh,
+  ten,
+  gia,
+  dang,
+  nhan,
+}: {
+  anh: string | null;
+  ten: string;
+  gia: string;
+  dang: boolean;
+  nhan?: string;
+}) {
+  return (
+    <>
+      <span className="relative block w-full">
+        <span
+          className={`vien-mui relative block aspect-square w-full p-[5px] transition-colors ${
+            dang ? "bg-dong-400" : "bg-kem-300 group-hover:bg-la-200"
+          }`}
+        >
+          <span className="vien-mui relative block h-full w-full bg-kem-200">
+            {anh && (
+              <Image
+                src={anh}
+                alt=""
+                fill
+                sizes="(max-width: 640px) 30vw, 160px"
+                className="object-cover"
+              />
+            )}
+          </span>
+        </span>
+        {dang && (
+          <span className="absolute right-0 top-0 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-la-700 text-white">
+            <Check aria-hidden className="h-4 w-4" strokeWidth={3} />
+          </span>
+        )}
+      </span>
+      <span className="mt-2 text-sm font-semibold leading-snug text-muc-800">
+        {ten}
+      </span>
+      <span className="text-sm text-muc-500">{gia}</span>
+      {nhan && (
+        <span className="mt-1 rounded-full bg-la-50 px-2.5 py-0.5 text-[13px] font-semibold text-la-800">
+          {nhan}
+        </span>
+      )}
+    </>
   );
 }
