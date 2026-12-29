@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, FileSpreadsheet, MapPin, Phone, StickyNote } from "lucide-react";
+import { ArrowLeft, FileSpreadsheet, MapPin, Pencil, Phone, StickyNote } from "lucide-react";
 
 import { prisma } from "@/lib/prisma";
 import { batBuocDangNhap } from "@/lib/xac-thuc";
 import { dinhDangNgay, dinhDangTien } from "@/lib/dinh-dang";
+import { quyenSuaDon } from "@/lib/sua-don";
 import { KhungQuanTri } from "@/components/admin/khung-quan-tri";
 import { NHAN_TRANG_THAI } from "@/components/admin/nhan-trang-thai";
 import { DieuKhienDon } from "@/components/admin/dieu-khien-don";
@@ -31,6 +32,15 @@ export default async function TrangChiTietDon({
       moTa={dinhDangNgay(don.createdAt)}
       hanhDong={
         <>
+          {quyenSuaDon(don.status) !== "khong" && (
+            <Link
+              href={`/admin/don-hang/${don.id}/sua`}
+              className="nut-chinh !py-2 !text-[13px]"
+            >
+              <Pencil className="h-3.5 w-3.5" />
+              Sửa đơn
+            </Link>
+          )}
           <a
             href={`/admin/don-hang/xuat-spx?ma=${don.id}`}
             download

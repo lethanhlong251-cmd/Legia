@@ -37,6 +37,15 @@ theo mục 8). Đơn hàng cũng luôn hiện trong trang quản trị.
 6. Bấm **Đang giao**, và ghi mã vận đơn vào ô **Ghi chú nội bộ** rồi bấm Lưu
 7. Khi khách đã nhận hàng và trả tiền, bấm **Đã giao**
 
+**Khách muốn sửa đơn** (đổi địa chỉ, thêm bớt món…): mở đơn ra, bấm
+**Sửa đơn** ở góc trên, sửa xong bấm **Lưu thay đổi**.
+
+- Tổng tiền COD và kho **tự tính lại**. File SPX xuất sau đó lấy số mới.
+- Món đã có giữ giá lúc khách đặt, món thêm mới lấy giá đang bán.
+- Khuôn bán theo bộ vẫn phải đủ vỏ và mặt cùng cỡ thì mới lưu được.
+- Đơn **Đang giao** chỉ sửa được thông tin nhận hàng, và nhớ sửa cả trên
+  spx.vn. Đơn **Đã giao**, **Đã huỷ** thì không sửa.
+
 **Tìm và lọc đơn:** phía trên danh sách có thanh lọc.
 
 - **Ô Tìm đơn** — gõ tên khách, số điện thoại, mã đơn hoặc **mã vận đơn** rồi

@@ -77,6 +77,10 @@ export function DieuKhienDon({
           Hàng đã được trừ kho ngay lúc khách đặt. Chuyển sang “Đã huỷ” sẽ tự
           cộng lại vào kho; mở lại đơn đã huỷ sẽ trừ kho lại.
         </p>
+        <p className="mt-1.5 text-[11px] leading-relaxed text-muc-500">
+          Nút “Sửa đơn” thêm bớt món được khi đơn chưa giao. Đơn đang giao chỉ
+          sửa được thông tin nhận hàng; đã giao hoặc đã huỷ thì không sửa.
+        </p>
       </div>
 
       <div>

@@ -258,6 +258,7 @@ enum StockReason {
   ORDER // Khách đặt hàng
   CANCEL // Huỷ đơn, hoàn lại kho
   REOPEN // Mở lại đơn đã huỷ, trừ kho lại
+  EDIT // Shop sửa số lượng hoặc thêm bớt món trong đơn
 }
 
 // ------------------------------------------------------------

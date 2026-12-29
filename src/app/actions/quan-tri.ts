@@ -10,10 +10,11 @@ import sharp from "sharp";
 import { z } from "zod";
 
 import { prisma } from "@/lib/prisma";
-import { taoSlug } from "@/lib/dinh-dang";
+import { dinhDangTien, laSoDienThoaiVN, taoSlug } from "@/lib/dinh-dang";
 import { batBuocDangNhap, taoPhienDangNhap, xoaPhienDangNhap } from "@/lib/xac-thuc";
 import { taoAnhMo } from "@/lib/anh-mo";
 import { dongBoKhoKhiDoiTrangThai, LoiKho } from "@/lib/ton-kho";
+import { LoiSuaDon, suaDon } from "@/lib/sua-don";
 import { KHOA_TAM_DONG } from "@/lib/tam-dong";
 import {
   CAC_NHOM,
@@ -231,6 +232,75 @@ export async function luuGhiChuDon(
   });
   revalidatePath(`/admin/don-hang/${idDon}`);
   return { ok: true, thongBao: "Đã lưu ghi chú." };
+}
+
+const SuaDonGui = z.object({
+  phienBan: z.string().min(1),
+  customerName: z.string().trim().min(2, "Tên người nhận quá ngắn.").max(120),
+  phone: z
+    .string()
+    .trim()
+    .refine(laSoDienThoaiVN, "Số điện thoại chưa đúng."),
+  address: z.string().trim().min(5, "Địa chỉ quá ngắn.").max(500),
+  province: z.string().trim().max(120),
+  note: z.string().trim().max(1000),
+  monCu: z
+    .array(
+      z.object({ id: z.string().min(1), quantity: z.number().int().min(0).max(99) }),
+    )
+    .max(100),
+  monMoi: z
+    .array(
+      z.object({
+        variantId: z.string().min(1),
+        quantity: z.number().int().min(1).max(99),
+      }),
+    )
+    .max(50),
+});
+
+/** Sửa thông tin nhận hàng và các món trong đơn, xem src/lib/sua-don.ts */
+export async function suaDonHang(
+  idDon: string,
+  duLieuTho: unknown,
+): Promise<KetQua> {
+  await batBuocDangNhap();
+
+  const phanTich = SuaDonGui.safeParse(duLieuTho);
+  if (!phanTich.success) {
+    const loi = phanTich.error.issues[0];
+    return {
+      ok: false,
+      loi:
+        loi?.path[0] === "monCu" || loi?.path[0] === "monMoi"
+          ? "Số lượng mỗi món phải từ 1 đến 99."
+          : (loi?.message ?? "Thông tin chưa hợp lệ."),
+    };
+  }
+  const { province, note, ...con } = phanTich.data;
+
+  let kq: { doiKho: boolean; total: number };
+  try {
+    kq = await prisma.$transaction((tx) =>
+      suaDon(tx, idDon, {
+        ...con,
+        province: province || null,
+        note: note || null,
+      }),
+    );
+  } catch (loi) {
+    if (loi instanceof LoiSuaDon) return { ok: false, loi: loi.message };
+    throw loi;
+  }
+
+  revalidatePath("/admin/don-hang");
+  revalidatePath(`/admin/don-hang/${idDon}`);
+  revalidatePath("/admin");
+  if (kq.doiKho) lamMoiSauKhiDoiKho();
+  return {
+    ok: true,
+    thongBao: `Đã lưu. Khách phải trả ${dinhDangTien(kq.total)}.`,
+  };
 }
 
 // =====================================================================

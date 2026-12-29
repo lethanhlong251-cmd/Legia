@@ -193,4 +193,5 @@ export const TEN_LY_DO: Record<string, string> = {
   ORDER: "Khách đặt",
   CANCEL: "Huỷ đơn, hoàn kho",
   REOPEN: "Mở lại đơn",
+  EDIT: "Sửa đơn",
 };
