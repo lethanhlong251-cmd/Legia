@@ -171,7 +171,7 @@ này để website **tự khởi động lại khi VPS khởi động lại**.
 Kiểm tra website đã chạy chưa:
 
 ```bash
-curl -I http://localhost:3000/vi
+curl -I http://localhost:3000/
 ```
 
 Thấy `HTTP/1.1 200 OK` là được.

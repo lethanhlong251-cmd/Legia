@@ -11,6 +11,7 @@ import { NhaCungCapGioHang } from "@/lib/gio-hang";
 import { DauTrang } from "@/components/site/dau-trang";
 import { ChanTrang } from "@/components/site/chan-trang";
 import { NganGioHang } from "@/components/site/ngan-gio-hang";
+import { noiLink } from "@/lib/noi-link";
 
 const baloo = Baloo_2({
   subsets: ["latin", "vietnamese"],
@@ -57,7 +58,7 @@ export async function generateMetadata({
         ]
       : ["sticky rice mold", "xoi mold", "vietnamese sticky rice mold", "Thach Lan"],
     alternates: {
-      canonical: `/${lang}`,
+      canonical: noiLink(lang),
     },
     ...(await thongTinChiaSe({ lang, duongDan: "" })),
     robots: { index: true, follow: true },

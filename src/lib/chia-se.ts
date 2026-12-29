@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { layNoiDung } from "./noi-dung";
+import { noiLink } from "@/lib/noi-link";
 
 /**
  * THÔNG TIN KHI CHIA SẺ LINK (Facebook, Zalo, Messenger)
@@ -34,7 +35,7 @@ export async function thongTinChiaSe({
   anh,
 }: {
   lang: string;
-  /** Phần sau /vi hoặc /en, ví dụ "/gioi-thieu". Trang chủ để "". */
+  /** Phần sau tên miền, ví dụ "/gioi-thieu". Trang chủ để "". */
   duongDan: string;
   /** Tiêu đề riêng của trang. Bỏ trống = tiêu đề chung của shop. */
   tieuDe?: string;
@@ -56,7 +57,7 @@ export async function thongTinChiaSe({
   return {
     openGraph: {
       type: "website",
-      url: `/${ngonNgu}${duongDan}`,
+      url: noiLink(ngonNgu, duongDan),
       locale: ngonNgu === "vi" ? "vi_VN" : "en_US",
       siteName: "Thach Lan",
       title: tieuDeDayDu,

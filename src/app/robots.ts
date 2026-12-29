@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
       // Không để Google lập chỉ mục trang quản trị, giỏ hàng và thanh toán
-      disallow: ["/admin", "/*/gio-hang", "/*/thanh-toan", "/*/dat-hang-thanh-cong"],
+      disallow: ["/admin", "/gio-hang", "/thanh-toan", "/dat-hang-thanh-cong"],
     },
     sitemap: `${GOC}/sitemap.xml`,
   };

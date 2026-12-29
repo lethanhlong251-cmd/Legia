@@ -7,7 +7,7 @@ export type NgonNgu = "vi" | "en";
 export const NGON_NGU_MAC_DINH: NgonNgu = "vi";
 /**
  * Website chỉ còn tiếng Việt (chủ shop chốt 28/12/2026). Địa chỉ /en cũ tự
- * chuyển sang /vi, xem src/proxy.ts. Bản dịch en.ts được giữ lại, không hiện
+ * chuyển sang trang tiếng Việt, xem src/proxy.ts. Bản dịch en.ts được giữ lại, không hiện
  * ra web; muốn mở lại thì thêm "en" vào đây và trả lại nút đổi ngôn ngữ.
  */
 export const CAC_NGON_NGU: NgonNgu[] = ["vi"];

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { layNoiDung } from "@/lib/noi-dung";
 import { prisma } from "@/lib/prisma";
 import { CAC_NGON_NGU } from "@/i18n";
+import { noiLink } from "@/lib/noi-link";
 
 const GOC = process.env.NEXT_PUBLIC_SITE_URL ?? "https://thachlan.com";
 
@@ -29,7 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const ngonNgu of CAC_NGON_NGU) {
     for (const trang of trangTinh) {
       muc.push({
-        url: `${GOC}/${ngonNgu}${trang.duong}`,
+        url: `${GOC}${noiLink(ngonNgu, trang.duong)}`,
         lastModified: new Date(),
         changeFrequency: "weekly",
         priority: trang.uuTien,
@@ -38,7 +39,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     for (const sp of sanPham) {
       muc.push({
-        url: `${GOC}/${ngonNgu}/san-pham/${sp.slug}`,
+        url: `${GOC}${noiLink(ngonNgu, `/san-pham/${sp.slug}`)}`,
         lastModified: sp.updatedAt,
         changeFrequency: "weekly",
         priority: 0.8,

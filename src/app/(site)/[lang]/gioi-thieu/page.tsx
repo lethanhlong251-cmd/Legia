@@ -6,6 +6,7 @@ import { BadgeCheck, PackageCheck, ShieldCheck, Truck } from "lucide-react";
 
 import { laNgonNguHopLe } from "@/i18n";
 import { layChu, layNoiDung } from "@/lib/noi-dung";
+import { noiLink } from "@/lib/noi-link";
 
 export async function generateMetadata({
   params,
@@ -15,7 +16,7 @@ export async function generateMetadata({
   return {
     title: t.dieuHuong.gioiThieu,
     description: t.chanTrang.gioiThieuNgan,
-    alternates: { canonical: `/${lang}/gioi-thieu` },
+    alternates: { canonical: noiLink(lang, "/gioi-thieu") },
     ...(await thongTinChiaSe({
       lang,
       duongDan: "/gioi-thieu",
@@ -100,10 +101,10 @@ export default async function TrangGioiThieu({
         </div>
 
         <div className="mt-12 flex flex-wrap gap-3">
-          <Link href={`/${lang}/san-pham`} className="nut-chinh">
+          <Link href={noiLink(lang, "/san-pham")} className="nut-chinh">
             {t.trangChu.heroNutChinh}
           </Link>
-          <Link href={`/${lang}/lien-he`} className="nut-phu">
+          <Link href={noiLink(lang, "/lien-he")} className="nut-phu">
             {t.dieuHuong.lienHe}
           </Link>
         </div>

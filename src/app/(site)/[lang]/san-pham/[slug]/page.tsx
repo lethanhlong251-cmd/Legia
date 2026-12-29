@@ -24,6 +24,7 @@ import { docBoGhep } from "@/lib/ghep-khuon";
 import { GhepKhuon } from "@/components/site/ghep-khuon";
 import { ChonMua } from "@/components/site/chon-mua";
 import { TheSanPham } from "@/components/site/the-san-pham";
+import { noiLink } from "@/lib/noi-link";
 
 /** Dựng sẵn trang cho mọi sản phẩm để mở nhanh và tốt cho Google */
 export async function generateStaticParams() {
@@ -56,7 +57,7 @@ export async function generateMetadata({
   return {
     title: ten,
     description: moTa,
-    alternates: { canonical: `/${lang}/san-pham/${slug}` },
+    alternates: { canonical: noiLink(lang, `/san-pham/${slug}`) },
     // Chia sẻ trang sản phẩm thì hiện đúng ảnh mẫu khuôn đó.
     // Không có ảnh thì dùng ảnh chung của shop để không bị trống trơn.
     ...(await thongTinChiaSe({
@@ -160,7 +161,7 @@ export default async function TrangChiTietSanPham({
           nút lùi của trình duyệt.
         */}
         <Link
-          href={`/${lang}/san-pham`}
+          href={noiLink(lang, "/san-pham")}
           className="nut-xanh w-full text-base sm:w-auto"
         >
           <ArrowLeft aria-hidden className="h-5 w-5" strokeWidth={2.5} />
@@ -172,11 +173,11 @@ export default async function TrangChiTietSanPham({
           aria-label="Breadcrumb"
           className="mt-5 hidden flex-wrap items-center gap-1.5 text-[13px] text-muc-500 sm:flex"
         >
-          <Link href={`/${lang}`} className="hover:text-son-700">
+          <Link href={noiLink(lang)} className="hover:text-son-700">
             {t.dieuHuong.trangChu}
           </Link>
           <ChevronRight className="h-3.5 w-3.5" />
-          <Link href={`/${lang}/san-pham`} className="hover:text-son-700">
+          <Link href={noiLink(lang, "/san-pham")} className="hover:text-son-700">
             {tenDanhMuc}
           </Link>
           <ChevronRight className="h-3.5 w-3.5" />
@@ -337,7 +338,7 @@ export default async function TrangChiTietSanPham({
         {/* Đọc hết thông tin mà chưa ưng thì có ngay lối xem khuôn khác */}
         <div className="mt-10 text-center">
           <Link
-            href={`/${lang}/san-pham`}
+            href={noiLink(lang, "/san-pham")}
             className="nut-xanh w-full text-base sm:w-auto"
           >
             <ArrowLeft aria-hidden className="h-5 w-5" strokeWidth={2.5} />
@@ -360,7 +361,7 @@ export default async function TrangChiTietSanPham({
             </div>
             <div className="mt-9 text-center">
               <Link
-                href={`/${lang}/san-pham`}
+                href={noiLink(lang, "/san-pham")}
                 className="nut-xanh w-full text-base sm:w-auto"
               >
                 <ArrowLeft aria-hidden className="h-5 w-5" strokeWidth={2.5} />

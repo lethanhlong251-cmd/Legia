@@ -24,6 +24,7 @@ import {
 } from "@/lib/gio-hang";
 import type { BanDich, NgonNgu } from "@/i18n";
 import { SoMonTrongGio } from "./so-mon-trong-gio";
+import { boMaNgonNgu, noiLink } from "@/lib/noi-link";
 
 /**
  * NGĂN GIỎ HÀNG TRƯỢT TỪ BÊN PHẢI
@@ -46,8 +47,8 @@ export function NganGioHang({
   const vi = ngonNgu === "vi";
 
   // Đang đứng sẵn ở trang danh sách thì chỉ đóng ngăn, giữ nguyên chỗ đang xem
-  const duongDan = usePathname();
-  const trangKhuon = `/${ngonNgu}/san-pham`;
+  const duongDan = boMaNgonNgu(usePathname());
+  const trangKhuon = noiLink(ngonNgu, "/san-pham");
   function xemTiep(e: MouseEvent) {
     if (duongDan === trangKhuon) e.preventDefault();
     dongNganGio();
@@ -137,7 +138,7 @@ export function NganGioHang({
               {danhSach.map((mon) => (
                 <li key={mon.variantId} className="flex gap-3.5 py-4">
                   <Link
-                    href={`/${ngonNgu}/san-pham/${mon.productSlug}`}
+                    href={noiLink(ngonNgu, `/san-pham/${mon.productSlug}`)}
                     onClick={dongNganGio}
                     className="relative h-20 w-20 shrink-0 overflow-hidden rounded-md border border-kem-300 bg-kem-200"
                   >
@@ -154,7 +155,7 @@ export function NganGioHang({
 
                   <div className="flex min-w-0 flex-1 flex-col">
                     <Link
-                      href={`/${ngonNgu}/san-pham/${mon.productSlug}`}
+                      href={noiLink(ngonNgu, `/san-pham/${mon.productSlug}`)}
                       onClick={dongNganGio}
                       className="font-display text-[15px] leading-snug text-muc-900 hover:text-son-700"
                     >
@@ -242,7 +243,7 @@ export function NganGioHang({
               </dl>
 
               <Link
-                href={`/${ngonNgu}/thanh-toan`}
+                href={noiLink(ngonNgu, "/thanh-toan")}
                 onClick={dongNganGio}
                 className="nut-chinh mt-4 h-12 w-full"
               >
@@ -267,7 +268,7 @@ export function NganGioHang({
               </Link>
 
               <Link
-                href={`/${ngonNgu}/gio-hang`}
+                href={noiLink(ngonNgu, "/gio-hang")}
                 onClick={dongNganGio}
                 className="mt-3 block text-center text-[13px] font-medium text-muc-600 underline-offset-4 hover:text-son-700 hover:underline"
               >

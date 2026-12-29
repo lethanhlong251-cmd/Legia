@@ -104,8 +104,8 @@ rồi gửi lỗi cho Claude.
 Kiểm tra:
 
 ```bash
-curl -I https://chourmas.online/vi     # phải thấy 301 và Location: https://thachlan.com/vi
-curl -I https://thachlan.com/vi        # phải thấy 200
+curl -I https://chourmas.online/     # phải thấy 301 và Location: https://thachlan.com/
+curl -I https://thachlan.com/        # phải thấy 200
 curl -s https://thachlan.com/sitemap.xml | head -5   # link phải là thachlan.com
 ```
 

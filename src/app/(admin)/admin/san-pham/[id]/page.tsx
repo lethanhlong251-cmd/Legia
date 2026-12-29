@@ -37,7 +37,7 @@ export default async function TrangSuaSanPham({
       hanhDong={
         <>
           <Link
-            href={`/vi/san-pham/${sanPham.slug}`}
+            href={`/san-pham/${sanPham.slug}`}
             target="_blank"
             className="nut-phu !py-2 !text-[13px]"
           >

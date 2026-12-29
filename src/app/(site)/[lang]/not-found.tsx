@@ -17,10 +17,10 @@ export default function KhongTimThay() {
         </span>
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Link href="/vi/san-pham" className="nut-chinh">
+        <Link href="/san-pham" className="nut-chinh">
           Xem bộ sưu tập khuôn
         </Link>
-        <Link href="/vi" className="nut-phu">
+        <Link href="/" className="nut-phu">
           Về trang chủ
         </Link>
       </div>

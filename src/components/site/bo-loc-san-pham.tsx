@@ -5,13 +5,14 @@ import { useTransition } from "react";
 import { ArrowUpDown, X } from "lucide-react";
 
 import type { NgonNgu } from "@/i18n";
+import { noiLink } from "@/lib/noi-link";
 
 /**
  * BỘ LỌC SẢN PHẨM
  * ---------------
  * Lựa chọn được ghi thẳng vào địa chỉ trang, ví dụ:
- *   /vi/san-pham?loai=khuon-xoi
- *   /vi/san-pham?mat=4&co=150g&sap=gia-tang
+ *   /san-pham?loai=khuon-xoi
+ *   /san-pham?mat=4&co=150g&sap=gia-tang
  *
  * Nhờ vậy khách gửi đường dẫn cho bạn bè thì mở ra vẫn đúng bộ lọc đó,
  * và bấm nút quay lại của trình duyệt cũng hoạt động đúng.
@@ -60,7 +61,7 @@ export function BoLocSanPham({
 
     const chuoi = moi.toString();
     batDauDoi(() => {
-      router.replace(`/${ngonNgu}/san-pham${chuoi ? `?${chuoi}` : ""}`, {
+      router.replace(noiLink(ngonNgu, `/san-pham${chuoi ? `?${chuoi}` : ""}`), {
         scroll: false,
       });
     });
@@ -68,7 +69,7 @@ export function BoLocSanPham({
 
   function xoaHetLoc() {
     batDauDoi(() => {
-      router.replace(`/${ngonNgu}/san-pham`, { scroll: false });
+      router.replace(noiLink(ngonNgu, "/san-pham"), { scroll: false });
     });
   }
 

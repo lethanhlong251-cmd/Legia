@@ -8,6 +8,7 @@ import { dinhDangSdt } from "@/lib/dinh-dang";
 import { laNgonNguHopLe } from "@/i18n";
 import { layChu, layNoiDung } from "@/lib/noi-dung";
 import { layCaiDat } from "@/lib/du-lieu";
+import { noiLink } from "@/lib/noi-link";
 
 export async function generateMetadata({
   params,
@@ -16,7 +17,7 @@ export async function generateMetadata({
   const t = await layChu(lang);
   return {
     title: t.dieuHuong.lienHe,
-    alternates: { canonical: `/${lang}/lien-he` },
+    alternates: { canonical: noiLink(lang, "/lien-he") },
     ...(await thongTinChiaSe({
       lang,
       duongDan: "/lien-he",

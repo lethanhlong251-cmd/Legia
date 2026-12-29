@@ -6,6 +6,7 @@ import { theoNgonNgu, type BanDich, type NgonNgu } from "@/i18n";
 import type { SanPhamTrongDanhSach } from "@/lib/du-lieu";
 import { docBoGhep } from "@/lib/ghep-khuon";
 import { NutThemNhanh } from "./nut-them-nhanh";
+import { noiLink } from "@/lib/noi-link";
 
 export function TheSanPham({
   sanPham,
@@ -49,7 +50,7 @@ export function TheSanPham({
   const giamGia = phanTramGiam(giaThapNhat, bienTheReNhat?.comparePrice);
   const nhieuCo = boGhep !== null || new Set(giaCacCo).size > 1;
 
-  const duongDan = `/${ngonNgu}/san-pham/${sanPham.slug}`;
+  const duongDan = noiLink(ngonNgu, `/san-pham/${sanPham.slug}`);
 
   return (
     // Thẻ là một khối bình thường, KHÔNG phải thẻ liên kết, vì bên trong có

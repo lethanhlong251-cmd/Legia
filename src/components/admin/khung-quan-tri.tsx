@@ -72,7 +72,7 @@ export async function KhungQuanTri({
 
         <div className="mt-auto hidden border-t border-kem-500/15 p-3 lg:block">
           <Link
-            href="/vi"
+            href="/"
             target="_blank"
             className="flex items-center gap-2.5 rounded-md px-3 py-2.5 text-sm font-medium text-kem-400 transition-colors hover:bg-muc-800 hover:text-kem-100"
           >

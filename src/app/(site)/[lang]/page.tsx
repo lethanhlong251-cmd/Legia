@@ -7,6 +7,7 @@ import { layChu, layNoiDung } from "@/lib/noi-dung";
 import { laySanPham } from "@/lib/du-lieu";
 import { KHOA_ANH_MO_DAU, KHOA_MAU_MO_DAU } from "@/lib/noi-dung-web";
 import { TheSanPham } from "@/components/site/the-san-pham";
+import { noiLink } from "@/lib/noi-link";
 
 /**
  * TRANG CHỦ — khuôn xôi.
@@ -54,7 +55,7 @@ export default async function TrangChu({ params }: PageProps<"/[lang]">) {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                href={`/${lang}/san-pham`}
+                href={noiLink(lang, "/san-pham")}
                 className="nut-dong min-h-14 w-full px-10 text-lg sm:w-auto"
               >
                 {t.trangChu.heroNutChinh}
@@ -64,7 +65,7 @@ export default async function TrangChu({ params }: PageProps<"/[lang]">) {
 
           {anhMoDau && (
             <Link
-              href={`/${lang}/san-pham`}
+              href={noiLink(lang, "/san-pham")}
               aria-label={t.trangChu.heroNutChinh}
               className="relative block aspect-square lg:aspect-auto lg:min-h-[640px]"
             >
@@ -112,7 +113,7 @@ export default async function TrangChu({ params }: PageProps<"/[lang]">) {
           </div>
           <div className="mt-12 text-center">
             <Link
-              href={`/${lang}/san-pham`}
+              href={noiLink(lang, "/san-pham")}
               className="nut-xanh min-h-14 w-full px-10 text-lg sm:w-auto"
             >
               {t.trangChu.tatCaSanPham}

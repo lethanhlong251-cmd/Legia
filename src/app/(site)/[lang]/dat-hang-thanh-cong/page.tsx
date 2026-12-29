@@ -6,6 +6,7 @@ import { CheckCircle2, MessageCircle } from "lucide-react";
 import { laNgonNguHopLe } from "@/i18n";
 import { layChu, layNoiDung } from "@/lib/noi-dung";
 import { BieuTuong } from "@/components/logo";
+import { noiLink } from "@/lib/noi-link";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -62,10 +63,10 @@ export default async function TrangDatHangThanhCong({
       )}
 
       <div className="mt-9 flex flex-wrap justify-center gap-3">
-        <Link href={`/${lang}/san-pham`} className="nut-chinh">
+        <Link href={noiLink(lang, "/san-pham")} className="nut-chinh">
           {t.thanhCong.xemThemSanPham}
         </Link>
-        <Link href={`/${lang}`} className="nut-phu">
+        <Link href={noiLink(lang)} className="nut-phu">
           {t.thanhCong.veTrangChu}
         </Link>
       </div>

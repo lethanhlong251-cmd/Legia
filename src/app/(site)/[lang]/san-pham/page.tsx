@@ -10,6 +10,7 @@ import { layChu } from "@/lib/noi-dung";
 import { demTheoBoLoc, laySanPham, type BoLoc } from "@/lib/du-lieu";
 import { TheSanPham } from "@/components/site/the-san-pham";
 import { BoLocSanPham } from "@/components/site/bo-loc-san-pham";
+import { noiLink } from "@/lib/noi-link";
 
 export async function generateMetadata({
   params,
@@ -19,7 +20,7 @@ export async function generateMetadata({
   return {
     title: t.sanPham.tieuDeTrang,
     description: t.sanPham.moTaTrang,
-    alternates: { canonical: `/${lang}/san-pham` },
+    alternates: { canonical: noiLink(lang, "/san-pham") },
     ...(await thongTinChiaSe({
       lang,
       duongDan: "/san-pham",
@@ -106,7 +107,7 @@ export default async function TrangDanhSachSanPham({
                 ? "Bạn thử bỏ bớt một điều kiện để xem thêm mẫu khác."
                 : "Try removing a filter to see more designs."}
             </p>
-            <Link href={`/${lang}/san-pham`} className="nut-chinh mt-7">
+            <Link href={noiLink(lang, "/san-pham")} className="nut-chinh mt-7">
               {vi ? "Xem tất cả mẫu khuôn" : "See every mold"}
             </Link>
           </div>

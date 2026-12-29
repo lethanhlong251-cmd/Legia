@@ -1,12 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { CAC_NGON_NGU, NGON_NGU_MAC_DINH } from "@/i18n";
+import { NGON_NGU_MAC_DINH } from "@/i18n";
 import { laQuanTriVien, trangTamDong, webDangTamDong } from "@/lib/tam-dong";
 
 /**
- * Tự động thêm mã ngôn ngữ vào đường dẫn.
- *   /               →  /vi
- *   /san-pham       →  /vi/san-pham
- *   /en/san-pham    →  /vi/san-pham (web đã bỏ tiếng Anh)
+ * Địa chỉ trên web không có mã ngôn ngữ (chủ shop chốt 29/12/2026).
+ *   /san-pham       →  giữ nguyên, bên trong lấy trang /vi/san-pham
+ *   /vi/san-pham    →  chuyển hẳn sang /san-pham (link cũ)
+ *   /en/san-pham    →  chuyển hẳn sang /san-pham (web đã bỏ tiếng Anh)
  *
  * Đây là shop Việt Nam nên website chỉ có tiếng Việt.
  *
@@ -25,22 +25,19 @@ export async function proxy(request: NextRequest) {
     return trangTamDong(false);
   }
 
-  // Bản tiếng Anh đã bỏ: link cũ chuyển hẳn sang trang tiếng Việt tương ứng,
-  // để khách và Google không gặp trang lỗi
-  if (pathname === "/en" || pathname.startsWith("/en/")) {
+  // Link cũ có /vi hoặc /en: chuyển hẳn sang địa chỉ mới, để khách và Google
+  // không gặp trang lỗi. Gộp dấu / thừa để không thành link ra web khác.
+  const linkCu = pathname.match(/^\/(?:vi|en)(\/.*)?$/);
+  if (linkCu) {
     const url = request.nextUrl.clone();
-    url.pathname = `/vi${pathname.slice(3)}`;
+    url.pathname = (linkCu[1] ?? "/").replace(/^\/+/, "/");
     return NextResponse.redirect(url, 308);
   }
 
-  const daCoNgonNgu = CAC_NGON_NGU.some(
-    (ng) => pathname === `/${ng}` || pathname.startsWith(`/${ng}/`),
-  );
-  if (daCoNgonNgu) return NextResponse.next();
-
-  const urlMoi = request.nextUrl.clone();
-  urlMoi.pathname = `/${NGON_NGU_MAC_DINH}${pathname === "/" ? "" : pathname}`;
-  return NextResponse.redirect(urlMoi);
+  // Nối ngầm vào thư mục [lang], địa chỉ khách thấy không đổi
+  const urlTrong = request.nextUrl.clone();
+  urlTrong.pathname = `/${NGON_NGU_MAC_DINH}${pathname === "/" ? "" : pathname}`;
+  return NextResponse.rewrite(urlTrong);
 }
 
 export const config = {

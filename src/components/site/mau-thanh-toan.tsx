@@ -11,6 +11,7 @@ import { dinhDangTien, laSoDienThoaiVN } from "@/lib/dinh-dang";
 import { hienPhiShip } from "@/lib/phi-ship";
 import { useGioHang } from "@/lib/gio-hang";
 import type { BanDich, NgonNgu } from "@/i18n";
+import { noiLink } from "@/lib/noi-link";
 
 export function MauThanhToan({
   ngonNgu,
@@ -34,7 +35,7 @@ export function MauThanhToan({
       <div className="flex flex-col items-center py-20 text-center">
         <h2 className="font-display text-2xl text-muc-900">{t.gioHang.trong}</h2>
         <p className="mt-2 text-base text-muc-500">{t.gioHang.trongMoTa}</p>
-        <Link href={`/${ngonNgu}/san-pham`} className="nut-xanh mt-7">
+        <Link href={noiLink(ngonNgu, "/san-pham")} className="nut-xanh mt-7">
           {t.gioHang.tiepTucMua}
         </Link>
       </div>
@@ -73,7 +74,7 @@ export function MauThanhToan({
 
       if (ketQua.thanhCong) {
         xoaHet();
-        router.push(`/${ngonNgu}/dat-hang-thanh-cong?ma=${ketQua.maDon}`);
+        router.push(noiLink(ngonNgu, `/dat-hang-thanh-cong?ma=${ketQua.maDon}`));
       } else {
         setLoi(ketQua.loi);
       }
@@ -90,7 +91,7 @@ export function MauThanhToan({
         {/* Điện thoại: phần tóm tắt đơn nằm tít bên dưới nên đặt thêm nút ở đầu */}
         <div className="mb-5 lg:hidden">
           <Link
-            href={`/${ngonNgu}/san-pham`}
+            href={noiLink(ngonNgu, "/san-pham")}
             className="nut-xanh min-h-14 w-full text-lg"
           >
             <ArrowLeft aria-hidden className="h-5 w-5" strokeWidth={2.5} />
@@ -291,7 +292,7 @@ export function MauThanhToan({
 
           {/* Muốn mua thêm thì quay lại chọn, hàng trong giỏ vẫn còn nguyên */}
           <Link
-            href={`/${ngonNgu}/san-pham`}
+            href={noiLink(ngonNgu, "/san-pham")}
             className="nut-xanh mt-3 min-h-14 w-full text-lg"
           >
             <ArrowLeft aria-hidden className="h-5 w-5" strokeWidth={2.5} />

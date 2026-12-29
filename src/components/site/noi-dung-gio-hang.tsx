@@ -9,6 +9,7 @@ import { hienPhiShip } from "@/lib/phi-ship";
 import { useGioHang, voDaDuMat } from "@/lib/gio-hang";
 import type { BanDich, NgonNgu } from "@/i18n";
 import { SoMonTrongGio } from "./so-mon-trong-gio";
+import { noiLink } from "@/lib/noi-link";
 
 export function NoiDungGioHang({
   ngonNgu,
@@ -36,7 +37,7 @@ export function NoiDungGioHang({
         <p className="mt-2 max-w-sm text-sm text-muc-500">
           {t.gioHang.trongMoTa}
         </p>
-        <Link href={`/${ngonNgu}/san-pham`} className="nut-xanh mt-7">
+        <Link href={noiLink(ngonNgu, "/san-pham")} className="nut-xanh mt-7">
           {t.gioHang.tiepTucMua}
         </Link>
       </div>
@@ -52,7 +53,7 @@ export function NoiDungGioHang({
         {danhSach.map((mon) => (
           <li key={mon.variantId} className="flex gap-4 p-4">
             <Link
-              href={`/${ngonNgu}/san-pham/${mon.productSlug}`}
+              href={noiLink(ngonNgu, `/san-pham/${mon.productSlug}`)}
               className="relative h-24 w-24 shrink-0 overflow-hidden rounded-md border border-kem-300 bg-kem-200"
             >
               {mon.imageUrl && (
@@ -68,7 +69,7 @@ export function NoiDungGioHang({
 
             <div className="flex min-w-0 flex-1 flex-col">
               <Link
-                href={`/${ngonNgu}/san-pham/${mon.productSlug}`}
+                href={noiLink(ngonNgu, `/san-pham/${mon.productSlug}`)}
                 className="font-display text-[17px] leading-snug text-muc-900 hover:text-son-700"
               >
                 {mon.productName}
@@ -153,14 +154,14 @@ export function NoiDungGioHang({
           </dl>
 
           <Link
-            href={`/${ngonNgu}/thanh-toan`}
+            href={noiLink(ngonNgu, "/thanh-toan")}
             className="nut-chinh mt-6 w-full"
           >
             {t.gioHang.datHang}
           </Link>
 
           <Link
-            href={`/${ngonNgu}/san-pham`}
+            href={noiLink(ngonNgu, "/san-pham")}
             className="nut-xanh mt-3 w-full"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -182,7 +183,7 @@ export function NoiDungGioHang({
           </p>
         </div>
         <Link
-          href={`/${ngonNgu}/thanh-toan`}
+          href={noiLink(ngonNgu, "/thanh-toan")}
           className="nut-chinh h-12 shrink-0 px-6"
         >
           {t.gioHang.datHang}

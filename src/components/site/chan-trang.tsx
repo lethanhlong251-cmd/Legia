@@ -5,6 +5,7 @@ import { dinhDangSdt } from "@/lib/dinh-dang";
 import { Logo } from "@/components/logo";
 import type { BanDich, NgonNgu } from "@/i18n";
 import type { CaiDat } from "@/lib/du-lieu";
+import { noiLink } from "@/lib/noi-link";
 
 export function ChanTrang({
   ngonNgu,
@@ -17,7 +18,7 @@ export function ChanTrang({
   caiDat: CaiDat;
   hienHuongDan: boolean;
 }) {
-  const g = (dich: string) => `/${ngonNgu}${dich}`;
+  const g = (dich: string) => noiLink(ngonNgu, dich);
 
   const cotLienKet = [
     {

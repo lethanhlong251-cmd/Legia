@@ -10,6 +10,7 @@ import {
   CAC_BUOC_DONG_XOI,
   VIDEO_DONG_XOI,
 } from "@/lib/cac-buoc-dong-xoi";
+import { noiLink } from "@/lib/noi-link";
 
 export async function generateMetadata({
   params,
@@ -19,7 +20,7 @@ export async function generateMetadata({
   return {
     title: t.huongDan.tieuDe,
     description: t.huongDan.moTa,
-    alternates: { canonical: `/${lang}/huong-dan` },
+    alternates: { canonical: noiLink(lang, "/huong-dan") },
     ...(await thongTinChiaSe({
       lang,
       duongDan: "/huong-dan",
@@ -63,7 +64,7 @@ export default async function TrangHuongDan({
   const { lang } = await params;
   if (!laNgonNguHopLe(lang)) notFound();
   // Đang tạm ẩn: ai mở link cũ thì đưa về trang khuôn xôi
-  if (!(await layNoiDung()).bat("hienHuongDan")) redirect(`/${lang}/san-pham`);
+  if (!(await layNoiDung()).bat("hienHuongDan")) redirect(noiLink(lang, "/san-pham"));
 
   const t = await layChu(lang);
   return (

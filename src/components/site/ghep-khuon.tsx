@@ -10,6 +10,7 @@ import { theoNgonNgu, type BanDich, type NgonNgu } from "@/i18n";
 import { ChanBang } from "./chan-bang";
 import { DongChon } from "./dong-chon";
 import { VungCuon } from "./vung-cuon";
+import { noiLink } from "@/lib/noi-link";
 
 /** Mặt được chọn sẵn khi mở một cỡ: mặt đầu tiên còn hàng */
 const matMacDinh = (c: CoKhuon) => {
@@ -271,7 +272,7 @@ export function GhepKhuon({
             type="button"
             disabled={!datDuoc}
             onClick={() => {
-              if (themCaBo(false)) router.push(`/${ngonNgu}/thanh-toan`);
+              if (themCaBo(false)) router.push(noiLink(ngonNgu, "/thanh-toan"));
             }}
             className="nut-chinh"
           >

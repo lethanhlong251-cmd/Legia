@@ -122,7 +122,7 @@ PID_WEB=$!
 echo -n "  Chờ website khởi động"
 SAN_SANG=0
 for _ in $(seq 1 90); do
-  if curl -fsS -o /dev/null "http://localhost:$CONG/vi" 2>/dev/null; then
+  if curl -fsS -o /dev/null "http://localhost:$CONG/" 2>/dev/null; then
     SAN_SANG=1
     break
   fi
@@ -191,7 +191,7 @@ echo "════════════════════════�
 echo ""
 echo "  ✓ XONG! Gửi link này cho ai cũng xem được:"
 echo ""
-echo "    $DIA_CHI/vi"
+echo "    $DIA_CHI/"
 echo ""
 echo "  Trang quản trị:"
 echo "    $DIA_CHI/admin"

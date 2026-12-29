@@ -16,7 +16,7 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     short_name: "Thach Lan",
     description:
       chu("seo.moTa"),
-    start_url: "/vi",
+    start_url: "/",
     display: "standalone",
     background_color: "#FBFCF9",
     theme_color: "#0F3324",

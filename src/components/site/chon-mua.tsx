@@ -11,6 +11,7 @@ import { useGioHang } from "@/lib/gio-hang";
 import { theoNgonNgu, type BanDich, type NgonNgu } from "@/i18n";
 import { DongChon } from "./dong-chon";
 import { XemAnhLon } from "./xem-anh-lon";
+import { noiLink } from "@/lib/noi-link";
 
 type BienThe = {
   id: string;
@@ -126,7 +127,7 @@ export function ChonMua({
 
   function muaNgay() {
     // Không bật ngăn giỏ hàng vì đang chuyển thẳng sang trang thanh toán
-    if (themCacMon(false)) router.push(`/${ngonNgu}/thanh-toan`);
+    if (themCacMon(false)) router.push(noiLink(ngonNgu, "/thanh-toan"));
   }
 
   return (

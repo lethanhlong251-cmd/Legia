@@ -9,6 +9,7 @@ import { Logo } from "@/components/logo";
 import { dinhDangSdt } from "@/lib/dinh-dang";
 import { useGioHang } from "@/lib/gio-hang";
 import type { BanDich, NgonNgu } from "@/i18n";
+import { boMaNgonNgu, noiLink } from "@/lib/noi-link";
 
 export function DauTrang({
   ngonNgu,
@@ -24,9 +25,9 @@ export function DauTrang({
 }) {
   const [moMenu, setMoMenu] = useState(false);
   const { soMon, daNapXong } = useGioHang();
-  const duongDan = usePathname();
+  const duongDan = boMaNgonNgu(usePathname());
 
-  const g = (dich: string) => `/${ngonNgu}${dich}`;
+  const g = (dich: string) => noiLink(ngonNgu, dich);
 
   const menu = [
     { nhan: t.dieuHuong.trangChu, dich: g("") },
@@ -58,7 +59,7 @@ export function DauTrang({
             {menu.map((m) => {
               const dangO =
                 m.dich === g("")
-                  ? duongDan === g("") || duongDan === `${g("")}/`
+                  ? duongDan === g("")
                   : duongDan.startsWith(m.dich);
               return (
                 <Link

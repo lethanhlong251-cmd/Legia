@@ -9,6 +9,7 @@ import {
   chuRaChinhSach,
   type MaChinhSach,
 } from "@/noi-dung/chinh-sach";
+import { noiLink } from "@/lib/noi-link";
 
 export async function generateStaticParams() {
   return Object.keys(CHINH_SACH).flatMap((slug) =>
@@ -24,7 +25,7 @@ export async function generateMetadata({
   if (!trang) return { title: "404" };
   return {
     title: trang[lang as NgonNgu].tieuDe,
-    alternates: { canonical: `/${lang}/chinh-sach/${slug}` },
+    alternates: { canonical: noiLink(lang, `/chinh-sach/${slug}`) },
     ...(await thongTinChiaSe({
       lang,
       duongDan: `/chinh-sach/${slug}`,

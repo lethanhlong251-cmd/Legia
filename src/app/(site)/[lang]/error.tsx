@@ -47,7 +47,7 @@ export default function TrangLoi({
           <RotateCw className="h-4 w-4" />
           Thử lại
         </button>
-        <Link href="/vi" className="nut-phu">
+        <Link href="/" className="nut-phu">
           Về trang chủ
         </Link>
       </div>
