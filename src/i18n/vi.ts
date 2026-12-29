@@ -160,7 +160,7 @@ export const vi = {
 
   huongDan: {
     tieuDe: "Cách đóng xôi bằng khuôn",
-    moTa: "Chọn khuôn, đóng xôi rõ nét và giữ khuôn dùng được lâu",
+    moTa: "Video và 8 bước đóng xôi rõ nét, kèm cách giữ khuôn dùng được lâu",
   },
 } as const;
 

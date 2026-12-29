@@ -12,14 +12,13 @@ import { TheSanPham } from "@/components/site/the-san-pham";
  * TRANG CHỦ — khuôn xôi.
  * Chỉ giới thiệu hình ảnh và dẫn khách vào xem khuôn, không đặt nút thêm vào
  * giỏ hay chọn vỏ, chọn mặt ở đây để khỏi rối. Chọn mua ở trang từng khuôn.
- * Mở đầu → các mẫu → cách đóng xôi (đang tạm ẩn, bật ở /admin → Nội dung web).
+ * Mở đầu → các mẫu. Cách đóng xôi có trang riêng: /huong-dan.
  */
 export default async function TrangChu({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!laNgonNguHopLe(lang)) notFound();
 
   const t = await layChu(lang);
-  const vi = lang === "vi";
   const tatCa = await laySanPham();
 
   // Ảnh lớn đầu trang: ảnh tự tải lên, không có thì lấy ảnh chính của mẫu được
@@ -36,21 +35,6 @@ export default async function TrangChu({ params }: PageProps<"/[lang]">) {
     t.camKet.dongGiaShip,
     t.camKet.kiemTraHang,
   ];
-
-  // Bốn bước đóng xôi. Muốn sửa cách làm: sửa ngay tại đây.
-  const cacBuoc = vi
-    ? [
-        ["Chuẩn bị khuôn", "Khuôn sạch và khô, quét một lớp dầu ăn thật mỏng vào mặt hoa văn."],
-        ["Lên màu hoa văn", "Miết đậu xanh hoặc xôi khác màu vào các nét chìm để hoa văn nổi rõ."],
-        ["Cho xôi vào", "Dùng xôi còn ấm, dàn đều rồi ấn chặt tay, nhất là sát mép."],
-        ["Lấy xôi ra", "Ấn đều tay, nhấc khuôn thẳng lên. Xôi giữ nguyên hình trên đĩa."],
-      ]
-    : [
-        ["Prepare the mold", "Start clean and dry, then brush a very thin film of oil over the pattern."],
-        ["Color the pattern", "Press mung bean paste or rice of another color into the grooves."],
-        ["Fill with rice", "Use warm sticky rice, spread it evenly and press firmly, especially at the edge."],
-        ["Release", "Press evenly and lift the mold straight up. The rice keeps its shape on the plate."],
-      ];
 
   return (
     <>
@@ -136,39 +120,6 @@ export default async function TrangChu({ params }: PageProps<"/[lang]">) {
           </div>
         </div>
       </section>
-
-      {/* ============ CÁCH ĐÓNG XÔI ============ */}
-      {noiDung.bat("hienHuongDan") && (
-      <section className="bg-la-900 text-white">
-        <div className="khung py-16 sm:py-24">
-          <h2 className="text-4xl text-white sm:text-5xl">
-            {vi ? "Đóng một đĩa xôi" : "Pressing a plate of xôi"}
-          </h2>
-          <ol className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-            {cacBuoc.map(([ten, moTa], i) => (
-              <li key={ten}>
-                <span
-                  aria-hidden
-                  className="vien-mui flex h-14 w-14 items-center justify-center bg-dong-400 font-display text-2xl font-bold text-la-900"
-                >
-                  {i + 1}
-                </span>
-                <h3 className="mt-4 text-2xl text-white">{ten}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-la-100">
-                  {moTa}
-                </p>
-              </li>
-            ))}
-          </ol>
-          <Link
-            href={`/${lang}/huong-dan`}
-            className="mt-10 inline-block border-b-2 border-dong-400 pb-0.5 text-[15px] font-semibold text-white"
-          >
-            {vi ? "Xem hướng dẫn đầy đủ" : "Read the full guide"}
-          </Link>
-        </div>
-      </section>
-      )}
     </>
   );
 }

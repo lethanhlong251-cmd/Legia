@@ -273,7 +273,8 @@ Các việc sau phải sửa trong code, không làm được trong admin:
 
 | Việc | File cần sửa |
 |---|---|
-| Sửa nội dung trang Hướng dẫn dùng khuôn | `src/app/(site)/[lang]/huong-dan/page.tsx` |
+| Sửa các bước đóng xôi có ảnh (trang Hướng dẫn) | `src/lib/cac-buoc-dong-xoi.ts` |
+| Sửa mẹo, giữ khuôn ở trang Hướng dẫn | `src/app/(site)/[lang]/huong-dan/page.tsx` |
 | Sửa những chữ không có trong mục Nội dung web | `src/i18n/vi.ts` |
 | Đổi màu sắc toàn website | `src/app/globals.css`, khối `@theme` |
 | Gắn Google Analytics / Facebook Pixel | `src/app/(site)/[lang]/layout.tsx` |
