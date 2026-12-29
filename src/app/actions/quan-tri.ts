@@ -15,7 +15,7 @@ import { batBuocDangNhap, taoPhienDangNhap, xoaPhienDangNhap } from "@/lib/xac-t
 import { taoAnhMo } from "@/lib/anh-mo";
 import { dongBoKhoKhiDoiTrangThai, LoiKho } from "@/lib/ton-kho";
 import { LoiSuaDon, suaDon } from "@/lib/sua-don";
-import { dungMatKhauXoaDon } from "@/lib/mat-khau-xoa-don";
+import { dungMatKhauXoaDon, luuMatKhauXoaDon } from "@/lib/mat-khau-xoa-don";
 import { KHOA_TAM_DONG } from "@/lib/tam-dong";
 import {
   CAC_NHOM,
@@ -109,6 +109,45 @@ export async function doiMatKhau(
   });
 
   return { ok: true, thongBao: "Đã đổi mật khẩu." };
+}
+
+/**
+ * Đổi mật khẩu xoá đơn. Hỏi mật khẩu đăng nhập chứ không hỏi mật khẩu xoá đơn
+ * cũ, để quên mật khẩu xoá đơn vẫn tự đặt lại được.
+ */
+export async function doiMatKhauXoaDon(
+  _truocDo: KetQua | null,
+  formData: FormData,
+): Promise<KetQua> {
+  const nguoiDung = await batBuocDangNhap();
+
+  const matKhauDangNhap = String(formData.get("matKhauDangNhap") ?? "");
+  const matKhauMoi = String(formData.get("matKhauMoi") ?? "");
+  const nhapLai = String(formData.get("nhapLai") ?? "");
+
+  if (matKhauMoi.length < 6) {
+    return { ok: false, loi: "Mật khẩu xoá đơn phải dài ít nhất 6 ký tự." };
+  }
+  // bcrypt chỉ xét 72 byte đầu, dài hơn thì phần sau gõ sai vẫn được nhận
+  if (Buffer.byteLength(matKhauMoi) > 72) {
+    return { ok: false, loi: "Mật khẩu xoá đơn quá dài." };
+  }
+  if (matKhauMoi !== nhapLai) {
+    return { ok: false, loi: "Hai lần nhập mật khẩu xoá đơn không khớp nhau." };
+  }
+
+  const taiKhoan = await prisma.adminUser.findUnique({
+    where: { id: nguoiDung.id },
+  });
+  if (
+    !taiKhoan ||
+    !(await bcrypt.compare(matKhauDangNhap, taiKhoan.passwordHash))
+  ) {
+    return { ok: false, loi: "Mật khẩu đăng nhập không đúng." };
+  }
+
+  await luuMatKhauXoaDon(matKhauMoi);
+  return { ok: true, thongBao: "Đã đổi mật khẩu xoá đơn." };
 }
 
 // =====================================================================

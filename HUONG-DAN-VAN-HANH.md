@@ -253,7 +253,11 @@ Trang **Cài đặt** trong admin có hướng dẫn chi tiết kèm mẫu file.
 **Cách thường:** vào **Cài đặt** → mục **Đổi mật khẩu**, nhập mật khẩu cũ và
 mật khẩu mới.
 
-**Nếu quên mật khẩu:** cần người có quyền vào máy chủ chạy lệnh:
+**Mật khẩu xoá đơn:** vào **Cài đặt** → mục **Đổi mật khẩu xoá đơn**, nhập mật
+khẩu đăng nhập rồi đặt mật khẩu xoá đơn mới. Quên mật khẩu xoá đơn cũ cũng đặt
+lại được ở đây.
+
+**Nếu quên mật khẩu đăng nhập:** cần người có quyền vào máy chủ chạy lệnh:
 
 ```bash
 npm run doi-mat-khau

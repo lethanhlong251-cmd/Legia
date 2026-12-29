@@ -4,6 +4,7 @@ import { KhungQuanTri } from "@/components/admin/khung-quan-tri";
 import { MauCaiDat } from "@/components/admin/mau-cai-dat";
 import { MauCaiDatSPX } from "@/components/admin/mau-cai-dat-spx";
 import { MauDoiMatKhau } from "@/components/admin/mau-doi-mat-khau";
+import { MauDoiMatKhauXoaDon } from "@/components/admin/mau-doi-mat-khau-xoa-don";
 import { MauTamDongWeb } from "@/components/admin/mau-tam-dong-web";
 
 export const dynamic = "force-dynamic";
@@ -33,6 +34,8 @@ export default async function TrangCaiDat() {
           <MauCaiDatSPX banDau={caiDat} />
 
           <MauDoiMatKhau />
+
+          <MauDoiMatKhauXoaDon />
 
           <section className="rounded-lg border border-kem-300 bg-white p-6">
             <h2 className="font-display text-lg text-muc-900">
