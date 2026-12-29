@@ -8,6 +8,7 @@ import {
   docThamSoLoc,
   duongDanLoc,
   taoDieuKienLoc,
+  xepDon,
 } from "@/lib/loc-don-hang";
 import { KhungQuanTri } from "@/components/admin/khung-quan-tri";
 import { TEN_TRANG_THAI } from "@/components/admin/nhan-trang-thai";
@@ -16,7 +17,7 @@ import { ThanhLocDon } from "@/components/admin/thanh-loc-don";
 
 export const dynamic = "force-dynamic";
 
-/** Lấy nhiều nhất chừng này đơn một lần, đơn cũ hơn thì lọc theo ngày để xem */
+/** Hiện nhiều nhất chừng này đơn một lần, muốn xem thêm thì lọc hẹp lại */
 const TOI_DA = 200;
 
 export default async function TrangDanhSachDon({
@@ -25,12 +26,20 @@ export default async function TrangDanhSachDon({
   const nguoiDung = await batBuocDangNhap();
   const loc = docThamSoLoc(await searchParams);
 
-  const [danhSach, demTheoTrangThai] = await Promise.all([
+  const [tatCaKhop, demTheoTrangThai] = await Promise.all([
     prisma.order.findMany({
       where: taoDieuKienLoc(loc),
-      orderBy: { createdAt: "desc" },
-      take: TOI_DA,
-      include: { _count: { select: { items: true } } },
+      select: {
+        id: true,
+        code: true,
+        customerName: true,
+        phone: true,
+        address: true,
+        createdAt: true,
+        total: true,
+        status: true,
+        _count: { select: { items: true } },
+      },
     }),
     // Đếm trong phạm vi ngày và từ khoá đang lọc, để con số trên các thẻ
     // khớp với những gì đang xem
@@ -40,6 +49,10 @@ export default async function TrangDanhSachDon({
       _count: true,
     }),
   ]);
+
+  // Xếp hết rồi mới cắt, để "tổng tiền cao nhất" là cao nhất thật chứ không
+  // phải cao nhất trong 200 đơn gần đây
+  const danhSach = xepDon(tatCaKhop, loc).slice(0, TOI_DA);
 
   const soLuong = Object.fromEntries(
     demTheoTrangThai.map((d) => [d.status, d._count]),
@@ -104,10 +117,10 @@ export default async function TrangDanhSachDon({
             loc={loc}
           />
 
-          {danhSach.length === TOI_DA && (
+          {tatCaKhop.length > TOI_DA && (
             <p className="mt-3 text-center text-[13px] text-muc-500">
-              Đang hiện {TOI_DA} đơn mới nhất khớp bộ lọc. Muốn xem đơn cũ hơn
-              thì chọn khoảng ngày cụ thể.
+              Đang hiện {TOI_DA} đơn đầu trong {tatCaKhop.length} đơn khớp bộ
+              lọc. Muốn xem các đơn còn lại thì chọn khoảng ngày cụ thể.
             </p>
           )}
         </>

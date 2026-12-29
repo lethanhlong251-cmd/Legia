@@ -61,6 +61,9 @@ Ba thứ trên cộng dồn với nhau, ví dụ: đơn **Chờ xác nhận** tr
 Bấm **Xoá lọc** để về danh sách đầy đủ. Địa chỉ trang có lưu bộ lọc nên lưu lại
 link là lần sau mở ra đúng chỗ đó.
 
+**Sắp xếp:** bấm vào tiêu đề cột **Mã đơn**, **Khách hàng**, **Thời gian**,
+**Tổng tiền** hoặc **Trạng thái**. Bấm lần nữa để đảo chiều.
+
 > Nút **Xuất file SPX** bám theo bộ lọc: đang lọc gì thì file lấy đúng chừng
 > ấy đơn.
 
@@ -74,6 +77,11 @@ cho bên vận chuyển — chọn hết rồi đánh dấu **Đang giao** một
 
 > Chọn **Đã huỷ** thì hệ thống hỏi lại một lần cho chắc, vì huỷ nhầm thì phải
 > vào từng đơn sửa lại.
+
+**Xoá đơn:** chỉ xoá được đơn **Đã huỷ**. Bấm **Xoá đơn** dưới ô trạng thái,
+hoặc đánh dấu nhiều đơn rồi bấm **Xoá … đơn đã huỷ** phía trên bảng. Hệ thống
+hiện danh sách đơn sắp xoá và hỏi mật khẩu xoá đơn. Xoá rồi là **mất hẳn, không
+lấy lại được**, nên chỉ xoá đơn thử, đơn trùng, đơn rác.
 
 **Ý nghĩa các trạng thái:**
 

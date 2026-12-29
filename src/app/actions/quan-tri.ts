@@ -15,6 +15,7 @@ import { batBuocDangNhap, taoPhienDangNhap, xoaPhienDangNhap } from "@/lib/xac-t
 import { taoAnhMo } from "@/lib/anh-mo";
 import { dongBoKhoKhiDoiTrangThai, LoiKho } from "@/lib/ton-kho";
 import { LoiSuaDon, suaDon } from "@/lib/sua-don";
+import { dungMatKhauXoaDon } from "@/lib/mat-khau-xoa-don";
 import { KHOA_TAM_DONG } from "@/lib/tam-dong";
 import {
   CAC_NHOM,
@@ -219,6 +220,61 @@ export async function doiTrangThaiNhieuDon(
       `Đã cập nhật ${kq.soDon} đơn.` +
       (kq.soCoDoiKho > 0 ? " Kho đã được cập nhật theo." : ""),
   };
+}
+
+/**
+ * Xoá hẳn đơn hàng, không lấy lại được. Chỉ xoá đơn Đã huỷ: hàng của đơn đó
+ * đã về kho từ lúc huỷ nên xoá không làm lệch kho.
+ * Lịch sử kho giữ nguyên mã đơn để sau này còn tra được.
+ */
+export async function xoaDonDaHuy(
+  cacIdDon: string[],
+  matKhau: string,
+  veDanhSach = false,
+): Promise<KetQua> {
+  await batBuocDangNhap();
+
+  const kiemTra = z
+    .object({
+      cacId: z.array(z.string().min(1)).min(1).max(500),
+      matKhau: z.string().max(200),
+    })
+    .safeParse({ cacId: cacIdDon, matKhau });
+  if (!kiemTra.success) return { ok: false, loi: "Chưa chọn đơn nào." };
+
+  if (!(await dungMatKhauXoaDon(kiemTra.data.matKhau))) {
+    return { ok: false, loi: "Mật khẩu xoá đơn không đúng. Chưa xoá đơn nào." };
+  }
+
+  // Bỏ mã trùng rồi so số đơn xoá được: chỉ cần một đơn không còn ở trạng
+  // thái Đã huỷ (vừa được mở lại ở máy khác) là giữ nguyên tất cả
+  const cacId = [...new Set(kiemTra.data.cacId)];
+  const daXoa = await prisma.$transaction(async (tx) => {
+    const soDon = await tx.order.count({
+      where: { id: { in: cacId }, status: "CANCELLED" },
+    });
+    if (soDon !== cacId.length) return false;
+    await tx.stockMovement.updateMany({
+      where: { orderId: { in: cacId } },
+      data: { orderId: null },
+    });
+    await tx.order.deleteMany({
+      where: { id: { in: cacId }, status: "CANCELLED" },
+    });
+    return true;
+  });
+  if (!daXoa) {
+    return {
+      ok: false,
+      loi: "Chỉ xoá được đơn Đã huỷ. Có đơn đã đổi trạng thái hoặc đã bị xoá, hãy tải lại trang rồi chọn lại.",
+    };
+  }
+
+  revalidatePath("/admin/don-hang");
+  revalidatePath("/admin/ton-kho");
+  revalidatePath("/admin");
+  if (veDanhSach) redirect("/admin/don-hang");
+  return { ok: true, thongBao: `Đã xoá hẳn ${cacId.length} đơn.` };
 }
 
 export async function luuGhiChuDon(

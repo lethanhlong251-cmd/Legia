@@ -9,6 +9,7 @@ import { dinhDangNgay, dinhDangTien } from "@/lib/dinh-dang";
 import { quyenSuaDon } from "@/lib/sua-don";
 import { KhungQuanTri } from "@/components/admin/khung-quan-tri";
 import { NHAN_TRANG_THAI } from "@/components/admin/nhan-trang-thai";
+import { NutXoaDon } from "@/components/admin/hop-xoa-don";
 import { DieuKhienDon } from "@/components/admin/dieu-khien-don";
 
 export const dynamic = "force-dynamic";
@@ -40,6 +41,16 @@ export default async function TrangChiTietDon({
               <Pencil className="h-3.5 w-3.5" />
               Sửa đơn
             </Link>
+          )}
+          {don.status === "CANCELLED" && (
+            <NutXoaDon
+              don={{
+                id: don.id,
+                code: don.code,
+                customerName: don.customerName,
+                total: don.total,
+              }}
+            />
           )}
           <a
             href={`/admin/don-hang/xuat-spx?ma=${don.id}`}

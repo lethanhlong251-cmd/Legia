@@ -15,6 +15,10 @@ export const CAC_TRANG_THAI = [
   "CANCELLED",
 ] as const;
 
+/** Các cột bấm vào tiêu đề để sắp xếp được */
+export const CAC_COT_XEP = ["ngay", "ma", "ten", "tien", "trangThai"] as const;
+export type CotXep = (typeof CAC_COT_XEP)[number];
+
 export type ThamSoLoc = {
   trangThai: OrderStatus | null;
   /** Tên khách, số điện thoại, mã đơn hoặc mã vận đơn */
@@ -22,6 +26,9 @@ export type ThamSoLoc = {
   /** Dạng 2026-08-27, tính theo giờ Việt Nam */
   tuNgay: string;
   denNgay: string;
+  /** Mặc định theo ngày đặt, mới nhất lên đầu */
+  xep: CotXep;
+  chieu: "tang" | "giam";
 };
 
 const LA_NGAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -44,6 +51,7 @@ export function docThamSoLoc(
     thamSo instanceof URLSearchParams ? thamSo.get(khoa) : thamSo[khoa];
 
   const tt = motChuoi(lay("trangThai"));
+  const xep = motChuoi(lay("xep"));
 
   return {
     trangThai: (CAC_TRANG_THAI as readonly string[]).includes(tt)
@@ -52,6 +60,10 @@ export function docThamSoLoc(
     tim: motChuoi(lay("tim")).slice(0, 100),
     tuNgay: motNgay(lay("tuNgay")),
     denNgay: motNgay(lay("denNgay")),
+    xep: (CAC_COT_XEP as readonly string[]).includes(xep)
+      ? (xep as CotXep)
+      : "ngay",
+    chieu: motChuoi(lay("chieu")) === "tang" ? "tang" : "giam",
   };
 }
 
@@ -97,6 +109,39 @@ export function taoDieuKienLoc(
   return dieuKien;
 }
 
+type DonDeXep = {
+  code: string;
+  customerName: string;
+  total: number;
+  status: string;
+  createdAt: Date;
+};
+
+const soTen = new Intl.Collator("vi", { sensitivity: "base", numeric: true });
+
+/**
+ * Sắp xếp đơn theo cột đang chọn. Làm ở đây chứ không để cơ sở dữ liệu làm,
+ * vì SQLite xếp sai tên tiếng Việt có dấu, còn trạng thái thì phải theo thứ tự
+ * xử lý đơn chứ không theo bảng chữ cái. Bằng nhau thì đơn mới đứng trước.
+ */
+export function xepDon<D extends DonDeXep>(
+  danhSach: D[],
+  { xep, chieu }: Pick<ThamSoLoc, "xep" | "chieu">,
+): D[] {
+  const thuTu = CAC_TRANG_THAI as readonly string[];
+  const so: Record<CotXep, (a: D, b: D) => number> = {
+    ngay: (a, b) => a.createdAt.getTime() - b.createdAt.getTime(),
+    ma: (a, b) => (a.code < b.code ? -1 : a.code > b.code ? 1 : 0),
+    ten: (a, b) => soTen.compare(a.customerName, b.customerName),
+    tien: (a, b) => a.total - b.total,
+    trangThai: (a, b) => thuTu.indexOf(a.status) - thuTu.indexOf(b.status),
+  };
+  const dau = chieu === "tang" ? 1 : -1;
+  return [...danhSach].sort(
+    (a, b) => dau * so[xep](a, b) || b.createdAt.getTime() - a.createdAt.getTime(),
+  );
+}
+
 /** Có đang lọc gì không, để biết lúc nào hiện nút "Xoá lọc" */
 export function dangLoc(loc: ThamSoLoc) {
   return Boolean(loc.tim || loc.tuNgay || loc.denNgay || loc.trangThai);
@@ -113,6 +158,8 @@ export function duongDanLoc(loc: ThamSoLoc, thayDoi: Partial<ThamSoLoc> = {}) {
   if (gop.tim) thamSo.set("tim", gop.tim);
   if (gop.tuNgay) thamSo.set("tuNgay", gop.tuNgay);
   if (gop.denNgay) thamSo.set("denNgay", gop.denNgay);
+  if (gop.xep !== "ngay") thamSo.set("xep", gop.xep);
+  if (gop.chieu !== "giam") thamSo.set("chieu", gop.chieu);
   const chuoi = thamSo.toString();
   return `/admin/don-hang${chuoi ? `?${chuoi}` : ""}`;
 }

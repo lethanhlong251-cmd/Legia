@@ -293,6 +293,12 @@ export default async function TrangTonKho({
                           </Link>
                         </>
                       )}
+                      {!m.orderId && m.orderCode && (
+                        <span className="text-muc-500">
+                          {" "}
+                          {m.orderCode} (đơn đã xoá)
+                        </span>
+                      )}
                       {m.note && (
                         <span className="text-muc-400"> · {m.note}</span>
                       )}

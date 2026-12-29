@@ -2,19 +2,28 @@
 
 import { useMemo, useState, useTransition } from "react";
 import Link from "next/link";
-import { AlertCircle, Check, FileSpreadsheet } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowDown,
+  ArrowUp,
+  ArrowUpDown,
+  Check,
+  FileSpreadsheet,
+  Trash2,
+} from "lucide-react";
 
 import {
   doiTrangThaiDon,
   doiTrangThaiNhieuDon,
 } from "@/app/actions/quan-tri";
 import { dinhDangNgay, dinhDangTien } from "@/lib/dinh-dang";
-import type { ThamSoLoc } from "@/lib/loc-don-hang";
+import { duongDanLoc, type CotXep, type ThamSoLoc } from "@/lib/loc-don-hang";
 import {
   TEN_TRANG_THAI,
   THU_TU_TRANG_THAI,
 } from "@/components/admin/nhan-trang-thai";
 import { OChonTrangThai } from "@/components/admin/o-chon-trang-thai";
+import { HopXoaDon } from "@/components/admin/hop-xoa-don";
 
 export type DongDonHang = {
   id: string;
@@ -27,6 +36,48 @@ export type DongDonHang = {
   status: string;
   soMon: number;
 };
+
+/**
+ * Tiêu đề cột bấm được để sắp xếp. Bấm lần đầu theo chiều hay dùng nhất của
+ * cột đó, bấm lần nữa thì đảo chiều.
+ */
+function CotSapXep({
+  cot,
+  nhan,
+  loc,
+  chieuDau = "tang",
+  canPhai = false,
+}: {
+  cot: CotXep;
+  nhan: string;
+  loc: ThamSoLoc;
+  chieuDau?: ThamSoLoc["chieu"];
+  canPhai?: boolean;
+}) {
+  const dangXep = loc.xep === cot;
+  const chieu = !dangXep ? chieuDau : loc.chieu === "tang" ? "giam" : "tang";
+  const Mui = !dangXep ? ArrowUpDown : loc.chieu === "tang" ? ArrowUp : ArrowDown;
+  return (
+    <th
+      aria-sort={
+        !dangXep ? "none" : loc.chieu === "tang" ? "ascending" : "descending"
+      }
+      className={`px-5 py-3 font-semibold ${canPhai ? "text-right" : ""}`}
+    >
+      <Link
+        href={duongDanLoc(loc, { xep: cot, chieu })}
+        scroll={false}
+        title={`Sắp xếp theo ${nhan.toLowerCase()}`}
+        className={`inline-flex items-center gap-1 whitespace-nowrap hover:text-son-700 ${
+          dangXep ? "text-son-700" : ""
+        }`}
+      >
+        {nhan}
+        <Mui className={`h-3.5 w-3.5 ${dangXep ? "" : "opacity-50"}`} />
+      </Link>
+    </th>
+  );
+}
 
 /**
  * Bảng đơn hàng: đổi trạng thái ngay trên dòng, hoặc đánh dấu cả loạt,
@@ -49,6 +100,12 @@ export function BangDonHang({
   // Đổi xong là thấy ngay, không phải chờ máy chủ trả trang mới về
   const [ttVuaDoi, setTtVuaDoi] = useState<Record<string, string>>({});
   const trangThaiCua = (don: DongDonHang) => ttVuaDoi[don.id] ?? don.status;
+
+  // Chỉ đơn Đã huỷ mới xoá được, nên chọn lẫn đơn khác thì bỏ qua đơn khác
+  const [choXoa, setChoXoa] = useState<DongDonHang[]>([]);
+  const chonDaHuy = danhSach.filter(
+    (d) => daChon.includes(d.id) && trangThaiCua(d) === "CANCELLED",
+  );
 
   const chonHet = daChon.length > 0 && daChon.length === danhSach.length;
 
@@ -173,6 +230,18 @@ export function BangDonHang({
               </select>
             )}
 
+            {chonDaHuy.length > 0 && (
+              <button
+                type="button"
+                disabled={dangChay}
+                onClick={() => setChoXoa(chonDaHuy)}
+                className="inline-flex items-center gap-1.5 rounded-md border border-son-700 bg-white px-3 py-2 text-[13px] font-medium text-son-700 hover:bg-son-50 disabled:opacity-50"
+              >
+                <Trash2 className="h-4 w-4" />
+                Xoá {chonDaHuy.length} đơn đã huỷ
+              </button>
+            )}
+
             <a
               href={duongDanXuat}
               className="nut-chinh !py-2 !text-[13px]"
@@ -218,12 +287,23 @@ export function BangDonHang({
                     className="h-4 w-4 accent-son-700"
                   />
                 </th>
-                <th className="px-5 py-3 font-semibold">Mã đơn</th>
-                <th className="px-5 py-3 font-semibold">Khách hàng</th>
+                <CotSapXep cot="ma" nhan="Mã đơn" loc={loc} chieuDau="giam" />
+                <CotSapXep cot="ten" nhan="Khách hàng" loc={loc} />
                 <th className="px-5 py-3 font-semibold">Địa chỉ</th>
-                <th className="px-5 py-3 font-semibold">Thời gian</th>
-                <th className="px-5 py-3 text-right font-semibold">Tổng tiền</th>
-                <th className="px-5 py-3 font-semibold">Trạng thái</th>
+                <CotSapXep
+                  cot="ngay"
+                  nhan="Thời gian"
+                  loc={loc}
+                  chieuDau="giam"
+                />
+                <CotSapXep
+                  cot="tien"
+                  nhan="Tổng tiền"
+                  loc={loc}
+                  chieuDau="giam"
+                  canPhai
+                />
+                <CotSapXep cot="trangThai" nhan="Trạng thái" loc={loc} />
               </tr>
             </thead>
             <tbody className="divide-y divide-kem-200">
@@ -280,6 +360,18 @@ export function BangDonHang({
                         dangLuu={dangLuu.includes(don.id)}
                         khiDoi={(tt) => doiMotDon(don, tt)}
                       />
+                      {trangThaiCua(don) === "CANCELLED" && (
+                        <button
+                          type="button"
+                          aria-label={`Xoá đơn ${don.code}`}
+                          disabled={dangLuu.includes(don.id)}
+                          onClick={() => setChoXoa([don])}
+                          className="mt-2 flex items-center gap-1 text-[12px] font-medium text-son-700 hover:underline disabled:opacity-50"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          Xoá đơn
+                        </button>
+                      )}
                     </td>
                   </tr>
                 );
@@ -288,6 +380,19 @@ export function BangDonHang({
           </table>
         </div>
       </div>
+
+      {choXoa.length > 0 && (
+        <HopXoaDon
+          cacDon={choXoa}
+          khiDong={() => setChoXoa([])}
+          khiXoaXong={(chu) => {
+            const daXoa = new Set(choXoa.map((d) => d.id));
+            setDaChon((cu) => cu.filter((id) => !daXoa.has(id)));
+            setChoXoa([]);
+            bao({ ok: true, thongBao: chu });
+          }}
+        />
+      )}
     </>
   );
 }

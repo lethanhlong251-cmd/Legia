@@ -110,7 +110,7 @@ export async function KhungQuanTri({
               <h1 className="font-display text-2xl text-muc-900">{tieuDe}</h1>
               {moTa && <p className="mt-1 text-sm text-muc-500">{moTa}</p>}
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 *:whitespace-nowrap">
               {hanhDong}
               <form action={dangXuat} className="lg:hidden">
                 <button

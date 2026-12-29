@@ -170,16 +170,30 @@ export async function datHang(duLieuTho: unknown): Promise<KetQuaDatHang> {
         if (conLai !== null) conLaiSauDat.set(variantId, conLai);
       }
 
-      // Sinh mã đơn theo số thứ tự trong ngày
-      const dauNgay = new Date();
-      dauNgay.setHours(0, 0, 0, 0);
-      const soDonHomNay = await tx.order.count({
-        where: { createdAt: { gte: dauNgay } },
-      });
+      // Sinh mã đơn theo số thứ tự trong ngày. Lấy mã lớn nhất rồi cộng 1 chứ
+      // không đếm số đơn: đơn xoá được, đếm thì mã mới trùng mã đơn đang có.
+      // Xem cả lịch sử kho để mã của đơn đã xoá không bị cấp lại cho khách khác
+      const dauMa = taoMaDonHang(0).slice(0, -4);
+      const [donCuoi, khoCuoi] = await Promise.all([
+        tx.order.findFirst({
+          where: { code: { startsWith: dauMa } },
+          orderBy: { code: "desc" },
+          select: { code: true },
+        }),
+        tx.stockMovement.findFirst({
+          where: { orderCode: { startsWith: dauMa } },
+          orderBy: { orderCode: "desc" },
+          select: { orderCode: true },
+        }),
+      ]);
+      const soCuoi = Math.max(
+        Number(donCuoi?.code.slice(dauMa.length) ?? 0),
+        Number(khoCuoi?.orderCode?.slice(dauMa.length) ?? 0),
+      );
 
       const don = await tx.order.create({
         data: {
-          code: taoMaDonHang(soDonHomNay + 1),
+          code: taoMaDonHang(soCuoi + 1),
           customerName: duLieu.customerName,
           phone: duLieu.phone,
           address: duLieu.address,
