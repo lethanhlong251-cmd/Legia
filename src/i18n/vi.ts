@@ -110,7 +110,7 @@ export const vi = {
   datHang: {
     tieuDe: "Thông tin nhận hàng",
     moTa: "Điền thông tin để shipper giao hàng. Bạn chỉ trả tiền khi đã nhận và kiểm tra hàng.",
-    hoTen: "Họ và tên người nhận",
+    hoTen: "Họ và tên người nhận (nên ghi nick fb để xác nhận đơn nhanh hơn)",
     hoTenGoiY: "",
     soDienThoai: "Số điện thoại",
     soDienThoaiGoiY: "",
