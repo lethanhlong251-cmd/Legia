@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { layChiaSeChung, thongTinChiaSe } from "@/lib/chia-se";
-import { Baloo_2, Be_Vietnam_Pro } from "next/font/google";
 import { notFound } from "next/navigation";
+import "@/app/fonts.css";
 import "@/app/globals.css";
 
 import { CAC_NGON_NGU, laNgonNguHopLe } from "@/i18n";
@@ -12,20 +12,6 @@ import { DauTrang } from "@/components/site/dau-trang";
 import { ChanTrang } from "@/components/site/chan-trang";
 import { NganGioHang } from "@/components/site/ngan-gio-hang";
 import { noiLink } from "@/lib/noi-link";
-
-const baloo = Baloo_2({
-  subsets: ["latin", "vietnamese"],
-  weight: ["600", "700"],
-  variable: "--font-baloo",
-  display: "swap",
-});
-
-const beVietnam = Be_Vietnam_Pro({
-  subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-be-vietnam",
-  display: "swap",
-});
 
 export async function generateStaticParams() {
   return CAC_NGON_NGU.map((lang) => ({ lang }));
@@ -98,7 +84,6 @@ export default async function BoCucTrangChinh({
     <html
       lang={lang}
       suppressHydrationWarning
-      className={`${baloo.variable} ${beVietnam.variable}`}
     >
       <head>
         {/*

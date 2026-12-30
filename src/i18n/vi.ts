@@ -110,7 +110,7 @@ export const vi = {
   datHang: {
     tieuDe: "Thông tin nhận hàng",
     moTa: "Điền thông tin để shipper giao hàng. Bạn chỉ trả tiền khi đã nhận và kiểm tra hàng.",
-    hoTen: "Họ và tên người nhận",
+    hoTen: "Tên Facebook người nhận (nên ghi nick fb để xác nhận đơn nhanh hơn)",
     hoTenGoiY: "",
     soDienThoai: "Số điện thoại",
     soDienThoaiGoiY: "",
@@ -125,7 +125,7 @@ export const vi = {
     thanhToanKhiNhan: "Thanh toán khi nhận hàng (COD)",
     thanhToanMoTa:
       "Shop không yêu cầu chuyển khoản trước. Bạn trả tiền mặt cho shipper sau khi đã mở hộp kiểm tra.",
-    loiThieuTen: "Vui lòng nhập họ tên người nhận",
+    loiThieuTen: "Vui lòng nhập tên Facebook người nhận",
     loiSaiSdt: "Số điện thoại không đúng định dạng",
     loiThieuDiaChi: "Vui lòng nhập địa chỉ nhận hàng",
     loiGioTrong: "Giỏ hàng đang trống",
