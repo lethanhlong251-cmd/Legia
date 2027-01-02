@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useMemo, useState, useTransition, type ReactNode } from "react";
 import Link from "next/link";
 import {
   AlertCircle,
@@ -17,7 +17,12 @@ import {
   doiTrangThaiNhieuDon,
 } from "@/app/actions/quan-tri";
 import { dinhDangNgay, dinhDangTien } from "@/lib/dinh-dang";
-import { duongDanLoc, type CotXep, type ThamSoLoc } from "@/lib/loc-don-hang";
+import {
+  duongDanLoc,
+  TOI_DA_XUAT,
+  type CotXep,
+  type ThamSoLoc,
+} from "@/lib/loc-don-hang";
 import {
   TEN_TRANG_THAI,
   THU_TU_TRANG_THAI,
@@ -86,9 +91,15 @@ function CotSapXep({
 export function BangDonHang({
   danhSach,
   loc,
+  tongKhop,
+  phanTrang,
 }: {
   danhSach: DongDonHang[];
   loc: ThamSoLoc;
+  /** Số đơn khớp bộ lọc ở mọi trang, cũng là số đơn xuất ra khi không chọn */
+  tongKhop: number;
+  /** Thanh chuyển trang, đặt ngay trên bảng */
+  phanTrang: ReactNode;
 }) {
   const [daChon, setDaChon] = useState<string[]>([]);
   const [dangChay, batDau] = useTransition();
@@ -109,8 +120,8 @@ export function BangDonHang({
 
   const chonHet = daChon.length > 0 && daChon.length === danhSach.length;
 
-  // Chọn đơn nào thì xuất đơn đó, không chọn thì xuất đúng những đơn
-  // đang lọc trên màn hình
+  // Chọn đơn nào thì xuất đơn đó, không chọn thì xuất mọi đơn
+  // khớp bộ lọc, kể cả ở trang khác
   const duongDanXuat = useMemo(() => {
     const thamSo = new URLSearchParams();
     if (daChon.length) {
@@ -205,9 +216,18 @@ export function BangDonHang({
               </>
             ) : (
               <>
-                Đánh dấu ô vuông để chọn đơn — chưa chọn thì xuất file lấy cả{" "}
-                <strong className="text-muc-900">{danhSach.length} đơn</strong>{" "}
-                đang hiện
+                Đánh dấu ô vuông để chọn đơn — chưa chọn thì xuất file lấy{" "}
+                {tongKhop > TOI_DA_XUAT ? (
+                  <strong className="text-son-700">
+                    {TOI_DA_XUAT} đơn cũ nhất trong {tongKhop} đơn. Mỗi file tối
+                    đa {TOI_DA_XUAT} đơn, hãy lọc theo ngày để xuất nhiều lần
+                  </strong>
+                ) : (
+                  <>
+                    cả <strong className="text-muc-900">{tongKhop} đơn</strong>{" "}
+                    khớp bộ lọc, ở mọi trang
+                  </>
+                )}
               </>
             )}
           </p>
@@ -271,6 +291,8 @@ export function BangDonHang({
         )}
       </div>
 
+      {phanTrang}
+
       <div className="mt-4 overflow-hidden rounded-lg border border-kem-300 bg-white">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[820px] text-sm">
@@ -279,7 +301,7 @@ export function BangDonHang({
                 <th className="w-10 px-4 py-3">
                   <input
                     type="checkbox"
-                    aria-label="Chọn tất cả đơn"
+                    aria-label="Chọn tất cả đơn ở trang này"
                     checked={chonHet}
                     onChange={(e) =>
                       setDaChon(e.target.checked ? danhSach.map((d) => d.id) : [])

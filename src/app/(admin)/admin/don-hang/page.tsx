@@ -1,10 +1,13 @@
+import { cookies } from "next/headers";
 import Link from "next/link";
 
 import { prisma } from "@/lib/prisma";
 import { batBuocDangNhap } from "@/lib/xac-thuc";
 import {
   CAC_TRANG_THAI,
+  COOKIE_MOI_TRANG,
   dangLoc,
+  docMoiTrang,
   docThamSoLoc,
   duongDanLoc,
   taoDieuKienLoc,
@@ -13,18 +16,17 @@ import {
 import { KhungQuanTri } from "@/components/admin/khung-quan-tri";
 import { TEN_TRANG_THAI } from "@/components/admin/nhan-trang-thai";
 import { BangDonHang } from "@/components/admin/bang-don-hang";
+import { PhanTrangDon } from "@/components/admin/phan-trang-don";
 import { ThanhLocDon } from "@/components/admin/thanh-loc-don";
 
 export const dynamic = "force-dynamic";
-
-/** Hiện nhiều nhất chừng này đơn một lần, muốn xem thêm thì lọc hẹp lại */
-const TOI_DA = 200;
 
 export default async function TrangDanhSachDon({
   searchParams,
 }: PageProps<"/admin/don-hang">) {
   const nguoiDung = await batBuocDangNhap();
   const loc = docThamSoLoc(await searchParams);
+  const moiTrang = docMoiTrang((await cookies()).get(COOKIE_MOI_TRANG)?.value);
 
   const [tatCaKhop, demTheoTrangThai] = await Promise.all([
     prisma.order.findMany({
@@ -50,9 +52,26 @@ export default async function TrangDanhSachDon({
     }),
   ]);
 
-  // Xếp hết rồi mới cắt, để "tổng tiền cao nhất" là cao nhất thật chứ không
-  // phải cao nhất trong 200 đơn gần đây
-  const danhSach = xepDon(tatCaKhop, loc).slice(0, TOI_DA);
+  // Xoá bớt đơn hay đổi bộ lọc có thể làm trang đang xem không còn nữa,
+  // lúc đó hiện trang cuối thay vì bảng trống
+  const soTrang = Math.max(1, Math.ceil(tatCaKhop.length / moiTrang));
+  const trang = Math.min(loc.trang, soTrang);
+
+  // Xếp hết rồi mới cắt trang, để "tổng tiền cao nhất" là cao nhất thật chứ
+  // không phải chỉ cao nhất trong một trang
+  const danhSach = xepDon(tatCaKhop, loc).slice(
+    (trang - 1) * moiTrang,
+    trang * moiTrang,
+  );
+  const thanhPhanTrang = (
+    <PhanTrangDon
+      loc={loc}
+      trang={trang}
+      soTrang={soTrang}
+      moiTrang={moiTrang}
+      tongDon={tatCaKhop.length}
+    />
+  );
 
   const soLuong = Object.fromEntries(
     demTheoTrangThai.map((d) => [d.status, d._count]),
@@ -102,7 +121,9 @@ export default async function TrangDanhSachDon({
         </p>
       ) : (
         <>
+          {/* Sang trang khác thì bỏ chọn, để không đổi nhầm đơn đang khuất */}
           <BangDonHang
+            key={`${duongDanLoc(loc, { trang })}|${moiTrang}`}
             danhSach={danhSach.map((don) => ({
               id: don.id,
               code: don.code,
@@ -115,14 +136,10 @@ export default async function TrangDanhSachDon({
               soMon: don._count.items,
             }))}
             loc={loc}
+            tongKhop={tatCaKhop.length}
+            phanTrang={thanhPhanTrang}
           />
-
-          {tatCaKhop.length > TOI_DA && (
-            <p className="mt-3 text-center text-[13px] text-muc-500">
-              Đang hiện {TOI_DA} đơn đầu trong {tatCaKhop.length} đơn khớp bộ
-              lọc. Muốn xem các đơn còn lại thì chọn khoảng ngày cụ thể.
-            </p>
-          )}
+          {thanhPhanTrang}
         </>
       )}
     </KhungQuanTri>

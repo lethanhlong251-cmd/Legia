@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { batBuocDangNhap } from "@/lib/xac-thuc";
 import { layCaiDat } from "@/lib/du-lieu";
 import { taoFileSPX, tenFileSPX } from "@/lib/xuat-spx";
-import { docThamSoLoc, taoDieuKienLoc } from "@/lib/loc-don-hang";
+import { docThamSoLoc, taoDieuKienLoc, TOI_DA_XUAT } from "@/lib/loc-don-hang";
 
 export const dynamic = "force-dynamic";
 
@@ -30,7 +30,7 @@ export async function GET(yeuCau: Request) {
     prisma.order.findMany({
       where: dieuKien,
       orderBy: { createdAt: "asc" },
-      take: 500,
+      take: TOI_DA_XUAT,
       include: { items: { select: { productName: true, variantLabel: true, quantity: true, unitPrice: true } } },
     }),
     layCaiDat(),

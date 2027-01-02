@@ -19,6 +19,24 @@ export const CAC_TRANG_THAI = [
 export const CAC_COT_XEP = ["ngay", "ma", "ten", "tien", "trangThai"] as const;
 export type CotXep = (typeof CAC_COT_XEP)[number];
 
+/**
+ * Số đơn mỗi trang. Đừng thêm mức quá 200: chọn hết một trang rồi xuất file
+ * thì mã từng đơn nằm trên địa chỉ, dài quá máy chủ sẽ từ chối.
+ */
+export const CAC_MUC_MOI_TRANG = [50, 100, 200] as const;
+export const COOKIE_MOI_TRANG = "don_moi_trang";
+
+/** Mỗi file SPX chứa nhiều nhất chừng này đơn */
+export const TOI_DA_XUAT = 500;
+
+/** Đọc số đơn mỗi trang đã chọn lần trước, giá trị lạ thì về mức đầu tiên */
+export function docMoiTrang(giaTri: string | undefined): number {
+  return (
+    CAC_MUC_MOI_TRANG.find((so) => String(so) === giaTri) ??
+    CAC_MUC_MOI_TRANG[0]
+  );
+}
+
 export type ThamSoLoc = {
   trangThai: OrderStatus | null;
   /** Tên khách, số điện thoại, mã đơn hoặc mã vận đơn */
@@ -29,6 +47,8 @@ export type ThamSoLoc = {
   /** Mặc định theo ngày đặt, mới nhất lên đầu */
   xep: CotXep;
   chieu: "tang" | "giam";
+  /** Trang đang xem, bắt đầu từ 1 */
+  trang: number;
 };
 
 const LA_NGAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -52,6 +72,7 @@ export function docThamSoLoc(
 
   const tt = motChuoi(lay("trangThai"));
   const xep = motChuoi(lay("xep"));
+  const trang = motChuoi(lay("trang"));
 
   return {
     trangThai: (CAC_TRANG_THAI as readonly string[]).includes(tt)
@@ -64,6 +85,7 @@ export function docThamSoLoc(
       ? (xep as CotXep)
       : "ngay",
     chieu: motChuoi(lay("chieu")) === "tang" ? "tang" : "giam",
+    trang: /^[1-9]\d{0,5}$/.test(trang) ? Number(trang) : 1,
   };
 }
 
@@ -150,9 +172,10 @@ export function dangLoc(loc: ThamSoLoc) {
 /**
  * Dựng lại địa chỉ trang khi đổi một tham số, giữ nguyên các tham số còn lại.
  * Nhờ vậy bấm sang thẻ trạng thái khác không mất từ khoá đang tìm.
+ * Riêng số trang thì về trang 1, trừ khi đổi đúng số trang.
  */
 export function duongDanLoc(loc: ThamSoLoc, thayDoi: Partial<ThamSoLoc> = {}) {
-  const gop = { ...loc, ...thayDoi };
+  const gop = { ...loc, trang: 1, ...thayDoi };
   const thamSo = new URLSearchParams();
   if (gop.trangThai) thamSo.set("trangThai", gop.trangThai);
   if (gop.tim) thamSo.set("tim", gop.tim);
@@ -160,6 +183,7 @@ export function duongDanLoc(loc: ThamSoLoc, thayDoi: Partial<ThamSoLoc> = {}) {
   if (gop.denNgay) thamSo.set("denNgay", gop.denNgay);
   if (gop.xep !== "ngay") thamSo.set("xep", gop.xep);
   if (gop.chieu !== "giam") thamSo.set("chieu", gop.chieu);
+  if (gop.trang > 1) thamSo.set("trang", String(gop.trang));
   const chuoi = thamSo.toString();
   return `/admin/don-hang${chuoi ? `?${chuoi}` : ""}`;
 }
